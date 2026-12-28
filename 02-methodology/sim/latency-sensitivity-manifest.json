@@ -1,0 +1,34 @@
+{
+  "name": "tier1-latency-sensitivity",
+  "description": "Moderate-load scenarios selected to distinguish timestamp-derived response-time p95 across policies.",
+  "base_config": {
+    "K": 3,
+    "R": 15,
+    "ticks": 300,
+    "hotspot_mult": 5.0,
+    "handover_burst": 3.0,
+    "overload_tau": 2,
+    "telemetry_dropout": 0.0
+  },
+  "scenarios": [
+    {
+      "name": "density100_mu30",
+      "config": {"vehicles": 100, "mu_override": 30.0}
+    },
+    {
+      "name": "density150_mu45",
+      "config": {"vehicles": 150, "mu_override": 45.0}
+    },
+    {
+      "name": "density200_mu60",
+      "config": {"vehicles": 200, "mu_override": 60.0}
+    }
+  ],
+  "seeds": [0, 1, 2],
+  "policies": [
+    "B0_static",
+    "B1_greedy",
+    "B2_threshold",
+    "B3_random"
+  ]
+}

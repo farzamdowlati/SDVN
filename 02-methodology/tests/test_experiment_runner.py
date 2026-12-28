@@ -37,6 +37,30 @@ class ExperimentRunnerTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             run_manifest(manifest)
 
+    def test_scenario_matrix_keeps_scenario_identity_and_config(self):
+        manifest = {
+            "name": "matrix-manifest",
+            "scenarios": [
+                {"name": "balanced", "config": {"ticks": 4, "vehicles": 10}},
+                {"name": "hotspot", "config": {"ticks": 4, "vehicles": 10, "hotspot_mult": 5.0}},
+            ],
+            "seeds": [0],
+            "policies": ["B0_static"],
+        }
+
+        result = run_manifest(manifest)
+
+        self.assertEqual(len(result["runs"]), 2)
+        self.assertEqual([row["scenario"] for row in result["runs"]], ["balanced", "hotspot"])
+        self.assertEqual(result["runs"][0]["config"]["hotspot_mult"], 3.0)
+        self.assertEqual(result["runs"][1]["config"]["hotspot_mult"], 5.0)
+
+    def test_manifest_requires_base_config_or_scenarios(self):
+        manifest = {"name": "invalid", "seeds": [0], "policies": ["B0_static"]}
+
+        with self.assertRaises(ValueError):
+            run_manifest(manifest)
+
 
 if __name__ == "__main__":
     unittest.main()
