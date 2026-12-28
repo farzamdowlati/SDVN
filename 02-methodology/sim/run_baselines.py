@@ -24,7 +24,7 @@ def run_once(policy, cfg):
         if done:
             break
     m = env.metrics()
-    m["reward_sum"] = float(sum(env.jain_hist and [] or []))  # placeholder, see below
+    m["reward_sum"] = float(env.reward_sum)
     return m
 
 

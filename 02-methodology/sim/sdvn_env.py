@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import json
 import math
+from collections import deque
 from dataclasses import dataclass, field, asdict
 from typing import Any
 
@@ -46,6 +47,7 @@ class Config:
     mu_override: float = 0.0   # 0 -> compute mu from target_util
     target_util: float = 0.80  # reference controller utilisation at mean demand
     capacity_mult: float = 2.0 # overload threshold = capacity_mult * mu
+    overload_tau: int = 1       # consecutive ticks above threshold before an event
     queue_cap_mult: float = 4.0 # hard queue cap = queue_cap_mult * mu; overflow counts as packet loss
     mu: float = 45.0           # service rate (msgs/tick) - set in reset()
     capacity: float = 120.0    # queue length that counts as "overloaded" - set in reset()
@@ -119,12 +121,18 @@ class SDVNEnv:
         self.zone_veh = np.zeros(c.R, dtype=int)
         self.handover_in = np.zeros(c.K)          # handovers into each controller this tick
         self.handover_rate = np.zeros(c.K)        # ewma
+        self.handover_total = 0                   # integer vehicle handovers
         self.since_mig = np.full(c.R, 10 ** 6, dtype=float)   # ticks since each RSU moved
+        self.request_queues = [deque() for _ in range(c.K)]
+        self.response_times: list[float] = []
+        self.overload_streak = np.zeros(c.K, dtype=int)
         self.last_mig_tick = np.full(c.R, -10 ** 6, dtype=float)  # for re-migration detection
         self._last_remig = False
         self.last_ctrl = self.rsu_ctrl.copy()     # current owner of each RSU
         self.overload_prev = np.zeros(c.K, dtype=bool)
+        self.overload_event_active = np.zeros(c.K, dtype=bool)
         self.drops = 0.0
+        self.reward_sum = 0.0
         self.arrivals_total = 0.0
         self.served_total = 0.0
         self.overload_ticks = 0
@@ -164,6 +172,7 @@ class SDVNEnv:
         if changed.any():
             new_ctrl = self.rsu_ctrl[target[changed]]
             np.add.at(self.handover_in, new_ctrl, 1)
+            self.handover_total += int(changed.sum())
         self.assoc = target
 
     def _dist_to_many(self, idx: np.ndarray, pos: np.ndarray) -> np.ndarray:
@@ -182,20 +191,47 @@ class SDVNEnv:
         return lam_ctrl
 
     def _serve_and_queue(self, lam: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        """Generate, queue, serve, and timestamp control-plane requests.
+
+        A request's response time is measured from its arrival tick until the
+        service tick that removes it from the queue. The queue length remains a
+        float-compatible public state, but request timestamps provide the
+        latency metric instead of treating queue length as latency.
+        """
         c = self.cfg
         arrivals = self.rng.poisson(np.maximum(lam, 0.0))
-        self.queue += arrivals
-        qmax = c.queue_cap_mult * c.mu
-        overflow = np.maximum(self.queue - qmax, 0.0)     # dropped: finite control-plane queue
-        self.drops += float(overflow.sum())
-        self.served_total += float(np.minimum(self.queue, c.mu).sum())
+        qmax = max(1, int(math.floor(c.queue_cap_mult * c.mu)))
+        service = max(1, int(math.floor(c.mu)))
+        for k, count in enumerate(arrivals.astype(int)):
+            self.request_queues[k].extend([self.t] * int(count))
+            overflow = max(0, len(self.request_queues[k]) - qmax)
+            for _ in range(overflow):
+                self.request_queues[k].pop()
+            self.drops += float(overflow)
+            served = min(len(self.request_queues[k]), service)
+            for _ in range(served):
+                arrived_at = self.request_queues[k].popleft()
+                self.response_times.append(float(self.t + 1 - arrived_at))
+            self.served_total += float(served)
+            self.queue[k] = float(len(self.request_queues[k]))
         self.arrivals_total += float(arrivals.sum())
-        self.queue = np.minimum(self.queue, qmax)
-        served = np.minimum(self.queue, c.mu)
-        self.queue -= served
-        lat = self.queue / c.mu                      # normalised waiting time
+        lat = self.queue / max(c.mu, 1e-9)
         self.latencies.extend(lat.tolist())
         return arrivals, lat
+
+    def _record_overload(self) -> np.ndarray:
+        """Record an overload event after ``overload_tau`` consecutive ticks."""
+        c = self.cfg
+        overload = self.queue > c.capacity
+        self.overload_ticks += int(overload.sum())
+        self.overload_streak = np.where(overload, self.overload_streak + 1, 0)
+        persistent = self.overload_streak >= c.overload_tau
+        newly = persistent & ~self.overload_event_active
+        for k in np.flatnonzero(newly):
+            self.overload_onset.append(self.t)
+        self.overload_event_active = persistent
+        self.overload_prev = overload
+        return overload
 
     def _jain(self, x: np.ndarray) -> float:
         x = np.asarray(x, dtype=float)
@@ -218,6 +254,31 @@ class SDVNEnv:
                 if j != self.last_ctrl[s]:
                     acts.append((int(s), int(j)))
         return acts
+
+    def migration_to_action(self, switch: int, target: int) -> int:
+        """Return the stable action ID for migrating one switch to a controller."""
+        c = self.cfg
+        if not (0 <= switch < c.R and 0 <= target < c.K):
+            raise ValueError("switch and target must be within the environment")
+        return 1 + switch * c.K + target
+
+    def action_to_migration(self, action: int) -> tuple[int, int] | None:
+        """Decode a stable migration action; action 0 is the no-op."""
+        if action == 0:
+            return None
+        if not (0 < action < self.action_dim()):
+            raise ValueError(f"action must be in [0, {self.action_dim() - 1}]")
+        value = action - 1
+        return value // self.cfg.K, value % self.cfg.K
+
+    def action_mask(self) -> np.ndarray:
+        """Return valid-action mask without changing action semantics between steps."""
+        mask = np.zeros(self.action_dim(), dtype=bool)
+        mask[0] = True
+        legal = set(self.legal_actions())
+        for switch, target in legal:
+            mask[self.migration_to_action(switch, target)] = True
+        return mask
 
     def _rsu_load_est(self, r: int) -> float:
         return float(self.zone_veh[r] * self.cfg.per_vehicle_rate * self.rsu_weight[r])
@@ -244,7 +305,7 @@ class SDVNEnv:
         return self.cfg.K * len(self.OBS_FIELDS) + self.cfg.K      # + telemetry mask
 
     def action_dim(self) -> int:
-        return 1 + self.cfg.s_cand * (self.cfg.K - 1)
+        return 1 + self.cfg.R * self.cfg.K
 
     def _features(self) -> np.ndarray:
         """[K, F] instantaneous per-controller features."""
@@ -252,7 +313,7 @@ class SDVNEnv:
         feats = np.zeros((c.K, len(self.OBS_FIELDS)))
         feats[:, 0] = self.queue
         feats[:, 1] = self.arrival_ewma
-        feats[:, 2] = np.minimum(c.mu, self.queue + self.arrival_ewma)
+        feats[:, 2] = c.mu
         feats[:, 3] = (self.queue > c.capacity).astype(float)
         zone_by_ctrl = np.bincount(self.last_ctrl, weights=self.zone_veh, minlength=c.K)
         feats[:, 4] = zone_by_ctrl
@@ -276,18 +337,18 @@ class SDVNEnv:
         return {"window": obs.astype(np.float32),          # [window, K, F]
                 "mask": mask.astype(np.float32),           # [K]
                 "flat": np.concatenate([obs.reshape(-1), mask]).astype(np.float32),
-                "legal": self.legal_actions()}
+                "legal": self.legal_actions(),
+                "action_mask": self.action_mask()}
 
     def step(self, action: int):
         c = self.cfg
         cost = 0.0
-        legal = self.legal_actions()
-        if action > 0:
-            idx = action - 1
-            if idx < len(legal):
-                s, j = legal[idx]
-                cost = self._apply_migration(s, j)
-                self.trace.append(action)
+        action_valid = bool(0 <= action < self.action_dim() and self.action_mask()[action])
+        migration = self.action_to_migration(action) if 0 <= action < self.action_dim() else None
+        if action_valid and migration is not None:
+            s, j = migration
+            cost = self._apply_migration(s, j)
+            self.trace.append(action)
         self.since_mig += 1
 
         self._mobility()
@@ -295,12 +356,7 @@ class SDVNEnv:
         arrivals, lat = self._serve_and_queue(lam)
         self.arrival_ewma = 0.7 * self.arrival_ewma + 0.3 * arrivals
 
-        overload = self.queue > c.capacity
-        self.overload_ticks += int(overload.sum())
-        newly = overload & ~self.overload_prev
-        for k in np.flatnonzero(newly):
-            self.overload_onset.append(self.t)
-        self.overload_prev = overload
+        overload = self._record_overload()
 
         jain = self._jain(self.queue + 1e-9)
         self.jain_hist.append(jain)
@@ -310,26 +366,28 @@ class SDVNEnv:
                 + c.w_overload * float(overload.sum())
                 + c.w_remig * (1.0 if self._last_remig else 0.0))
         self._last_remig = False
+        self.reward_sum += float(rew)
         self.t += 1
         done = self.t >= c.ticks
         info = {"t": self.t, "queue": self.queue.copy(), "jain": jain, "cost": cost,
-                "overload": overload.sum(), "legal": len(legal), "reward": rew}
+                "overload": overload.sum(), "legal": len(self.legal_actions()),
+                "action_valid": action_valid, "reward": rew}
         return self._obs(), float(rew), done, info
 
     # ------------------------------------------------------------------ reporting
     def metrics(self) -> dict[str, float]:
-        lat = np.array(self.latencies) if self.latencies else np.zeros(1)
+        response = np.array(self.response_times) if self.response_times else np.zeros(1)
         jain = np.array(self.jain_hist) if self.jain_hist else np.zeros(1)
         return {
             "jain_mean": float(jain.mean()),
             "jain_p05": float(np.percentile(jain, 5)),
-            "p95_latency": float(np.percentile(lat, 95)),
+            "p95_latency": float(np.percentile(response, 95)),
             "overload_events": float(len(self.overload_onset)),
             "overload_ticks": float(self.overload_ticks),
             "migrations": float(self.migrations),
             "migration_cost": float(self.migration_cost),
             "remigrations": float(self.remigrations),
-            "handover_total": float(self.handover_rate.sum()),
+            "handover_total": float(self.handover_total),
             "packet_loss_rate": float(self.drops / max(self.arrivals_total, 1.0)),
             "drops": float(self.drops),
         }

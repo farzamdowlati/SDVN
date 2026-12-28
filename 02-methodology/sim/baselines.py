@@ -31,7 +31,7 @@ def b1_greedy(env: SDVNEnv, obs) -> int:
     if load.max() - load.min() < 1e-9:
         return 0
     best, best_gain = 0, 0.0
-    for i, (s, j) in enumerate(obs["legal"], start=1):
+    for s, j in obs["legal"]:
         before = load.max() - load.min()
         trial = load.copy()
         moved = env.zone_veh[s] * env.cfg.per_vehicle_rate
@@ -39,7 +39,7 @@ def b1_greedy(env: SDVNEnv, obs) -> int:
         trial[j] += moved
         gain = before - (trial.max() - trial.min())
         if gain > best_gain:
-            best, best_gain = i, gain
+            best, best_gain = env.migration_to_action(s, j), gain
     return best
 
 
@@ -56,9 +56,9 @@ def b2_threshold(env: SDVNEnv, obs, headroom: float = 0.5) -> int:
         return 0
     j_target = int(cool[np.argmin(load[cool])])
     best = 0
-    for idx, (s, j) in enumerate(obs["legal"], start=1):
+    for s, j in obs["legal"]:
         if env.last_ctrl[s] == i and j == j_target:
-            best = idx
+            best = env.migration_to_action(s, j)
             break
     return best
 
@@ -66,7 +66,8 @@ def b2_threshold(env: SDVNEnv, obs, headroom: float = 0.5) -> int:
 def b3_random(env: SDVNEnv, obs) -> int:
     if not obs["legal"]:
         return 0
-    return int(env.rng.integers(1, len(obs["legal"]) + 1))
+    s, j = obs["legal"][int(env.rng.integers(0, len(obs["legal"])))]
+    return env.migration_to_action(s, j)
 
 
 BASELINES = {"B0_static": b0_static, "B1_greedy": b1_greedy,
