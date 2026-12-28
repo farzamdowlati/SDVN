@@ -1,0 +1,21 @@
+{
+  "name": "tier1-calibration-hotspot-fixed-capacity",
+  "description": "Controlled imbalance regime: strong spatial hotspot and fixed service capacity; handover remains an explicit disturbance.",
+  "base_config": {
+    "K": 3,
+    "R": 15,
+    "vehicles": 300,
+    "ticks": 600,
+    "mu_override": 45.0,
+    "hotspot_mult": 5.0,
+    "telemetry_dropout": 0.0,
+    "overload_tau": 2
+  },
+  "seeds": [0, 1, 2],
+  "policies": [
+    "B0_static",
+    "B1_greedy",
+    "B2_threshold",
+    "B3_random"
+  ]
+}
