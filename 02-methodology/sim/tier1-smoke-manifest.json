@@ -1,0 +1,17 @@
+{
+  "name": "tier1-smoke",
+  "base_config": {
+    "K": 3,
+    "R": 15,
+    "vehicles": 60,
+    "ticks": 120,
+    "telemetry_dropout": 0.0
+  },
+  "seeds": [0, 1, 2],
+  "policies": [
+    "B0_static",
+    "B1_greedy",
+    "B2_threshold",
+    "B3_random"
+  ]
+}
