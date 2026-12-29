@@ -21,6 +21,7 @@ class LSTMDQNConfig:
     epsilon_end: float = 0.05
     epsilon_decay: float = 0.995
     forecaster_lr: float = 1e-3
+    forecast_scale: float = 1.0
 
 
 class LSTMForecaster(nn.Module):
@@ -90,9 +91,14 @@ class LSTMDQNAgent:
     def train_step(self) -> float | None:
         return self.dqn.train_step()
 
+    def _forecast_target(self, next_window) -> np.ndarray:
+        window = np.asarray(next_window, dtype=np.float32)
+        raw = window[-1, :, 0:2].sum(axis=1)
+        return raw / max(float(self.config.forecast_scale), 1e-9)
+
     def update_forecaster(self, window, next_window) -> float:
         current = np.asarray(window, dtype=np.float32)
-        target = np.asarray(next_window, dtype=np.float32)[-1, :, 0:2].sum(axis=1)
+        target = self._forecast_target(next_window)
         x = torch.as_tensor(current).unsqueeze(0)
         y = torch.as_tensor(target, dtype=torch.float32).unsqueeze(0)
         prediction = self.forecaster(x)

@@ -36,6 +36,14 @@ class LSTMDQNAgentTests(unittest.TestCase):
         self.assertTrue(np.isfinite(loss))
         self.assertTrue(any(not bool((a == b).all()) for a, b in zip(before, after)))
 
+    def test_forecaster_target_is_normalized_by_declared_scale(self):
+        agent = LSTMDQNAgent(
+            self.obs, self.env.action_dim(),
+            LSTMDQNConfig(hidden=16, batch_size=4, forecast_scale=10.0),
+        )
+        raw = np.asarray(self.next_obs["window"], dtype=np.float32)[-1, :, 0:2].sum(axis=1)
+        np.testing.assert_allclose(agent._forecast_target(self.next_obs["window"]), raw / 10.0)
+
     def test_greedy_pipeline_action_respects_mask(self):
         mask = self.obs["action_mask"].copy()
         mask[1:] = False

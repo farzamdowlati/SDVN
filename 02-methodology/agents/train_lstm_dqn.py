@@ -20,6 +20,7 @@ from sdvn_env import Config, SDVNEnv
 def train_one(seed: int, env_config: dict, episodes: int, config: LSTMDQNConfig, checkpoint: str | None):
     env = SDVNEnv(Config(**env_config, seed=seed))
     obs = env.reset()
+    config.forecast_scale = max(float(env.cfg.mu), 1.0)
     agent = LSTMDQNAgent(obs, env.action_dim(), config)
     history = []
     for episode in range(episodes):
@@ -46,6 +47,7 @@ def train_one(seed: int, env_config: dict, episodes: int, config: LSTMDQNConfig,
             "epsilon": float(agent.dqn.epsilon),
             "mean_dqn_loss": float(np.mean(dqn_losses)) if dqn_losses else 0.0,
             "mean_forecast_loss": float(np.mean(forecast_losses)) if forecast_losses else 0.0,
+            "forecast_scale": float(config.forecast_scale),
             "train_steps": len(dqn_losses),
         })
         history.append(metrics)
