@@ -77,5 +77,57 @@ def b3_random(env: SDVNEnv, obs) -> int:
     return int(valid[int(env.rng.integers(0, len(valid)))])
 
 
+class ThresholdPolicy:
+    """Parameterized B2 family with threshold, target headroom, hysteresis, budget."""
+
+    def __init__(self, threshold_mult: float = 1.0, headroom: float = 0.5,
+                 hysteresis: float = 0.0, max_migrations: int | None = None):
+        self.threshold_mult = float(threshold_mult)
+        self.headroom = float(headroom)
+        self.hysteresis = float(hysteresis)
+        self.max_migrations = max_migrations
+        self.migrations = 0
+
+    def __call__(self, env: SDVNEnv, obs) -> int:
+        c = env.cfg
+        if self.max_migrations is not None and self.migrations >= self.max_migrations:
+            return 0
+        load = env.queue
+        hot = np.flatnonzero(load > self.threshold_mult * c.capacity)
+        if hot.size == 0:
+            return 0
+        i = int(hot[np.argmax(load[hot])])
+        cool = np.flatnonzero(load < self.headroom * c.capacity)
+        if cool.size == 0:
+            return 0
+        j_target = int(cool[np.argmin(load[cool])])
+        if load[i] - load[j_target] < self.hysteresis * c.capacity:
+            return 0
+        for action, migration in enumerate(obs["action_map"]):
+            if action == 0 or migration is None or not obs["action_mask"][action]:
+                continue
+            s, j = migration
+            if env.last_ctrl[s] == i and j == j_target:
+                self.migrations += 1
+                return action
+        return 0
+
+
+class GreedyBudgetPolicy:
+    """B1 greedy capped by a per-episode migration budget."""
+
+    def __init__(self, max_migrations: int):
+        self.max_migrations = int(max_migrations)
+        self.migrations = 0
+
+    def __call__(self, env: SDVNEnv, obs) -> int:
+        if self.migrations >= self.max_migrations:
+            return 0
+        action = b1_greedy(env, obs)
+        if action:
+            self.migrations += 1
+        return action
+
+
 BASELINES = {"B0_static": b0_static, "B1_greedy": b1_greedy,
              "B2_threshold": b2_threshold, "B3_random": b3_random}
