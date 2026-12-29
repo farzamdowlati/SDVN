@@ -41,6 +41,9 @@ class Config:
     # demand
     per_vehicle_rate: float = 0.20   # control msgs / vehicle / tick (Poisson mean)
     handover_burst: float = 3.0      # extra msgs per handover event
+    handover_induce_window: int = 1  # ticks after a handover that count as handover-induced
+    handover_storm_threshold: float = 10.0  # handovers/tick that define a handover storm
+    lead_time_horizon: int = 60      # max lookback for proactive migration lead time
     hotspot_rsus: int = 4            # how many RSUs sit in the demand hotspot
     hotspot_mult: float = 3.0        # their demand multiplier (spatial imbalance)
     # controllers  (mu is derived from density unless mu_override is set)
@@ -125,6 +128,12 @@ class SDVNEnv:
         self.handover_in = np.zeros(c.K)          # handovers into each controller this tick
         self.handover_rate = np.zeros(c.K)        # ewma
         self.handover_total = 0                   # integer vehicle handovers
+        self.last_handover_tick = -10 ** 6
+        self.last_migration_tick = -10 ** 6
+        self.handover_induced_migrations = 0
+        self.lead_time_values: list[int] = []
+        self.handover_storm_ticks = 0
+        self.handover_storm_jain_sum = 0.0
         self.since_mig = np.full(c.R, 10 ** 6, dtype=float)   # ticks since each RSU moved
         self.request_queues = [deque() for _ in range(c.K)]
         self.response_times: list[float] = []
@@ -178,6 +187,7 @@ class SDVNEnv:
             new_ctrl = self.rsu_ctrl[target[changed]]
             np.add.at(self.handover_in, new_ctrl, 1)
             self.handover_total += int(changed.sum())
+            self.last_handover_tick = self.t
         self.assoc = target
 
     def _dist_to_many(self, idx: np.ndarray, pos: np.ndarray) -> np.ndarray:
@@ -239,6 +249,9 @@ class SDVNEnv:
         newly = persistent & ~self.overload_event_active
         for k in np.flatnonzero(newly):
             self.overload_onset.append(self.t)
+            delta = self.t - self.last_migration_tick
+            if self.last_migration_tick >= 0 and 0 <= delta <= c.lead_time_horizon:
+                self.lead_time_values.append(int(delta))
         self.overload_event_active = persistent
         self.overload_prev = overload
         return overload
@@ -332,6 +345,9 @@ class SDVNEnv:
         self.last_ctrl[switch] = target
         self.since_mig[switch] = 0
         self.last_mig_tick[switch] = self.t
+        self.last_migration_tick = self.t
+        if self.t - self.last_handover_tick <= c.handover_induce_window:
+            self.handover_induced_migrations += 1
         if c.migration_blackout > 0:
             self.blackout_remaining[target] = max(
                 self.blackout_remaining[target], c.migration_blackout
@@ -417,6 +433,9 @@ class SDVNEnv:
         jain = self._jain(self.queue + 1e-9)
         self.jain_hist.append(jain)
         self.cost_hist.append(cost)
+        if float(self.handover_in.sum()) >= c.handover_storm_threshold:
+            self.handover_storm_ticks += 1
+            self.handover_storm_jain_sum += jain
         rew = -(c.w_jain * (1.0 - jain)
                 + c.w_cost * cost
                 + c.w_overload * float(overload.sum())
@@ -434,6 +453,11 @@ class SDVNEnv:
     def metrics(self) -> dict[str, float]:
         response = np.array(self.response_times) if self.response_times else np.zeros(1)
         jain = np.array(self.jain_hist) if self.jain_hist else np.zeros(1)
+        lead = np.array(self.lead_time_values) if self.lead_time_values else np.zeros(1)
+        storm_jain = (
+            self.handover_storm_jain_sum / self.handover_storm_ticks
+            if self.handover_storm_ticks else 0.0
+        )
         return {
             "jain_mean": float(jain.mean()),
             "jain_p05": float(np.percentile(jain, 5)),
@@ -445,6 +469,16 @@ class SDVNEnv:
             "migration_cost": float(self.migration_cost),
             "remigrations": float(self.remigrations),
             "handover_total": float(self.handover_total),
+            "handover_induced_migrations": float(self.handover_induced_migrations),
+            "handover_induced_migration_rate": float(
+                self.handover_induced_migrations / max(self.migrations, 1)
+            ),
+            "lead_time_events": float(len(self.lead_time_values)),
+            "lead_time_mean": float(lead.mean()) if self.lead_time_values else 0.0,
+            "lead_time_p95": float(np.percentile(lead, 95)) if self.lead_time_values else 0.0,
+            "handover_storm_ticks": float(self.handover_storm_ticks),
+            "handover_storm_jain_mean": float(storm_jain),
+            "handover_storm_imbalance_mean": float(1.0 - storm_jain) if self.handover_storm_ticks else 0.0,
             "packet_loss_rate": float(self.drops / max(self.arrivals_total, 1.0)),
             "drops": float(self.drops),
         }

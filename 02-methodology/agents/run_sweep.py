@@ -24,7 +24,10 @@ from train_recurrent_dqn import evaluate_recurrent, train_one as train_recurrent
 
 def aggregate(rows: list[dict]) -> dict:
     keys = ["jain_mean", "p95_latency", "packet_loss_rate", "overload_events",
-            "migrations", "migration_cost", "remigrations"]
+            "migrations", "migration_cost", "remigrations",
+            "handover_induced_migrations", "handover_induced_migration_rate",
+            "lead_time_mean", "lead_time_events", "handover_storm_ticks",
+            "handover_storm_imbalance_mean"]
     out = {}
     for key in keys:
         values = np.array([float(r[key]) for r in rows], dtype=float)

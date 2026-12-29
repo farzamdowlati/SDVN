@@ -67,6 +67,43 @@ class EnvironmentContractTests(unittest.TestCase):
         self.assertGreater(env.blackout_ticks, 0)
         self.assertTrue((env.blackout_remaining >= 0).all())
 
+    def test_lead_time_records_prior_migration_before_overload_onset(self):
+        env = SDVNEnv(Config(R=6, K=3, vehicles=30, ticks=4,
+                             overload_tau=1, lead_time_horizon=10, seed=12))
+        env.reset()
+        env.t = 7
+        env.last_migration_tick = 5
+        env.queue[:] = env.cfg.capacity + 1
+
+        env._record_overload()
+
+        self.assertEqual(env.lead_time_values, [2] * env.cfg.K)
+
+    def test_handover_induced_migration_is_counted(self):
+        env = SDVNEnv(Config(R=6, K=3, vehicles=30, ticks=4,
+                             handover_induce_window=1, seed=13))
+        obs = env.reset()
+        action = next(
+            i for i, migration in enumerate(obs["action_map"])
+            if migration is not None and obs["action_mask"][i]
+        )
+        switch, target = obs["action_map"][action]
+        env.t = 5
+        env.last_handover_tick = 4
+
+        env._apply_migration(switch, target)
+
+        self.assertEqual(env.handover_induced_migrations, 1)
+
+    def test_handover_storm_metric_activates_at_threshold(self):
+        env = SDVNEnv(Config(R=6, K=3, vehicles=30, ticks=2,
+                             handover_storm_threshold=0.0, seed=14))
+        env.reset()
+        env.step(0)
+
+        self.assertGreater(env.handover_storm_ticks, 0)
+        self.assertTrue(np.isfinite(env.metrics()["handover_storm_imbalance_mean"]))
+
     def test_migration_age_observation_is_bounded(self):
         env = SDVNEnv(Config(R=3, K=3, vehicles=30, ticks=2, seed=2))
         features = env._features()
