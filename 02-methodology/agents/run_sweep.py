@@ -24,7 +24,7 @@ from train_recurrent_dqn import evaluate_recurrent, train_one as train_recurrent
 
 def aggregate(rows: list[dict]) -> dict:
     keys = ["jain_mean", "p95_latency", "packet_loss_rate", "overload_events",
-            "migrations", "migration_cost", "remigrations",
+            "blackout_ticks", "migrations", "migration_cost", "remigrations",
             "handover_induced_migrations", "handover_induced_migration_rate",
             "lead_time_mean", "lead_time_events", "handover_storm_ticks",
             "handover_storm_imbalance_mean"]
@@ -50,6 +50,8 @@ def main() -> None:
     parser.add_argument("--controllers", type=int, default=3)
     parser.add_argument("--mu", type=float, default=45.0)
     parser.add_argument("--hotspot", type=float, default=5.0)
+    parser.add_argument("--migration-blackout", type=int, default=0)
+    parser.add_argument("--blackout-service-mult", type=float, default=0.5)
     parser.add_argument("--include-recurrent", action="store_true")
     parser.add_argument("--output", required=True)
     args = parser.parse_args()
@@ -63,6 +65,9 @@ def main() -> None:
         "mu_override": args.mu,
         "hotspot_mult": args.hotspot,
     }
+    if args.migration_blackout:
+        env_config["migration_blackout"] = args.migration_blackout
+        env_config["blackout_service_mult"] = args.blackout_service_mult
     rows: list[dict] = []
     for policy in ["B0_static", "B1_greedy", "B2_threshold", "B3_random"]:
         for seed in eval_seeds:
