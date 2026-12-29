@@ -55,6 +55,8 @@ class Config:
     # actuator
     mig_cost_msg: float = 4.0
     mig_cost_sync: float = 0.06   # per unit of in-flight state transferred
+    migration_blackout: int = 0    # ticks of reduced service on target after migration
+    blackout_service_mult: float = 0.5  # target service capacity during blackout
     cooldown: int = 30         # ticks before the same switch may move again
     s_cand: int = 3           # most-loaded switches exposed as action candidates
     # reward
@@ -127,6 +129,8 @@ class SDVNEnv:
         self.request_queues = [deque() for _ in range(c.K)]
         self.response_times: list[float] = []
         self.overload_streak = np.zeros(c.K, dtype=int)
+        self.blackout_remaining = np.zeros(c.K, dtype=int)
+        self.blackout_ticks = 0
         self.last_mig_tick = np.full(c.R, -10 ** 6, dtype=float)  # for re-migration detection
         self._last_remig = False
         self.last_ctrl = self.rsu_ctrl.copy()     # current owner of each RSU
@@ -202,8 +206,13 @@ class SDVNEnv:
         c = self.cfg
         arrivals = self.rng.poisson(np.maximum(lam, 0.0))
         qmax = max(1, int(math.floor(c.queue_cap_mult * c.mu)))
-        service = max(1, int(math.floor(c.mu)))
         for k, count in enumerate(arrivals.astype(int)):
+            if self.blackout_remaining[k] > 0:
+                service = max(1, int(math.floor(c.mu * c.blackout_service_mult)))
+                self.blackout_ticks += 1
+                self.blackout_remaining[k] -= 1
+            else:
+                service = max(1, int(math.floor(c.mu)))
             self.request_queues[k].extend([self.t] * int(count))
             overflow = max(0, len(self.request_queues[k]) - qmax)
             for _ in range(overflow):
@@ -323,6 +332,10 @@ class SDVNEnv:
         self.last_ctrl[switch] = target
         self.since_mig[switch] = 0
         self.last_mig_tick[switch] = self.t
+        if c.migration_blackout > 0:
+            self.blackout_remaining[target] = max(
+                self.blackout_remaining[target], c.migration_blackout
+            )
         self.migrations += 1
         self.migration_cost += cost
         self.remigrations += int(remig)
@@ -427,6 +440,7 @@ class SDVNEnv:
             "p95_latency": float(np.percentile(response, 95)),
             "overload_events": float(len(self.overload_onset)),
             "overload_ticks": float(self.overload_ticks),
+            "blackout_ticks": float(self.blackout_ticks),
             "migrations": float(self.migrations),
             "migration_cost": float(self.migration_cost),
             "remigrations": float(self.remigrations),

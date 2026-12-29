@@ -53,6 +53,20 @@ class EnvironmentContractTests(unittest.TestCase):
         self.assertTrue(np.isfinite(obs["flat_norm"]).all())
         self.assertLess(np.max(np.abs(obs["flat_norm"])), 5.0)
 
+    def test_migration_blackout_reduces_target_service_and_is_counted(self):
+        env = SDVNEnv(Config(R=6, K=3, vehicles=30, ticks=4,
+                             migration_blackout=2, seed=11))
+        obs = env.reset()
+        action = next(
+            i for i, migration in enumerate(obs["action_map"])
+            if migration is not None and obs["action_mask"][i]
+        )
+
+        env.step(action)
+
+        self.assertGreater(env.blackout_ticks, 0)
+        self.assertTrue((env.blackout_remaining >= 0).all())
+
     def test_migration_age_observation_is_bounded(self):
         env = SDVNEnv(Config(R=3, K=3, vehicles=30, ticks=2, seed=2))
         features = env._features()
