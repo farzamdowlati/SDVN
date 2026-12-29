@@ -98,7 +98,7 @@ def main() -> None:
         args.seed,
         env_config,
         args.episodes,
-        DQNConfig(),
+        DQNConfig(seed=args.seed),
         args.checkpoint,
     )
     evaluation = evaluate_dqn(agent, env_config, eval_seeds) if eval_seeds else []

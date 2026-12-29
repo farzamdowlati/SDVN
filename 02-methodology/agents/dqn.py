@@ -27,6 +27,7 @@ class DQNConfig:
     epsilon_end: float = 0.05
     epsilon_decay: float = 0.995
     device: str = "cpu"
+    seed: int = 0
 
 
 class QNetwork(nn.Module):
@@ -63,8 +64,9 @@ class ReplayBuffer:
         if len(self.items) > self.capacity:
             self.items.pop(0)
 
-    def sample(self, batch_size: int):
-        batch = random.sample(self.items, batch_size)
+    def sample(self, batch_size: int, rng: random.Random | None = None):
+        rng = rng or random
+        batch = rng.sample(self.items, batch_size)
         states = np.stack([b[0] for b in batch])
         actions = np.array([b[1] for b in batch], dtype=np.int64)
         rewards = np.array([b[2] for b in batch], dtype=np.float32)
@@ -80,6 +82,9 @@ class DQNAgent:
         self.state_dim = int(state_dim)
         self.action_dim = int(action_dim)
         self.device = torch.device(self.config.device)
+        torch.manual_seed(self.config.seed)
+        self._random = random.Random(self.config.seed)
+        self._rng = np.random.default_rng(self.config.seed)
         self.online = QNetwork(self.state_dim, self.action_dim, self.config.hidden).to(self.device)
         self.target = QNetwork(self.state_dim, self.action_dim, self.config.hidden).to(self.device)
         self.target.load_state_dict(self.online.state_dict())
@@ -88,7 +93,6 @@ class DQNAgent:
         self.epsilon = float(self.config.epsilon_start)
         self._train_calls = 0
         self.last_loss: float | None = None
-        self._rng = np.random.default_rng(0)
 
     def q_values(self, state) -> torch.Tensor:
         x = torch.as_tensor(np.asarray(state, dtype=np.float32), device=self.device).unsqueeze(0)
@@ -141,7 +145,7 @@ class DQNAgent:
         if len(self.buffer.items) < self.config.batch_size:
             return None
         states, actions, rewards, next_states, dones, next_masks = self.buffer.sample(
-            self.config.batch_size
+            self.config.batch_size, self._random
         )
         states_t = torch.as_tensor(states, dtype=torch.float32, device=self.device)
         actions_t = torch.as_tensor(actions, dtype=torch.long, device=self.device)

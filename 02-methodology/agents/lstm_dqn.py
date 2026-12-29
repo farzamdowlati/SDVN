@@ -12,7 +12,7 @@ from dqn import DQNAgent, DQNConfig, observation_vector
 
 @dataclass
 class LSTMDQNConfig:
-    hidden: int = 32
+    hidden: int = 64
     learning_rate: float = 1e-3
     batch_size: int = 32
     buffer_size: int = 10_000
@@ -22,6 +22,7 @@ class LSTMDQNConfig:
     epsilon_decay: float = 0.995
     forecaster_lr: float = 1e-3
     forecast_scale: float = 1.0
+    seed: int = 0
 
 
 class LSTMForecaster(nn.Module):
@@ -51,6 +52,7 @@ class LSTMForecaster(nn.Module):
 class LSTMDQNAgent:
     def __init__(self, obs: dict, action_dim: int, config: LSTMDQNConfig | None = None):
         self.config = config or LSTMDQNConfig()
+        torch.manual_seed(self.config.seed)
         window = np.asarray(obs["window"])
         self.window_shape = window.shape
         self.feature_dim = int(window.shape[1] * window.shape[2])
@@ -75,6 +77,7 @@ class LSTMDQNAgent:
                 epsilon_start=self.config.epsilon_start,
                 epsilon_end=self.config.epsilon_end,
                 epsilon_decay=self.config.epsilon_decay,
+                seed=self.config.seed,
             ),
         )
         self.epsilon = self.dqn.epsilon

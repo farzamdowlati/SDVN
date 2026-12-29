@@ -97,7 +97,7 @@ def main() -> None:
     }
     if args.mu:
         env_config["mu_override"] = args.mu
-    history, agent = train_one(args.seed, env_config, args.episodes, LSTMDQNConfig(), args.checkpoint)
+    history, agent = train_one(args.seed, env_config, args.episodes, LSTMDQNConfig(seed=args.seed), args.checkpoint)
     evaluation = evaluate_lstm_dqn(agent, env_config, eval_seeds) if eval_seeds else []
     payload = {
         "name": "B5_lstm_forecast_dqn",

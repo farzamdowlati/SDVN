@@ -59,6 +59,18 @@ class DQNAgentTests(unittest.TestCase):
         if loss is not None:
             self.assertTrue(np.isfinite(loss))
 
+    def test_same_seed_initializes_identical_q_values(self):
+        first = DQNAgent(
+            self.obs["flat"].shape[0], self.env.action_dim(), DQNConfig(hidden=16, seed=5)
+        )
+        second = DQNAgent(
+            self.obs["flat"].shape[0], self.env.action_dim(), DQNConfig(hidden=16, seed=5)
+        )
+        np.testing.assert_allclose(
+            first.q_values(self.obs["flat"]).numpy(),
+            second.q_values(self.obs["flat"]).numpy(),
+        )
+
     def test_checkpoint_round_trip_preserves_q_values(self):
         with tempfile.TemporaryDirectory() as directory:
             path = str(pathlib.Path(directory) / "dqn.pt")
