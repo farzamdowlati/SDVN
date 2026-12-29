@@ -52,13 +52,26 @@ def train_one(seed: int, env_config: dict, episodes: int, config: LSTMDQNConfig,
         })
         history.append(metrics)
     if checkpoint:
-        torch.save({
-            "config": config.__dict__,
-            "env_config": env_config,
-            "forecaster": agent.forecaster.state_dict(),
-            "dqn": agent.dqn.online.state_dict(),
-        }, checkpoint)
-    return history
+        agent.save(checkpoint)
+    return history, agent
+
+
+def evaluate_lstm_dqn(agent: LSTMDQNAgent, env_config: dict, eval_seeds: list[int]):
+    rows = []
+    for seed in eval_seeds:
+        env = SDVNEnv(Config(**env_config, seed=seed))
+        obs = env.reset()
+        state = agent.state(obs)
+        done = False
+        while not done:
+            action = agent.select_action(state, obs["action_mask"], explore=False)
+            next_obs, _, done, _ = env.step(action)
+            state = agent.state(next_obs)
+            obs = next_obs
+        metrics = env.metrics()
+        metrics.update({"seed": seed, "greedy": True})
+        rows.append(metrics)
+    return rows
 
 
 def main() -> None:
@@ -72,7 +85,9 @@ def main() -> None:
     parser.add_argument("--hotspot", type=float, default=1.0)
     parser.add_argument("--json", required=True)
     parser.add_argument("--checkpoint")
+    parser.add_argument("--eval-seeds", default="")
     args = parser.parse_args()
+    eval_seeds = [int(x) for x in args.eval_seeds.split(",") if x.strip()]
     env_config = {
         "ticks": args.ticks,
         "vehicles": args.vehicles,
@@ -82,13 +97,16 @@ def main() -> None:
     }
     if args.mu:
         env_config["mu_override"] = args.mu
-    history = train_one(args.seed, env_config, args.episodes, LSTMDQNConfig(), args.checkpoint)
-    pathlib.Path(args.json).write_text(json.dumps({
-        "name": "B5_lstm_forecast_dqn_smoke",
+    history, agent = train_one(args.seed, env_config, args.episodes, LSTMDQNConfig(), args.checkpoint)
+    evaluation = evaluate_lstm_dqn(agent, env_config, eval_seeds) if eval_seeds else []
+    payload = {
+        "name": "B5_lstm_forecast_dqn",
         "config": env_config,
         "history": history,
-    }, indent=2, sort_keys=True) + "\n")
-    print(f"wrote {args.json} ({len(history)} episodes)")
+        "evaluation": evaluation,
+    }
+    pathlib.Path(args.json).write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
+    print(f"wrote {args.json} ({len(history)} episodes, {len(evaluation)} evaluation runs)")
 
 
 if __name__ == "__main__":

@@ -1,5 +1,6 @@
 import pathlib
 import sys
+import tempfile
 import unittest
 
 import numpy as np
@@ -57,6 +58,16 @@ class DQNAgentTests(unittest.TestCase):
         self.assertTrue(all(torch_equal(a, b) for a, b in zip(before, after)) is False)
         if loss is not None:
             self.assertTrue(np.isfinite(loss))
+
+    def test_checkpoint_round_trip_preserves_q_values(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = str(pathlib.Path(directory) / "dqn.pt")
+            self.agent.save(path)
+            loaded = DQNAgent.load(path)
+            np.testing.assert_allclose(
+                self.agent.q_values(self.obs["flat"]).numpy(),
+                loaded.q_values(self.obs["flat"]).numpy(),
+            )
 
 
 def torch_equal(a, b):

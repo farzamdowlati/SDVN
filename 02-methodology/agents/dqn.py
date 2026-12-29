@@ -108,6 +108,29 @@ class DQNAgent:
             self.epsilon * self.config.epsilon_decay,
         )
 
+    def save(self, path: str) -> None:
+        torch.save(
+            {
+                "config": self.config.__dict__,
+                "state_dim": self.state_dim,
+                "action_dim": self.action_dim,
+                "state_dict": self.online.state_dict(),
+            },
+            path,
+        )
+
+    @classmethod
+    def load(cls, path: str) -> "DQNAgent":
+        payload = torch.load(path, weights_only=False)
+        agent = cls(
+            int(payload["state_dim"]),
+            int(payload["action_dim"]),
+            DQNConfig(**payload["config"]),
+        )
+        agent.online.load_state_dict(payload["state_dict"])
+        agent.target.load_state_dict(payload["state_dict"])
+        return agent
+
     def train_step(self) -> float | None:
         if len(self.buffer.items) < self.config.batch_size:
             return None

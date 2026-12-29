@@ -47,12 +47,23 @@ def train_one(seed: int, env_config: dict, episodes: int, agent_config: DQNConfi
         })
         history.append(metrics)
     if checkpoint:
-        torch.save({
-            "agent_config": agent_config.__dict__,
-            "env_config": env_config,
-            "state_dict": agent.online.state_dict(),
-        }, checkpoint)
-    return history
+        agent.save(checkpoint)
+    return history, agent
+
+
+def evaluate_dqn(agent: DQNAgent, env_config: dict, eval_seeds: list[int]):
+    rows = []
+    for seed in eval_seeds:
+        env = SDVNEnv(Config(**env_config, seed=seed))
+        obs = env.reset()
+        done = False
+        while not done:
+            action = agent.select_action(obs["flat"], obs["action_mask"], explore=False)
+            obs, _, done, _ = env.step(action)
+        metrics = env.metrics()
+        metrics.update({"seed": seed, "greedy": True})
+        rows.append(metrics)
+    return rows
 
 
 def main() -> None:
@@ -66,7 +77,9 @@ def main() -> None:
     parser.add_argument("--hotspot", type=float, default=1.0)
     parser.add_argument("--json", required=True)
     parser.add_argument("--checkpoint")
+    parser.add_argument("--eval-seeds", default="")
     args = parser.parse_args()
+    eval_seeds = [int(x) for x in args.eval_seeds.split(",") if x.strip()]
     env_config = {
         "ticks": args.ticks,
         "vehicles": args.vehicles,
@@ -76,19 +89,22 @@ def main() -> None:
     }
     if args.mu:
         env_config["mu_override"] = args.mu
-    history = train_one(
+    history, agent = train_one(
         args.seed,
         env_config,
         args.episodes,
         DQNConfig(),
         args.checkpoint,
     )
-    pathlib.Path(args.json).write_text(json.dumps({
-        "name": "B4_dqn_smoke",
+    evaluation = evaluate_dqn(agent, env_config, eval_seeds) if eval_seeds else []
+    payload = {
+        "name": "B4_dqn",
         "config": env_config,
         "history": history,
-    }, indent=2, sort_keys=True) + "\n")
-    print(f"wrote {args.json} ({len(history)} episodes)")
+        "evaluation": evaluation,
+    }
+    pathlib.Path(args.json).write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
+    print(f"wrote {args.json} ({len(history)} episodes, {len(evaluation)} evaluation runs)")
 
 
 if __name__ == "__main__":

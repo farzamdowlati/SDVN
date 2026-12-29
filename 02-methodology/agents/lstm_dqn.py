@@ -91,6 +91,25 @@ class LSTMDQNAgent:
     def train_step(self) -> float | None:
         return self.dqn.train_step()
 
+    def save(self, path: str) -> None:
+        torch.save(
+            {
+                "config": self.config.__dict__,
+                "forecaster": self.forecaster.state_dict(),
+                "dqn": self.dqn.online.state_dict(),
+            },
+            path,
+        )
+
+    @classmethod
+    def load(cls, path: str, obs: dict, action_dim: int) -> "LSTMDQNAgent":
+        payload = torch.load(path, weights_only=False)
+        agent = cls(obs, action_dim, LSTMDQNConfig(**payload["config"]))
+        agent.forecaster.load_state_dict(payload["forecaster"])
+        agent.dqn.online.load_state_dict(payload["dqn"])
+        agent.dqn.target.load_state_dict(payload["dqn"])
+        return agent
+
     def _forecast_target(self, next_window) -> np.ndarray:
         window = np.asarray(next_window, dtype=np.float32)
         raw = window[-1, :, 0:2].sum(axis=1)

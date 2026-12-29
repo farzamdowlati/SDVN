@@ -1,5 +1,6 @@
 import pathlib
 import sys
+import tempfile
 import unittest
 
 import numpy as np
@@ -43,6 +44,20 @@ class LSTMDQNAgentTests(unittest.TestCase):
         )
         raw = np.asarray(self.next_obs["window"], dtype=np.float32)[-1, :, 0:2].sum(axis=1)
         np.testing.assert_allclose(agent._forecast_target(self.next_obs["window"]), raw / 10.0)
+
+    def test_checkpoint_round_trip_preserves_forecast_and_q_values(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = str(pathlib.Path(directory) / "lstm_dqn.pt")
+            self.agent.save(path)
+            loaded = LSTMDQNAgent.load(path, self.obs, self.env.action_dim())
+            np.testing.assert_allclose(
+                self.agent.forecast(self.obs["window"]).numpy(),
+                loaded.forecast(self.obs["window"]).numpy(),
+            )
+            np.testing.assert_allclose(
+                self.agent.state(self.obs),
+                loaded.state(self.obs),
+            )
 
     def test_greedy_pipeline_action_respects_mask(self):
         mask = self.obs["action_mask"].copy()
