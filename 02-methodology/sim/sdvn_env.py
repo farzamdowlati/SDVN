@@ -527,6 +527,8 @@ class SDVNEnv:
             "jain_mean": float(jain.mean()),
             "jain_p05": float(np.percentile(jain, 5)),
             "p95_latency": float(np.percentile(response, 95)),
+            "response_time_mean": float(response.mean()),
+            "response_time_p50": float(np.percentile(response, 50)),
             "overload_events": float(len(self.overload_onset)),
             "overload_ticks": float(self.overload_ticks),
             "overload_tick_fraction": float(self.overload_ticks / max(1, len(self.jain_hist) * self.cfg.K)),

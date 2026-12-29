@@ -1,0 +1,75 @@
+{
+  "blackouts": [
+    0.0
+  ],
+  "cells": {
+    "0.74|0": [
+      {
+        "current_load_jain_mean": 0.9876821023418947,
+        "current_max_load_mean": 38.256,
+        "jain_headroom_mean": 0.012302676422488912,
+        "max_load_headroom_mean": 3.923999999999999,
+        "oracle_load_jain_mean": 0.9999847787643836,
+        "oracle_max_load_mean": 34.332,
+        "seed": 100
+      },
+      {
+        "current_load_jain_mean": 0.9845659207297663,
+        "current_max_load_mean": 38.495,
+        "jain_headroom_mean": 0.015426724865524922,
+        "max_load_headroom_mean": 4.155999999999999,
+        "oracle_load_jain_mean": 0.9999926455952911,
+        "oracle_max_load_mean": 34.339,
+        "seed": 101
+      },
+      {
+        "current_load_jain_mean": 0.9822568062453679,
+        "current_max_load_mean": 40.237,
+        "jain_headroom_mean": 0.017731177578472784,
+        "max_load_headroom_mean": 5.084,
+        "oracle_load_jain_mean": 0.9999879838238408,
+        "oracle_max_load_mean": 35.153,
+        "seed": 102
+      }
+    ],
+    "0.95|0": [
+      {
+        "current_load_jain_mean": 0.9876821023418947,
+        "current_max_load_mean": 38.256,
+        "jain_headroom_mean": 0.012302676422488912,
+        "max_load_headroom_mean": 3.923999999999999,
+        "oracle_load_jain_mean": 0.9999847787643836,
+        "oracle_max_load_mean": 34.332,
+        "seed": 100
+      },
+      {
+        "current_load_jain_mean": 0.9845659207297663,
+        "current_max_load_mean": 38.495,
+        "jain_headroom_mean": 0.015426724865524922,
+        "max_load_headroom_mean": 4.155999999999999,
+        "oracle_load_jain_mean": 0.9999926455952911,
+        "oracle_max_load_mean": 34.339,
+        "seed": 101
+      },
+      {
+        "current_load_jain_mean": 0.9822568062453679,
+        "current_max_load_mean": 40.237,
+        "jain_headroom_mean": 0.017731177578472784,
+        "max_load_headroom_mean": 5.084,
+        "oracle_load_jain_mean": 0.9999879838238408,
+        "oracle_max_load_mean": 35.153,
+        "seed": 102
+      }
+    ]
+  },
+  "eval_seeds": [
+    100,
+    101,
+    102
+  ],
+  "ticks": 200,
+  "utilizations": [
+    0.74,
+    0.95
+  ]
+}
