@@ -24,26 +24,39 @@ from train_recurrent_dqn import evaluate_recurrent, train_one as train_recurrent
 
 def aggregate(rows: list[dict]) -> dict:
     keys = ["jain_mean", "p95_latency", "packet_loss_rate", "overload_events",
-            "blackout_ticks", "migrations", "migration_cost", "remigrations",
+            "overload_ticks", "blackout_ticks", "migrations", "migration_cost", "remigrations",
             "handover_induced_migrations", "handover_induced_migration_rate",
             "lead_time_mean", "lead_time_events", "handover_storm_ticks",
             "handover_storm_imbalance_mean"]
+    grouped = defaultdict(list)
+    for row in rows:
+        if row.get("train_seed") is not None:
+            unit = ("train", row["train_seed"])
+        else:
+            unit = ("eval", row.get("eval_seed"))
+        grouped[unit].append(row)
+    units = list(grouped.values())
     out = {}
     for key in keys:
-        values = np.array([float(r[key]) for r in rows], dtype=float)
+        unit_means = np.array([
+            np.mean([float(r[key]) for r in group])
+            for group in units
+        ], dtype=float)
         out[key] = {
-            "mean": float(values.mean()),
-            "std": float(values.std(ddof=1)) if len(values) > 1 else 0.0,
-            "ci95": float(1.96 * values.std(ddof=1) / np.sqrt(len(values))) if len(values) > 1 else 0.0,
+            "mean": float(unit_means.mean()),
+            "std": float(unit_means.std(ddof=1)) if len(unit_means) > 1 else 0.0,
+            "ci95": float(1.96 * unit_means.std(ddof=1) / np.sqrt(len(unit_means)))
+                    if len(unit_means) > 1 else 0.0,
         }
     out["n_runs"] = len(rows)
+    out["n_units"] = len(units)
     return out
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--train-seeds", required=True, help="comma-separated")
-    parser.add_argument("--eval-seeds", default="0,1,2")
+    parser.add_argument("--eval-seeds", default="100,101,102")
     parser.add_argument("--episodes", type=int, default=10)
     parser.add_argument("--ticks", type=int, default=200)
     parser.add_argument("--vehicles", type=int, default=100)
