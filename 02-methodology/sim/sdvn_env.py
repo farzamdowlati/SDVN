@@ -67,6 +67,7 @@ class Config:
     mig_cost_sync: float = 0.06   # per unit of in-flight state transferred
     migration_blackout: int = 0    # ticks of reduced service on target after migration
     blackout_service_mult: float = 0.5  # target service capacity during blackout
+    migration_blackout_ms: float = 0.0  # sub-second pause fraction on migration tick
     cooldown: int = 30         # ticks before the same switch may move again
     s_cand: int = 3           # most-loaded switches exposed as action candidates
     # reward
@@ -172,7 +173,9 @@ class SDVNEnv:
         self.response_times: list[float] = []
         self.overload_streak = np.zeros(c.K, dtype=int)
         self.blackout_remaining = np.zeros(c.K, dtype=int)
+        self.blackout_ms_remaining = np.zeros(c.K, dtype=float)
         self.blackout_ticks = 0
+        self.blackout_exposure_ms = 0.0
         self.last_mig_tick = np.full(c.R, -10 ** 6, dtype=float)  # for re-migration detection
         self._last_remig = False
         self.last_ctrl = self.rsu_ctrl.copy()     # current owner of each RSU
@@ -183,6 +186,7 @@ class SDVNEnv:
         self.arrivals_total = 0.0
         self.served_total = 0.0
         self.overload_ticks = 0
+        self.max_queue_hist: list[float] = []
         self.latencies: list[float] = []
         self.jain_hist: list[float] = []
         self.cost_hist: list[float] = []
@@ -254,6 +258,12 @@ class SDVNEnv:
                 service = max(1, int(math.floor(c.mu * c.blackout_service_mult)))
                 self.blackout_ticks += 1
                 self.blackout_remaining[k] -= 1
+            elif self.blackout_ms_remaining[k] > 0:
+                frac = min(1.0, self.blackout_ms_remaining[k] / 1000.0)
+                mult = 1.0 - frac * (1.0 - c.blackout_service_mult)
+                service = max(1, int(math.floor(c.mu * mult)))
+                self.blackout_exposure_ms += frac * 1000.0
+                self.blackout_ms_remaining[k] = max(0.0, self.blackout_ms_remaining[k] - 1000.0)
             else:
                 service = max(1, int(math.floor(c.mu)))
             self.request_queues[k].extend([self.t] * int(count))
@@ -385,6 +395,10 @@ class SDVNEnv:
             self.blackout_remaining[target] = max(
                 self.blackout_remaining[target], c.migration_blackout
             )
+        if c.migration_blackout_ms > 0:
+            self.blackout_ms_remaining[target] = max(
+                self.blackout_ms_remaining[target], c.migration_blackout_ms
+            )
         self.migrations += 1
         self.migration_cost += cost
         self.remigrations += int(remig)
@@ -475,6 +489,7 @@ class SDVNEnv:
         self.arrival_ewma = 0.7 * self.arrival_ewma + 0.3 * arrivals
 
         overload = self._record_overload()
+        self.max_queue_hist.append(float(self.queue.max()))
 
         jain = self._jain(self.queue + 1e-9)
         self.jain_hist.append(jain)
@@ -507,13 +522,19 @@ class SDVNEnv:
         handovers = np.array(self.handover_hist) if self.handover_hist else np.zeros(1)
         handover_mean = float(handovers.mean())
         handover_fano = float(handovers.var() / handover_mean) if handover_mean > 0 else 0.0
+        maxq = np.array(self.max_queue_hist) if self.max_queue_hist else np.zeros(1)
         return {
             "jain_mean": float(jain.mean()),
             "jain_p05": float(np.percentile(jain, 5)),
             "p95_latency": float(np.percentile(response, 95)),
             "overload_events": float(len(self.overload_onset)),
             "overload_ticks": float(self.overload_ticks),
+            "overload_tick_fraction": float(self.overload_ticks / max(1, len(self.jain_hist) * self.cfg.K)),
+            "max_queue_mean": float(maxq.mean()),
+            "max_queue_p95": float(np.percentile(maxq, 95)),
+            "max_controller_util_mean": float(maxq.mean() / max(self.cfg.mu, 1e-9)),
             "blackout_ticks": float(self.blackout_ticks),
+            "blackout_exposure_ms": float(self.blackout_exposure_ms),
             "migrations": float(self.migrations),
             "migration_cost": float(self.migration_cost),
             "remigrations": float(self.remigrations),

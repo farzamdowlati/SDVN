@@ -187,6 +187,18 @@ class EnvironmentContractTests(unittest.TestCase):
         self.assertLessEqual(np.max(np.abs(obs["time_features"])), 1.0)
         self.assertTrue(np.isfinite(obs["flat_norm"]).all())
 
+    def test_millisecond_blackout_counts_exposure(self):
+        env = SDVNEnv(Config(R=6, K=3, vehicles=30, ticks=4,
+                             migration_blackout_ms=100.0, seed=12))
+        obs = env.reset()
+        action = next(
+            i for i, migration in enumerate(obs["action_map"])
+            if migration is not None and obs["action_mask"][i]
+        )
+        env.step(action)
+        self.assertGreater(env.blackout_exposure_ms, 0.0)
+        self.assertIn("blackout_exposure_ms", env.metrics())
+
 
 if __name__ == "__main__":
     unittest.main()
