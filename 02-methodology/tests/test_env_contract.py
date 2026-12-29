@@ -199,6 +199,19 @@ class EnvironmentContractTests(unittest.TestCase):
         self.assertGreater(env.blackout_exposure_ms, 0.0)
         self.assertIn("blackout_exposure_ms", env.metrics())
 
+    def test_millisecond_blackout_actually_reduces_service(self):
+        env_a = SDVNEnv(Config(R=3, K=3, vehicles=30, ticks=2,
+                               migration_blackout_ms=1000.0, seed=3))
+        env_a.reset()
+        env_a.request_queues[0].extend([0] * 50)
+        env_a.blackout_ms_remaining[0] = 1000.0
+        env_a._serve_and_queue(np.zeros(3))
+        env_b = SDVNEnv(Config(R=3, K=3, vehicles=30, ticks=2, seed=3))
+        env_b.reset()
+        env_b.request_queues[0].extend([0] * 50)
+        env_b._serve_and_queue(np.zeros(3))
+        self.assertLess(env_a.served_total, env_b.served_total)
+
 
 if __name__ == "__main__":
     unittest.main()

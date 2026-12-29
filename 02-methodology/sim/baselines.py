@@ -26,8 +26,12 @@ def b0_static(env: SDVNEnv, obs) -> int:
 
 
 def b1_greedy(env: SDVNEnv, obs) -> int:
-    """Least-loaded-first, cost-blind: migrate whenever it improves the spread."""
-    load = env.queue + env.arrival_ewma
+    """Least-loaded-first on estimated per-switch load (includes hotspot weight)."""
+    c = env.cfg
+    if env.t < c.window:
+        return 0
+    switch_load = np.array([env._rsu_load_est(r) for r in range(c.R)], dtype=float)
+    load = np.bincount(env.last_ctrl, weights=switch_load, minlength=c.K)
     if load.max() - load.min() < 1e-9:
         return 0
     best, best_gain = 0, 0.0
@@ -37,7 +41,7 @@ def b1_greedy(env: SDVNEnv, obs) -> int:
         s, j = migration
         before = load.max() - load.min()
         trial = load.copy()
-        moved = env.zone_veh[s] * env.cfg.per_vehicle_rate
+        moved = switch_load[s]
         trial[env.last_ctrl[s]] -= moved
         trial[j] += moved
         gain = before - (trial.max() - trial.min())

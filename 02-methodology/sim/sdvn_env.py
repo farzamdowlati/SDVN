@@ -108,6 +108,10 @@ class SDVNEnv:
         if c.R % c.K:
             raise ValueError("R must be divisible by K")
         self.rng = np.random.default_rng(c.seed)
+        self.rng_init = np.random.default_rng([c.seed, 0])
+        self.rng_arrivals = np.random.default_rng([c.seed, 1])
+        self.rng_telemetry = np.random.default_rng([c.seed, 2])
+        self.rng_policy = np.random.default_rng([c.seed, 3])
         self.rsu_pos = np.linspace(0, c.road_len, c.R, endpoint=False)
         self.rsu_ctrl = np.repeat(np.arange(c.K), c.R // c.K)      # controller of each RSU
         # spatial demand heterogeneity: one contiguous hotspot block
@@ -135,28 +139,38 @@ class SDVNEnv:
     def reset(self) -> dict[str, Any]:
         c = self.cfg
         self.t = 0
-        # service rate sized from mean demand so utilisation = target_util at the
-        # reference (uniform) vehicle distribution; mobility/hotspots create the imbalance
-        mean_demand = c.vehicles * c.per_vehicle_rate * float(self.rsu_weight.mean())
+        self.rng_init = np.random.default_rng([c.seed, 0])
+        self.rng_arrivals = np.random.default_rng([c.seed, 1])
+        self.rng_telemetry = np.random.default_rng([c.seed, 2])
+        self.rng_policy = np.random.default_rng([c.seed, 3])
+        self.rng = self.rng_policy
+        # service rate sized from mean demand plus expected handover burst load
+        base_demand = c.vehicles * c.per_vehicle_rate * float(self.rsu_weight.mean())
+        spacing = c.road_len / c.R
+        expected_handovers = c.vehicles * (c.speed_mean / max(spacing, 1e-9))
+        mean_demand = base_demand + expected_handovers * c.handover_burst
         c.mu = c.mu_override if c.mu_override > 0 else mean_demand / (c.target_util * c.K)
         c.capacity = c.capacity_mult * c.mu
         self.rsu_weight = self._hotspot_weights(0)
         if c.platoon_corr > 0.0 and c.platoon_size > 1:
             groups = np.arange(c.vehicles) // c.platoon_size
             n_groups = int(groups.max()) + 1
-            centers = self.rng.uniform(0, c.road_len, n_groups)
-            self.veh_pos = (centers[groups] + self.rng.normal(0, c.platoon_spread, c.vehicles)) % c.road_len
-            group_offset = self.rng.normal(0, c.speed_sd, n_groups)
-            indiv_offset = self.rng.normal(0, c.speed_sd, c.vehicles)
+            centers = self.rng_init.uniform(0, c.road_len, n_groups)
+            self.veh_pos = (centers[groups] + self.rng_init.normal(0, c.platoon_spread, c.vehicles)) % c.road_len
+            group_offset = self.rng_init.normal(0, c.speed_sd, n_groups)
+            indiv_offset = self.rng_init.normal(0, c.speed_sd, c.vehicles)
             rho = float(np.clip(c.platoon_corr, 0.0, 1.0))
             speed = c.speed_mean + rho * group_offset[groups] + math.sqrt(max(0.0, 1.0 - rho * rho)) * indiv_offset
             self.veh_speed = np.clip(speed, 1.0, None)
         else:
-            self.veh_pos = self.rng.uniform(0, c.road_len, c.vehicles)
-            self.veh_speed = np.clip(self.rng.normal(c.speed_mean, c.speed_sd, c.vehicles), 1.0, None)
+            self.veh_pos = self.rng_init.uniform(0, c.road_len, c.vehicles)
+            self.veh_speed = np.clip(self.rng_init.normal(c.speed_mean, c.speed_sd, c.vehicles), 1.0, None)
         self.assoc = self._nearest_rsu(self.veh_pos)
         self.queue = np.zeros(c.K)
         self.arrival_ewma = np.zeros(c.K)
+        self.last_lam = np.zeros(c.K)
+        self.service_credit = np.zeros(c.K, dtype=float)
+        self.pending_migration_load = np.zeros(c.K, dtype=float)
         self.zone_veh = np.zeros(c.R, dtype=int)
         self.handover_in = np.zeros(c.K)          # handovers into each controller this tick
         self.handover_rate = np.zeros(c.K)        # ewma
@@ -189,8 +203,11 @@ class SDVNEnv:
         self.max_queue_hist: list[float] = []
         self.latencies: list[float] = []
         self.jain_hist: list[float] = []
+        self.queue_jain_hist: list[float] = []
+        self.load_util_hist: list[float] = []
         self.cost_hist: list[float] = []
         self.history: list[np.ndarray] = []       # per-tick per-controller feature rows
+        self._obs_action_table: list[tuple[int, int] | None] | None = None
         self.overload_onset: list[int] = []
         self.migrations = 0
         self.migration_cost = 0.0
@@ -221,7 +238,7 @@ class SDVNEnv:
         self.handover_in = np.zeros(c.K)
         changed = target != self.assoc
         if changed.any():
-            new_ctrl = self.rsu_ctrl[target[changed]]
+            new_ctrl = self.last_ctrl[target[changed]]
             np.add.at(self.handover_in, new_ctrl, 1)
             self.handover_total += int(changed.sum())
             self.last_handover_tick = self.t
@@ -251,31 +268,35 @@ class SDVNEnv:
         latency metric instead of treating queue length as latency.
         """
         c = self.cfg
-        arrivals = self.rng.poisson(np.maximum(lam, 0.0))
+        arrivals = self.rng_arrivals.poisson(np.maximum(lam, 0.0))
         qmax = max(1, int(math.floor(c.queue_cap_mult * c.mu)))
         for k, count in enumerate(arrivals.astype(int)):
+            capacity = c.mu
             if self.blackout_remaining[k] > 0:
-                service = max(1, int(math.floor(c.mu * c.blackout_service_mult)))
+                capacity = c.mu * c.blackout_service_mult
                 self.blackout_ticks += 1
                 self.blackout_remaining[k] -= 1
             elif self.blackout_ms_remaining[k] > 0:
                 frac = min(1.0, self.blackout_ms_remaining[k] / 1000.0)
-                mult = 1.0 - frac * (1.0 - c.blackout_service_mult)
-                service = max(1, int(math.floor(c.mu * mult)))
+                capacity = c.mu * (1.0 - frac)
                 self.blackout_exposure_ms += frac * 1000.0
                 self.blackout_ms_remaining[k] = max(0.0, self.blackout_ms_remaining[k] - 1000.0)
-            else:
-                service = max(1, int(math.floor(c.mu)))
+            self.service_credit[k] += capacity
+            service = int(math.floor(self.service_credit[k]))
             self.request_queues[k].extend([self.t] * int(count))
-            overflow = max(0, len(self.request_queues[k]) - qmax)
-            for _ in range(overflow):
-                self.request_queues[k].pop()
-            self.drops += float(overflow)
             served = min(len(self.request_queues[k]), service)
             for _ in range(served):
                 arrived_at = self.request_queues[k].popleft()
                 self.response_times.append(float(self.t + 1 - arrived_at))
             self.served_total += float(served)
+            if len(self.request_queues[k]) == 0:
+                self.service_credit[k] = 0.0
+            else:
+                self.service_credit[k] = max(0.0, self.service_credit[k] - served)
+            overflow = max(0, len(self.request_queues[k]) - qmax)
+            for _ in range(overflow):
+                self.request_queues[k].pop()
+            self.drops += float(overflow)
             self.queue[k] = float(len(self.request_queues[k]))
         self.arrivals_total += float(arrivals.sum())
         lat = self.queue / max(c.mu, 1e-9)
@@ -311,9 +332,7 @@ class SDVNEnv:
         """Return the top candidate switches owned by the hottest controller."""
         c = self.cfg
         switch_load = np.array([self._rsu_load_est(r) for r in range(c.R)])
-        controller_load = np.bincount(
-            self.last_ctrl, weights=switch_load, minlength=c.K
-        )
+        controller_load = self.queue
         hottest = int(np.argmax(controller_load))
         owned = np.flatnonzero(self.last_ctrl == hottest)
         ordered = sorted(owned.tolist(), key=lambda s: (-switch_load[s], s))
@@ -401,6 +420,7 @@ class SDVNEnv:
             )
         self.migrations += 1
         self.migration_cost += cost
+        self.pending_migration_load[target] += cost
         self.remigrations += int(remig)
         self._last_remig = bool(remig)
         return cost
@@ -438,10 +458,11 @@ class SDVNEnv:
         win[-len(self.history):] = np.stack(self.history)
         mask = np.ones(c.K)
         if c.telemetry_dropout > 0:
-            mask = (self.rng.random(c.K) > c.telemetry_dropout).astype(float)
+            mask = (self.rng_telemetry.random(c.K) > c.telemetry_dropout).astype(float)
             mask[0] = 1.0                                   # self-telemetry never drops
         obs = win * mask[None, :, None]
         action_map = self._action_table()
+        self._obs_action_table = action_map
         scales = np.array([
             max(c.queue_cap_mult * c.mu, 1.0),
             max(c.mu, 1.0),
@@ -473,9 +494,10 @@ class SDVNEnv:
     def step(self, action: int):
         c = self.cfg
         self._update_hotspot()
+        table = self._obs_action_table if self._obs_action_table is not None else self._action_table()
         cost = 0.0
-        action_valid = bool(0 <= action < self.action_dim() and self.action_mask()[action])
-        migration = self.action_to_migration(action) if 0 <= action < self.action_dim() else None
+        action_valid = bool(0 <= action < self.action_dim() and self.action_mask(table)[action])
+        migration = self.action_to_migration(action, table) if 0 <= action < self.action_dim() else None
         if action_valid and migration is not None:
             s, j = migration
             cost = self._apply_migration(s, j)
@@ -485,13 +507,19 @@ class SDVNEnv:
         self._mobility()
         self.handover_hist.append(float(self.handover_in.sum()))
         lam = self._demand()
+        lam = lam + self.pending_migration_load
+        self.last_lam = lam.copy()
+        self.pending_migration_load[:] = 0.0
         arrivals, lat = self._serve_and_queue(lam)
         self.arrival_ewma = 0.7 * self.arrival_ewma + 0.3 * arrivals
 
         overload = self._record_overload()
         self.max_queue_hist.append(float(self.queue.max()))
 
-        jain = self._jain(self.queue + 1e-9)
+        queue_jain = self._jain(self.queue + 1e-9)
+        self.queue_jain_hist.append(queue_jain)
+        jain = self._jain(lam + 1e-9)
+        self.load_util_hist.append(float(lam.max() / max(c.mu, 1e-9)))
         self.jain_hist.append(jain)
         self.cost_hist.append(cost)
         if float(self.handover_in.sum()) >= c.handover_storm_threshold:
@@ -523,8 +551,11 @@ class SDVNEnv:
         handover_mean = float(handovers.mean())
         handover_fano = float(handovers.var() / handover_mean) if handover_mean > 0 else 0.0
         maxq = np.array(self.max_queue_hist) if self.max_queue_hist else np.zeros(1)
+        load_util = np.array(self.load_util_hist) if self.load_util_hist else np.zeros(1)
+        realized_util = self.arrivals_total / max(1.0, self.cfg.K * self.cfg.mu * max(1, len(self.jain_hist)))
         return {
             "jain_mean": float(jain.mean()),
+            "queue_jain_mean": float(np.mean(self.queue_jain_hist)) if self.queue_jain_hist else 0.0,
             "jain_p05": float(np.percentile(jain, 5)),
             "p95_latency": float(np.percentile(response, 95)),
             "response_time_mean": float(response.mean()),
@@ -534,7 +565,10 @@ class SDVNEnv:
             "overload_tick_fraction": float(self.overload_ticks / max(1, len(self.jain_hist) * self.cfg.K)),
             "max_queue_mean": float(maxq.mean()),
             "max_queue_p95": float(np.percentile(maxq, 95)),
-            "max_controller_util_mean": float(maxq.mean() / max(self.cfg.mu, 1e-9)),
+            "max_queue_over_mu_mean": float(maxq.mean() / max(self.cfg.mu, 1e-9)),
+            "max_controller_load_ratio_mean": float(load_util.mean()),
+            "max_controller_load_ratio_p95": float(np.percentile(load_util, 95)),
+            "realized_utilization": float(realized_util),
             "blackout_ticks": float(self.blackout_ticks),
             "blackout_exposure_ms": float(self.blackout_exposure_ms),
             "migrations": float(self.migrations),

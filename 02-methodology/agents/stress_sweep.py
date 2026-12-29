@@ -18,9 +18,11 @@ from dqn import DQNConfig
 from sdvn_env import Config, SDVNEnv
 from train_dqn import evaluate_dqn, train_one
 
-KEYS = ["jain_mean", "max_controller_util_mean", "max_queue_mean", "overload_ticks",
-        "overload_tick_fraction", "migrations", "migration_cost", "remigrations",
-        "blackout_exposure_ms", "packet_loss_rate", "handover_fano"]
+KEYS = ["jain_mean", "queue_jain_mean", "max_controller_load_ratio_mean",
+        "max_controller_load_ratio_p95", "max_queue_over_mu_mean",
+        "realized_utilization", "overload_ticks", "overload_tick_fraction",
+        "migrations", "migration_cost", "remigrations", "blackout_exposure_ms",
+        "packet_loss_rate", "handover_fano"]
 
 
 def run_policy(policy_factory, env_config: dict, seed: int) -> dict:
@@ -106,10 +108,10 @@ def main() -> None:
             for pname in ["B1_greedy_budget2", "B2_threshold", "B4_dqn"]:
                 s = aggregate([r for r in cells if r["policy"] == pname])
                 print(f"util={util} blackout={bms:g}ms {pname} "
-                      f"maxutil={s['max_controller_util_mean']['mean']:.3f} "
+                      f"realutil={s['realized_utilization']['mean']:.3f} "
+                      f"maxratio={s['max_controller_load_ratio_mean']['mean']:.3f} "
                       f"ovfrac={s['overload_tick_fraction']['mean']:.3f} "
                       f"mig={s['migrations']['mean']:.1f} "
-                      f"bo_ms={s['blackout_exposure_ms']['mean']:.1f} "
                       f"jain={s['jain_mean']['mean']:.3f} "
                       f"ci=({s['jain_mean']['ci_low']:.3f},{s['jain_mean']['ci_high']:.3f})")
     grouped = defaultdict(list)
