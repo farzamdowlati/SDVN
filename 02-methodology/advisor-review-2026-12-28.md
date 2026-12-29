@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-28  
 **Reviewer model:** `claude-sonnet-5-5`, reasoning effort `high`  
-**Full response:** stored in Obsidian at `Investigations/2026-12-28-advisor-review-of-progress-report.md` (response was truncated at the 8,000-token cap; not resent).
+**Full response:** stored in Obsidian at `Investigations/2026-12-28-advisor-review-of-progress-report.md` (complete response, `finish_reason: stop`, 6,487 completion tokens).
 
 ## Verdict from the review
 
@@ -20,6 +20,12 @@ The simulator is well instrumented and the debugging trail is honest, but the cu
 8. **Metrics need reform.** p95 is quantized in 1-tick steps; Jain is saturated; mobility metrics were built but not put in the report; re-migration/ping-pong should be reported directly.
 9. **Regime is underloaded and must be stated.** Verified locally: at 100 vehicles and `mu=45`, total load/utilization is `0.302`, max controller utilization `0.604`. This explains why random/greedy can both reach high Jain. Need a utilization-around-70–90% primary regime and held-out regimes.
 10. **Action space fixed at 3 controllers.** Do not claim distributed scalability beyond that scope.
+11. **B4 is effectively a learned threshold.** Because action slots remap switch identity by load rank, the agent learns roughly "move the top-ranked switch from hot to cold, and decide when." Call it that; B1 is a cost-blind greedy with a hand-designed trigger.
+12. **Post-hoc tuning/forking paths.** The blackout model appeared after agents lost to B1, and the four fixes were made against evaluation results. Call the current protocol a *frozen protocol*, not a pre-registration.
+13. **Headline metric issue.** B3 random reaches 0.991 Jain; Jain is saturated. Report overload duration and max-controller load alongside Jain; demote p95 because it is quantized.
+14. **Need a Pareto claim, not a single point.** Sweep learned policies over cost weight λ and heuristics over threshold/cooldown/migration budget; a single operating point is not enough.
+15. **Training budget and forecast diagnostics.** The advisor recommends a 100–500+ episode budget sweep with learning curves, forecast MAE against persistence and moving average, and an oracle-forecast/oracle-persistence comparator before deciding B5's fate.
+16. **Break-even blackout framing.** The most promising contribution is a break-even blackout curve: above some blackout length, B1's churn cost outweighs its fairness gain.
 
 ## Claims to drop or narrow
 
@@ -30,14 +36,20 @@ The simulator is well instrumented and the debugging trail is honest, but the cu
 - Never present absolute latency values.
 - Do not make a positive or negative claim about B5 yet.
 
-## Revised immediate order (advisor-guided)
+## Revised immediate order (advisor-guided, full response)
 
-1. **Audit evaluation protocol:** seed disjointness, utilization, lead-time and cost definitions; add CIs and paired tests.
-2. **Training diagnostics:** learning curves, longer training, oracle forecast, forecast vs persistence.
-3. **Tuned heuristic baseline:** hysteresis/cooldown/migration-budget baseline; compare against the Pareto frontier.
-4. **Choose a defensible primary regime:** utilization around 70–90%, with held-out density/service-rate regimes.
-5. **Blackout sweep:** bounded sensitivity range, all B0–B5/R1, report spread; no single-point headline.
-6. **Then literature full-text checks, B6 Marwein, SUMO traces, Tier-2 Mininet-WiFi/Ryu.**
+1. **Fix the protocol.** Make eval seeds disjoint from training seeds, use CIs over training seeds with paired comparisons, and freeze the simulator. Keep every seed, including collapsed ones.
+2. **Add the missing in-simulator comparators.**
+   - tuned threshold with hysteresis/cooldown
+   - greedy with a migration budget
+   - B4 with an oracle forecast
+   - B4 with a persistence forecast
+   - B6 Marwein-style, labeled honestly as a reimplementation
+3. **Run a training-budget sweep and forecast-quality evaluation.** 100–500+ episodes with learning curves; MAE against persistence and moving average. Decide B5's fate here.
+4. **Produce the Pareto frontier and blackout sweep.** Sweep learned λ and heuristic threshold/cooldown/budget; add overload-duration; demote p95; report variance.
+5. **Literature full-text checks** timeboxed in parallel; they affect framing, so do not leave them last.
+6. **SUMO traces** to test whether results survive realistic mobility.
+7. **Tier-2 Mininet-WiFi/Ryu**, shrunk to one purpose: measure actual migration disruption to ground the blackout parameter.
 
 ## What remains genuinely promising
 
