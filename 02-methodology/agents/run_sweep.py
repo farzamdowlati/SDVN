@@ -16,8 +16,10 @@ sys.path.insert(0, str(ROOT / "agents"))
 from dqn import DQNConfig
 from experiment_runner import run_once
 from lstm_dqn import LSTMDQNConfig
+from recurrent_dqn import RecurrentDQNConfig
 from train_dqn import evaluate_dqn, train_one as train_dqn_one
 from train_lstm_dqn import evaluate_lstm_dqn, train_one as train_lstm_one
+from train_recurrent_dqn import evaluate_recurrent, train_one as train_recurrent_one
 
 
 def aggregate(rows: list[dict]) -> dict:
@@ -45,6 +47,7 @@ def main() -> None:
     parser.add_argument("--controllers", type=int, default=3)
     parser.add_argument("--mu", type=float, default=45.0)
     parser.add_argument("--hotspot", type=float, default=5.0)
+    parser.add_argument("--include-recurrent", action="store_true")
     parser.add_argument("--output", required=True)
     args = parser.parse_args()
     train_seeds = [int(x) for x in args.train_seeds.split(",") if x.strip()]
@@ -69,6 +72,13 @@ def main() -> None:
         history, agent = train_lstm_one(seed, env_config, args.episodes, LSTMDQNConfig(seed=seed), None)
         for r in evaluate_lstm_dqn(agent, env_config, eval_seeds):
             rows.append({"policy": "B5_lstm_dqn", "train_seed": seed, "eval_seed": r.pop("seed"), **r})
+        if args.include_recurrent:
+            history, agent = train_recurrent_one(
+                seed, env_config, args.episodes, RecurrentDQNConfig(seed=seed), None
+            )
+            for r in evaluate_recurrent(agent, env_config, eval_seeds):
+                rows.append({"policy": "R1_recurrent_dqn", "train_seed": seed,
+                             "eval_seed": r.pop("seed"), **r})
     grouped = defaultdict(list)
     for row in rows:
         grouped[row["policy"]].append(row)
