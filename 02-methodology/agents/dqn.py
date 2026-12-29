@@ -9,6 +9,12 @@ import torch
 from torch import nn
 
 
+def observation_vector(obs: dict) -> np.ndarray:
+    """Return the agent input, preferring the bounded normalized observation."""
+    key = "flat_norm" if "flat_norm" in obs else "flat"
+    return np.asarray(obs[key], dtype=np.float32)
+
+
 @dataclass
 class DQNConfig:
     hidden: int = 64

@@ -7,7 +7,7 @@ import numpy as np
 import torch
 from torch import nn
 
-from dqn import DQNAgent, DQNConfig
+from dqn import DQNAgent, DQNConfig, observation_vector
 
 
 @dataclass
@@ -56,7 +56,7 @@ class LSTMDQNAgent:
         self.forecaster_optimizer = torch.optim.Adam(
             self.forecaster.parameters(), lr=self.config.forecaster_lr
         )
-        state_dim = int(obs["flat"].shape[0]) + int(window.shape[1])
+        state_dim = int(observation_vector(obs).shape[0]) + int(window.shape[1])
         self.dqn = DQNAgent(
             state_dim,
             action_dim,
@@ -80,7 +80,7 @@ class LSTMDQNAgent:
 
     def state(self, obs: dict) -> np.ndarray:
         forecast = self.forecast(obs["window"]).numpy()
-        return np.concatenate([np.asarray(obs["flat"], dtype=np.float32), forecast])
+        return np.concatenate([observation_vector(obs), forecast])
 
     def select_action(self, state, action_mask, explore: bool = True) -> int:
         return self.dqn.select_action(state, action_mask, explore=explore)

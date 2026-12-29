@@ -45,6 +45,14 @@ class EnvironmentContractTests(unittest.TestCase):
 
         self.assertTrue(np.all(features[:, 2] == 17.0))
 
+    def test_flat_norm_is_finite_and_bounded_for_agent_inputs(self):
+        env = SDVNEnv(Config(R=15, K=3, vehicles=150, ticks=2, mu_override=45.0, seed=2))
+        obs = env.reset()
+
+        self.assertEqual(obs["flat_norm"].shape, obs["flat"].shape)
+        self.assertTrue(np.isfinite(obs["flat_norm"]).all())
+        self.assertLess(np.max(np.abs(obs["flat_norm"])), 5.0)
+
     def test_migration_age_observation_is_bounded(self):
         env = SDVNEnv(Config(R=3, K=3, vehicles=30, ticks=2, seed=2))
         features = env._features()

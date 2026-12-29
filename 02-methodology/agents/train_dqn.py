@@ -13,30 +13,33 @@ import torch
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "sim"))
 sys.path.insert(0, str(ROOT / "agents"))
-from dqn import DQNAgent, DQNConfig
+from dqn import DQNAgent, DQNConfig, observation_vector
 from sdvn_env import Config, SDVNEnv
 
 
 def train_one(seed: int, env_config: dict, episodes: int, agent_config: DQNConfig, checkpoint: str | None):
     env = SDVNEnv(Config(**env_config, seed=seed))
     obs = env.reset()
-    agent = DQNAgent(obs["flat"].shape[0], env.action_dim(), agent_config)
+    state = observation_vector(obs)
+    agent = DQNAgent(state.shape[0], env.action_dim(), agent_config)
     history = []
     for episode in range(episodes):
         obs = env.reset()
+        state = observation_vector(obs)
         done = False
         losses = []
         while not done:
-            action = agent.select_action(obs["flat"], obs["action_mask"], explore=True)
+            action = agent.select_action(state, obs["action_mask"], explore=True)
             next_obs, reward, done, info = env.step(action)
+            next_state = observation_vector(next_obs)
             agent.remember(
-                obs["flat"], action, reward, next_obs["flat"], float(done),
+                state, action, reward, next_state, float(done),
                 next_obs["action_mask"],
             )
             loss = agent.train_step()
             if loss is not None:
                 losses.append(loss)
-            obs = next_obs
+            obs, state = next_obs, next_state
         metrics = env.metrics()
         metrics.update({
             "episode": episode,
@@ -56,10 +59,12 @@ def evaluate_dqn(agent: DQNAgent, env_config: dict, eval_seeds: list[int]):
     for seed in eval_seeds:
         env = SDVNEnv(Config(**env_config, seed=seed))
         obs = env.reset()
+        state = observation_vector(obs)
         done = False
         while not done:
-            action = agent.select_action(obs["flat"], obs["action_mask"], explore=False)
+            action = agent.select_action(state, obs["action_mask"], explore=False)
             obs, _, done, _ = env.step(action)
+            state = observation_vector(obs)
         metrics = env.metrics()
         metrics.update({"seed": seed, "greedy": True})
         rows.append(metrics)

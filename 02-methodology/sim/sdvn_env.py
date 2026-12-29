@@ -365,9 +365,20 @@ class SDVNEnv:
             mask[0] = 1.0                                   # self-telemetry never drops
         obs = win * mask[None, :, None]
         action_map = self._action_table()
+        scales = np.array([
+            max(c.queue_cap_mult * c.mu, 1.0),
+            max(c.mu, 1.0),
+            max(c.mu, 1.0),
+            1.0,
+            max(float(c.vehicles), 1.0),
+            max(2.0 * c.handover_burst, 1.0),
+            max(c.since_mig_clip, 1.0),
+        ], dtype=np.float32)
+        norm = obs / scales[None, None, :]
         return {"window": obs.astype(np.float32),          # [window, K, F]
                 "mask": mask.astype(np.float32),           # [K]
                 "flat": np.concatenate([obs.reshape(-1), mask]).astype(np.float32),
+                "flat_norm": np.concatenate([norm.reshape(-1), mask]).astype(np.float32),
                 "legal": self.legal_actions(),
                 "action_map": action_map,
                 "action_mask": self.action_mask(action_map)}
