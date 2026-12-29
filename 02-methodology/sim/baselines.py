@@ -31,7 +31,10 @@ def b1_greedy(env: SDVNEnv, obs) -> int:
     if load.max() - load.min() < 1e-9:
         return 0
     best, best_gain = 0, 0.0
-    for s, j in obs["legal"]:
+    for action, migration in enumerate(obs["action_map"]):
+        if action == 0 or migration is None or not obs["action_mask"][action]:
+            continue
+        s, j = migration
         before = load.max() - load.min()
         trial = load.copy()
         moved = env.zone_veh[s] * env.cfg.per_vehicle_rate
@@ -39,7 +42,7 @@ def b1_greedy(env: SDVNEnv, obs) -> int:
         trial[j] += moved
         gain = before - (trial.max() - trial.min())
         if gain > best_gain:
-            best, best_gain = env.migration_to_action(s, j), gain
+            best, best_gain = action, gain
     return best
 
 
@@ -56,18 +59,22 @@ def b2_threshold(env: SDVNEnv, obs, headroom: float = 0.5) -> int:
         return 0
     j_target = int(cool[np.argmin(load[cool])])
     best = 0
-    for s, j in obs["legal"]:
+    for action, migration in enumerate(obs["action_map"]):
+        if action == 0 or migration is None or not obs["action_mask"][action]:
+            continue
+        s, j = migration
         if env.last_ctrl[s] == i and j == j_target:
-            best = env.migration_to_action(s, j)
+            best = action
             break
     return best
 
 
 def b3_random(env: SDVNEnv, obs) -> int:
-    if not obs["legal"]:
+    valid = np.flatnonzero(obs["action_mask"])
+    valid = valid[valid != 0]
+    if not len(valid):
         return 0
-    s, j = obs["legal"][int(env.rng.integers(0, len(obs["legal"])))]
-    return env.migration_to_action(s, j)
+    return int(valid[int(env.rng.integers(0, len(valid)))])
 
 
 BASELINES = {"B0_static": b0_static, "B1_greedy": b1_greedy,

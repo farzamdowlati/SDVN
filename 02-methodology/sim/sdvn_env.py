@@ -241,43 +241,71 @@ class SDVNEnv:
         return float(x.sum() ** 2 / (len(x) * (x ** 2).sum()))
 
     # ------------------------------------------------------------------ actuator
+    def _candidate_switches(self) -> list[int]:
+        """Return the top candidate switches owned by the hottest controller."""
+        c = self.cfg
+        switch_load = np.array([self._rsu_load_est(r) for r in range(c.R)])
+        controller_load = np.bincount(
+            self.last_ctrl, weights=switch_load, minlength=c.K
+        )
+        hottest = int(np.argmax(controller_load))
+        owned = np.flatnonzero(self.last_ctrl == hottest)
+        ordered = sorted(owned.tolist(), key=lambda s: (-switch_load[s], s))
+        return ordered[: c.s_cand]
+
+    def _action_table(self) -> list[tuple[int, int] | None]:
+        """Map fixed action slots to migrations; slot 0 is always no-op."""
+        table: list[tuple[int, int] | None] = [None] * self.action_dim()
+        slot = 1
+        targets = range(self.cfg.K)
+        for switch in self._candidate_switches():
+            for target in targets:
+                if target == self.last_ctrl[switch]:
+                    continue
+                table[slot] = (int(switch), int(target))
+                slot += 1
+        return table
+
     def legal_actions(self) -> list[tuple[int, int]]:
-        """[(switch, target_controller)] for the s_cand most-loaded switches."""
-        c = self.cfg
-        loads = np.array([self._rsu_load_est(r) for r in range(c.R)])
-        cand = np.argsort(-loads)[: c.s_cand]
-        acts = []
-        for s in cand:
-            if self.since_mig[s] < c.cooldown:
-                continue
-            for j in range(c.K):
-                if j != self.last_ctrl[s]:
-                    acts.append((int(s), int(j)))
-        return acts
+        """Return valid migrations while preserving fixed action-slot ordering."""
+        table = self._action_table()
+        mask = self.action_mask(table)
+        return [
+            table[i] for i in range(1, len(table))
+            if mask[i] and table[i] is not None
+        ]  # type: ignore[misc]
 
-    def migration_to_action(self, switch: int, target: int) -> int:
-        """Return the stable action ID for migrating one switch to a controller."""
-        c = self.cfg
-        if not (0 <= switch < c.R and 0 <= target < c.K):
-            raise ValueError("switch and target must be within the environment")
-        return 1 + switch * c.K + target
+    def action_id_for(self, switch: int, target: int) -> int:
+        """Return the current fixed-slot ID for a candidate migration."""
+        table = self._action_table()
+        try:
+            return table.index((int(switch), int(target)))
+        except ValueError as exc:
+            raise ValueError("migration is not in the current candidate table") from exc
 
-    def action_to_migration(self, action: int) -> tuple[int, int] | None:
-        """Decode a stable migration action; action 0 is the no-op."""
-        if action == 0:
-            return None
-        if not (0 < action < self.action_dim()):
+    def action_to_migration(
+        self, action: int, table: list[tuple[int, int] | None] | None = None
+    ) -> tuple[int, int] | None:
+        """Decode an action using the fixed table for the current observation."""
+        if not (0 <= action < self.action_dim()):
             raise ValueError(f"action must be in [0, {self.action_dim() - 1}]")
-        value = action - 1
-        return value // self.cfg.K, value % self.cfg.K
+        return (table or self._action_table())[action]
 
-    def action_mask(self) -> np.ndarray:
-        """Return valid-action mask without changing action semantics between steps."""
+    def action_mask(
+        self, table: list[tuple[int, int] | None] | None = None
+    ) -> np.ndarray:
+        """Return a fixed-length mask; cooldown only disables a slot."""
+        table = table or self._action_table()
         mask = np.zeros(self.action_dim(), dtype=bool)
         mask[0] = True
-        legal = set(self.legal_actions())
-        for switch, target in legal:
-            mask[self.migration_to_action(switch, target)] = True
+        for action, migration in enumerate(table[1:], start=1):
+            if migration is None:
+                continue
+            switch, target = migration
+            mask[action] = (
+                target != self.last_ctrl[switch]
+                and self.since_mig[switch] >= self.cfg.cooldown
+            )
         return mask
 
     def _rsu_load_est(self, r: int) -> float:
@@ -305,7 +333,7 @@ class SDVNEnv:
         return self.cfg.K * len(self.OBS_FIELDS) + self.cfg.K      # + telemetry mask
 
     def action_dim(self) -> int:
-        return 1 + self.cfg.R * self.cfg.K
+        return 1 + self.cfg.s_cand * (self.cfg.K - 1)
 
     def _features(self) -> np.ndarray:
         """[K, F] instantaneous per-controller features."""
@@ -334,11 +362,13 @@ class SDVNEnv:
             mask = (self.rng.random(c.K) > c.telemetry_dropout).astype(float)
             mask[0] = 1.0                                   # self-telemetry never drops
         obs = win * mask[None, :, None]
+        action_map = self._action_table()
         return {"window": obs.astype(np.float32),          # [window, K, F]
                 "mask": mask.astype(np.float32),           # [K]
                 "flat": np.concatenate([obs.reshape(-1), mask]).astype(np.float32),
                 "legal": self.legal_actions(),
-                "action_mask": self.action_mask()}
+                "action_map": action_map,
+                "action_mask": self.action_mask(action_map)}
 
     def step(self, action: int):
         c = self.cfg

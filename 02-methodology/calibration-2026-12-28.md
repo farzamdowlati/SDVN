@@ -17,9 +17,9 @@ Raw output: `02-methodology/sim/calibration-results.json`.
 | Policy | Jain mean | p95 response time | Packet loss | Overload events | Migrations | Migration cost | Re-migrations |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | B0 static | 0.3823 | 4.00 | 0.3212 | 1.0 | 0.0 | 0.0 | 0.0 |
-| B1 greedy | 0.9204 | 4.00 | 0.2585 | 26.7 | 74.0 | 390.4 | 69.3 |
-| B2 threshold | 0.9823 | 4.00 | 0.2532 | 7.7 | 7.7 | 40.6 | 2.3 |
-| B3 random | 0.8373 | 4.00 | 0.2789 | 21.7 | 78.7 | 410.5 | 73.7 |
+| B1 greedy | 0.9912 | 4.00 | 0.2526 | 7.7 | 174.3 | 805.5 | 118.7 |
+| B2 threshold | 0.9930 | 4.00 | 0.2522 | 4.0 | 3.0 | 15.5 | 0.0 |
+| B3 random | 0.9839 | 4.00 | 0.2538 | 11.0 | 194.0 | 893.6 | 141.0 |
 
 ## Interpretation and limits
 

@@ -9,21 +9,34 @@ from sdvn_env import Config, SDVNEnv
 
 
 class EnvironmentContractTests(unittest.TestCase):
-    def test_action_ids_keep_same_switch_target_semantics_after_state_changes(self):
-        env = SDVNEnv(Config(R=3, K=3, vehicles=30, ticks=4, s_cand=3, seed=7))
-        action = env.migration_to_action(1, 2)
+    def test_action_slots_keep_seven_logits_and_mask_cooldown(self):
+        env = SDVNEnv(Config(R=9, K=3, vehicles=30, ticks=4, s_cand=3, seed=7))
+        obs = env.reset()
 
-        self.assertEqual(env.action_dim(), 1 + env.cfg.R * env.cfg.K)
-        self.assertEqual(env.action_to_migration(action), (1, 2))
+        self.assertEqual(env.action_dim(), 1 + env.cfg.s_cand * (env.cfg.K - 1))
+        self.assertEqual(len(obs["action_map"]), 7)
+        self.assertTrue(obs["action_mask"][0])
+        self.assertTrue(all(item is not None for item in obs["action_map"][1:]))
 
-        env.last_ctrl[1] = 0
-        env.since_mig[1] = env.cfg.cooldown
-        self.assertEqual(env.action_to_migration(action), (1, 2))
-        self.assertTrue(env.action_mask()[action])
+        action = next(i for i, item in enumerate(obs["action_map"]) if item is not None)
+        switch, target = obs["action_map"][action]
+        env.since_mig[switch] = 0
+        refreshed = env._obs()
+        self.assertEqual(refreshed["action_map"][action], (switch, target))
+        self.assertFalse(refreshed["action_mask"][action])
 
-        env.last_ctrl[1] = 2
-        self.assertEqual(env.action_to_migration(action), (1, 2))
-        self.assertFalse(env.action_mask()[action])
+    def test_action_table_uses_most_loaded_controller_candidates(self):
+        env = SDVNEnv(Config(R=6, K=3, vehicles=30, ticks=4, s_cand=2, seed=7))
+        env.reset()
+        env.queue[:] = [1.0, 10.0, 2.0]
+        env.last_ctrl[:] = [0, 0, 1, 1, 2, 2]
+        env.zone_veh[:] = [1, 1, 8, 7, 1, 1]
+
+        table = env._action_table()
+        migrations = [item for item in table[1:] if item is not None]
+
+        self.assertTrue(migrations)
+        self.assertTrue(all(switch in (2, 3) for switch, _ in migrations))
 
     def test_service_rate_observation_is_configured_service_rate(self):
         env = SDVNEnv(Config(R=3, K=3, vehicles=30, ticks=2, mu_override=17.0, seed=2))
@@ -36,7 +49,7 @@ class EnvironmentContractTests(unittest.TestCase):
         env = SDVNEnv(Config(R=3, K=3, vehicles=30, ticks=2, seed=3))
         env.last_ctrl[0] = 0
         env.since_mig[0] = env.cfg.cooldown
-        invalid = env.migration_to_action(0, 0)
+        invalid = env.action_dim() - 1
         before = env.last_ctrl.copy()
 
         _, _, _, info = env.step(invalid)
