@@ -162,6 +162,31 @@ class EnvironmentContractTests(unittest.TestCase):
         self.assertGreater(len(env.response_times), 0)
         self.assertGreater(np.percentile(env.response_times, 95), 0.0)
 
+    def test_moving_hotspot_shifts_weights_with_time(self):
+        env = SDVNEnv(Config(R=15, K=3, vehicles=30, moving_hotspot=True,
+                             hotspot_move_every=2, seed=9))
+        w0 = env._hotspot_weights(0)
+        w2 = env._hotspot_weights(2)
+        self.assertFalse(np.array_equal(w0, w2))
+        env.t = 2
+        env._update_hotspot()
+        self.assertTrue(np.array_equal(env.rsu_weight, w2))
+
+    def test_platoon_correlation_shares_speed_within_group(self):
+        env = SDVNEnv(Config(R=3, K=3, vehicles=10, platoon_size=5,
+                             platoon_corr=1.0, seed=10))
+        self.assertTrue(np.allclose(env.veh_speed[:5], env.veh_speed[:5][0]))
+        self.assertTrue(np.allclose(env.veh_speed[5:], env.veh_speed[5:][0]))
+
+    def test_time_features_are_bounded_and_increase_obs_dim(self):
+        env = SDVNEnv(Config(R=3, K=3, vehicles=30, time_features=True,
+                             phase_period=20, seed=11))
+        obs = env.reset()
+        self.assertEqual(obs["time_features"].shape, (2,))
+        self.assertEqual(obs["flat"].shape[0], env.obs_dim())
+        self.assertLessEqual(np.max(np.abs(obs["time_features"])), 1.0)
+        self.assertTrue(np.isfinite(obs["flat_norm"]).all())
+
 
 if __name__ == "__main__":
     unittest.main()

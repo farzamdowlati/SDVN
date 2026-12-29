@@ -1,0 +1,3391 @@
+{
+  "base_config": {
+    "K": 3,
+    "R": 15,
+    "hotspot_mult": 5.0,
+    "mu_override": 45.0,
+    "ticks": 200,
+    "vehicles": 250
+  },
+  "conditions": {
+    "base": {
+      "config": {},
+      "rows": [
+        {
+          "blackout_ticks": 0.0,
+          "drops": 8224.0,
+          "handover_fano": 0.9800058788947676,
+          "handover_induced_migration_rate": 0.0,
+          "handover_induced_migrations": 0.0,
+          "handover_p95_per_tick": 24.0,
+          "handover_per_tick_mean": 17.01,
+          "handover_storm_imbalance_mean": 0.6568307125051218,
+          "handover_storm_jain_mean": 0.34316928749487813,
+          "handover_storm_ticks": 195.0,
+          "handover_total": 3402.0,
+          "jain_mean": 0.34292338864125155,
+          "jain_p05": 0.3333333333432098,
+          "lead_time_events": 0.0,
+          "lead_time_mean": 0.0,
+          "lead_time_p95": 0.0,
+          "migration_cost": 0.0,
+          "migrations": 0.0,
+          "overload_events": 1.0,
+          "overload_ticks": 198.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.26652838994036815,
+          "policy": "B0_static",
+          "remigrations": 0.0,
+          "seed": 100,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 7899.0,
+          "handover_fano": 0.9555725190839693,
+          "handover_induced_migration_rate": 0.0,
+          "handover_induced_migrations": 0.0,
+          "handover_p95_per_tick": 23.0,
+          "handover_per_tick_mean": 15.72,
+          "handover_storm_imbalance_mean": 0.6545819090950978,
+          "handover_storm_jain_mean": 0.34541809090490216,
+          "handover_storm_ticks": 189.0,
+          "handover_total": 3144.0,
+          "jain_mean": 0.3447534292390701,
+          "jain_p05": 0.3333333333432098,
+          "lead_time_events": 0.0,
+          "lead_time_mean": 0.0,
+          "lead_time_p95": 0.0,
+          "migration_cost": 0.0,
+          "migrations": 0.0,
+          "overload_events": 1.0,
+          "overload_ticks": 199.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.26315088116733854,
+          "policy": "B0_static",
+          "remigrations": 0.0,
+          "seed": 101,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 8355.0,
+          "handover_fano": 0.9722824716267339,
+          "handover_induced_migration_rate": 0.0,
+          "handover_induced_migrations": 0.0,
+          "handover_p95_per_tick": 23.0,
+          "handover_per_tick_mean": 15.86,
+          "handover_storm_imbalance_mean": 0.6595242685862758,
+          "handover_storm_jain_mean": 0.3404757314137242,
+          "handover_storm_ticks": 190.0,
+          "handover_total": 3172.0,
+          "jain_mean": 0.34011861151036343,
+          "jain_p05": 0.3333333333432098,
+          "lead_time_events": 0.0,
+          "lead_time_mean": 0.0,
+          "lead_time_p95": 0.0,
+          "migration_cost": 0.0,
+          "migrations": 0.0,
+          "overload_events": 1.0,
+          "overload_ticks": 198.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.2750888976689056,
+          "policy": "B0_static",
+          "remigrations": 0.0,
+          "seed": 102,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 3511.0,
+          "handover_fano": 0.9800058788947676,
+          "handover_induced_migration_rate": 1.0,
+          "handover_induced_migrations": 62.0,
+          "handover_p95_per_tick": 24.0,
+          "handover_per_tick_mean": 17.01,
+          "handover_storm_imbalance_mean": 0.02501694747556593,
+          "handover_storm_jain_mean": 0.9749830525244341,
+          "handover_storm_ticks": 195.0,
+          "handover_total": 3402.0,
+          "jain_mean": 0.9713674914567172,
+          "jain_p05": 0.863616166121943,
+          "lead_time_events": 9.0,
+          "lead_time_mean": 0.4444444444444444,
+          "lead_time_p95": 1.5999999999999996,
+          "migration_cost": 282.20000000000005,
+          "migrations": 62.0,
+          "overload_events": 9.0,
+          "overload_ticks": 535.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.1141677234741326,
+          "policy": "B1_greedy",
+          "remigrations": 35.0,
+          "seed": 100,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 2810.0,
+          "handover_fano": 0.9555725190839693,
+          "handover_induced_migration_rate": 1.0,
+          "handover_induced_migrations": 59.0,
+          "handover_p95_per_tick": 23.0,
+          "handover_per_tick_mean": 15.72,
+          "handover_storm_imbalance_mean": 0.04459699792767979,
+          "handover_storm_jain_mean": 0.9554030020723202,
+          "handover_storm_ticks": 189.0,
+          "handover_total": 3144.0,
+          "jain_mean": 0.9542339758933011,
+          "jain_p05": 0.7553904970763539,
+          "lead_time_events": 18.0,
+          "lead_time_mean": 3.111111111111111,
+          "lead_time_p95": 8.149999999999999,
+          "migration_cost": 269.696,
+          "migrations": 59.0,
+          "overload_events": 18.0,
+          "overload_ticks": 503.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.09323158593231586,
+          "policy": "B1_greedy",
+          "remigrations": 35.0,
+          "seed": 101,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 3234.0,
+          "handover_fano": 0.9722824716267339,
+          "handover_induced_migration_rate": 1.0,
+          "handover_induced_migrations": 60.0,
+          "handover_p95_per_tick": 23.0,
+          "handover_per_tick_mean": 15.86,
+          "handover_storm_imbalance_mean": 0.057660342314535984,
+          "handover_storm_jain_mean": 0.942339657685464,
+          "handover_storm_ticks": 190.0,
+          "handover_total": 3172.0,
+          "jain_mean": 0.9413617707900179,
+          "jain_p05": 0.7631590881716857,
+          "lead_time_events": 17.0,
+          "lead_time_mean": 2.588235294117647,
+          "lead_time_p95": 8.399999999999999,
+          "migration_cost": 272.73600000000016,
+          "migrations": 60.0,
+          "overload_events": 17.0,
+          "overload_ticks": 468.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.10583153347732181,
+          "policy": "B1_greedy",
+          "remigrations": 40.0,
+          "seed": 102,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 3642.0,
+          "handover_fano": 0.9800058788947676,
+          "handover_induced_migration_rate": 1.0,
+          "handover_induced_migrations": 8.0,
+          "handover_p95_per_tick": 24.0,
+          "handover_per_tick_mean": 17.01,
+          "handover_storm_imbalance_mean": 0.042187298540647844,
+          "handover_storm_jain_mean": 0.9578127014593522,
+          "handover_storm_ticks": 195.0,
+          "handover_total": 3402.0,
+          "jain_mean": 0.9554785100601005,
+          "jain_p05": 0.758206218431614,
+          "lead_time_events": 3.0,
+          "lead_time_mean": 8.0,
+          "lead_time_p95": 20.0,
+          "migration_cost": 36.212,
+          "migrations": 8.0,
+          "overload_events": 4.0,
+          "overload_ticks": 545.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.11783738311709321,
+          "policy": "B2_threshold",
+          "remigrations": 0.0,
+          "seed": 100,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 2773.0,
+          "handover_fano": 0.9555725190839693,
+          "handover_induced_migration_rate": 1.0,
+          "handover_induced_migrations": 15.0,
+          "handover_p95_per_tick": 23.0,
+          "handover_per_tick_mean": 15.72,
+          "handover_storm_imbalance_mean": 0.08956285422704513,
+          "handover_storm_jain_mean": 0.9104371457729549,
+          "handover_storm_ticks": 189.0,
+          "handover_total": 3144.0,
+          "jain_mean": 0.9094561045329477,
+          "jain_p05": 0.6612199915908807,
+          "lead_time_events": 13.0,
+          "lead_time_mean": 21.153846153846153,
+          "lead_time_p95": 56.99999999999999,
+          "migration_cost": 68.34,
+          "migrations": 15.0,
+          "overload_events": 16.0,
+          "overload_ticks": 429.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.09240561164983838,
+          "policy": "B2_threshold",
+          "remigrations": 2.0,
+          "seed": 101,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 3279.0,
+          "handover_fano": 0.9722824716267339,
+          "handover_induced_migration_rate": 1.0,
+          "handover_induced_migrations": 2.0,
+          "handover_p95_per_tick": 23.0,
+          "handover_per_tick_mean": 15.86,
+          "handover_storm_imbalance_mean": 0.027057442191952608,
+          "handover_storm_jain_mean": 0.9729425578080474,
+          "handover_storm_ticks": 190.0,
+          "handover_total": 3172.0,
+          "jain_mean": 0.9707559910008221,
+          "jain_p05": 0.9206005080414498,
+          "lead_time_events": 7.0,
+          "lead_time_mean": 16.285714285714285,
+          "lead_time_p95": 29.7,
+          "migration_cost": 10.52,
+          "migrations": 2.0,
+          "overload_events": 9.0,
+          "overload_ticks": 559.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.10732521602513748,
+          "policy": "B2_threshold",
+          "remigrations": 0.0,
+          "seed": 102,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 3546.0,
+          "handover_fano": 0.9800058788947676,
+          "handover_induced_migration_rate": 1.0,
+          "handover_induced_migrations": 2.0,
+          "handover_p95_per_tick": 24.0,
+          "handover_per_tick_mean": 17.01,
+          "handover_storm_imbalance_mean": 0.01418181996122192,
+          "handover_storm_jain_mean": 0.9858181800387781,
+          "handover_storm_ticks": 195.0,
+          "handover_total": 3402.0,
+          "jain_mean": 0.9827808645554075,
+          "jain_p05": 0.9484130107429769,
+          "lead_time_events": 5.0,
+          "lead_time_mean": 18.0,
+          "lead_time_p95": 43.99999999999999,
+          "migration_cost": 10.4,
+          "migrations": 2.0,
+          "overload_events": 5.0,
+          "overload_ticks": 565.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.11483160621761658,
+          "policy": "B1_greedy_budget2",
+          "remigrations": 0.0,
+          "seed": 100,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 2737.0,
+          "handover_fano": 0.9555725190839693,
+          "handover_induced_migration_rate": 1.0,
+          "handover_induced_migrations": 2.0,
+          "handover_p95_per_tick": 23.0,
+          "handover_per_tick_mean": 15.72,
+          "handover_storm_imbalance_mean": 0.0833650655772078,
+          "handover_storm_jain_mean": 0.9166349344227922,
+          "handover_storm_ticks": 189.0,
+          "handover_total": 3144.0,
+          "jain_mean": 0.9147378951605798,
+          "jain_p05": 0.732689223007976,
+          "lead_time_events": 3.0,
+          "lead_time_mean": 11.0,
+          "lead_time_p95": 19.799999999999997,
+          "migration_cost": 10.940000000000001,
+          "migrations": 2.0,
+          "overload_events": 8.0,
+          "overload_ticks": 459.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.09105728924080111,
+          "policy": "B1_greedy_budget2",
+          "remigrations": 0.0,
+          "seed": 101,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 3245.0,
+          "handover_fano": 0.9722824716267339,
+          "handover_induced_migration_rate": 1.0,
+          "handover_induced_migrations": 2.0,
+          "handover_p95_per_tick": 23.0,
+          "handover_per_tick_mean": 15.86,
+          "handover_storm_imbalance_mean": 0.015569703992613704,
+          "handover_storm_jain_mean": 0.9844302960073863,
+          "handover_storm_ticks": 190.0,
+          "handover_total": 3172.0,
+          "jain_mean": 0.9816693422901938,
+          "jain_p05": 0.9208976829593766,
+          "lead_time_events": 5.0,
+          "lead_time_mean": 18.6,
+          "lead_time_p95": 31.0,
+          "migration_cost": 10.219999999999999,
+          "migrations": 2.0,
+          "overload_events": 6.0,
+          "overload_ticks": 558.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.10620193094419898,
+          "policy": "B1_greedy_budget2",
+          "remigrations": 0.0,
+          "seed": 102,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 4040.0,
+          "greedy": true,
+          "handover_fano": 0.9800058788947676,
+          "handover_induced_migration_rate": 0.9818181818181818,
+          "handover_induced_migrations": 54.0,
+          "handover_p95_per_tick": 24.0,
+          "handover_per_tick_mean": 17.01,
+          "handover_storm_imbalance_mean": 0.10076919837631082,
+          "handover_storm_jain_mean": 0.8992308016236892,
+          "handover_storm_ticks": 195.0,
+          "handover_total": 3402.0,
+          "jain_mean": 0.8935506087964543,
+          "jain_p05": 0.6571340553432024,
+          "lead_time_events": 8.0,
+          "lead_time_mean": 2.625,
+          "lead_time_p95": 6.299999999999999,
+          "migration_cost": 245.36800000000014,
+          "migrations": 55.0,
+          "overload_events": 8.0,
+          "overload_ticks": 481.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.1309859611581234,
+          "policy": "B4_dqn",
+          "remigrations": 31.0,
+          "seed": 100,
+          "train_seed": 0
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 3455.0,
+          "greedy": true,
+          "handover_fano": 0.9555725190839693,
+          "handover_induced_migration_rate": 0.9811320754716981,
+          "handover_induced_migrations": 52.0,
+          "handover_p95_per_tick": 23.0,
+          "handover_per_tick_mean": 15.72,
+          "handover_storm_imbalance_mean": 0.14798155432883486,
+          "handover_storm_jain_mean": 0.8520184456711651,
+          "handover_storm_ticks": 189.0,
+          "handover_total": 3144.0,
+          "jain_mean": 0.8525772277305957,
+          "jain_p05": 0.6614350797297137,
+          "lead_time_events": 11.0,
+          "lead_time_mean": 2.1818181818181817,
+          "lead_time_p95": 7.5,
+          "migration_cost": 238.30400000000017,
+          "migrations": 53.0,
+          "overload_events": 11.0,
+          "overload_ticks": 441.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.1147878667065351,
+          "policy": "B4_dqn",
+          "remigrations": 28.0,
+          "seed": 101,
+          "train_seed": 0
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 3942.0,
+          "greedy": true,
+          "handover_fano": 0.9722824716267339,
+          "handover_induced_migration_rate": 0.9803921568627451,
+          "handover_induced_migrations": 50.0,
+          "handover_p95_per_tick": 23.0,
+          "handover_per_tick_mean": 15.86,
+          "handover_storm_imbalance_mean": 0.1643511079238098,
+          "handover_storm_jain_mean": 0.8356488920761902,
+          "handover_storm_ticks": 190.0,
+          "handover_total": 3172.0,
+          "jain_mean": 0.8360625386483056,
+          "jain_p05": 0.6256301994766958,
+          "lead_time_events": 10.0,
+          "lead_time_mean": 1.7,
+          "lead_time_p95": 5.099999999999998,
+          "migration_cost": 227.89200000000008,
+          "migrations": 51.0,
+          "overload_events": 10.0,
+          "overload_ticks": 429.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.1290343698854337,
+          "policy": "B4_dqn",
+          "remigrations": 29.0,
+          "seed": 102,
+          "train_seed": 0
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 4368.0,
+          "greedy": true,
+          "handover_fano": 0.9800058788947676,
+          "handover_induced_migration_rate": 0.9333333333333333,
+          "handover_induced_migrations": 14.0,
+          "handover_p95_per_tick": 24.0,
+          "handover_per_tick_mean": 17.01,
+          "handover_storm_imbalance_mean": 0.2011573350592223,
+          "handover_storm_jain_mean": 0.7988426649407777,
+          "handover_storm_ticks": 195.0,
+          "handover_total": 3402.0,
+          "jain_mean": 0.7940501038194864,
+          "jain_p05": 0.6643678160972005,
+          "lead_time_events": 9.0,
+          "lead_time_mean": 4.0,
+          "lead_time_p95": 7.799999999999999,
+          "migration_cost": 74.916,
+          "migrations": 15.0,
+          "overload_events": 9.0,
+          "overload_ticks": 407.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.14164802023543147,
+          "policy": "B4_dqn",
+          "remigrations": 5.0,
+          "seed": 100,
+          "train_seed": 1
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 4643.0,
+          "greedy": true,
+          "handover_fano": 0.9555725190839693,
+          "handover_induced_migration_rate": 0.9375,
+          "handover_induced_migrations": 15.0,
+          "handover_p95_per_tick": 23.0,
+          "handover_per_tick_mean": 15.72,
+          "handover_storm_imbalance_mean": 0.2869838732975889,
+          "handover_storm_jain_mean": 0.7130161267024111,
+          "handover_storm_ticks": 189.0,
+          "handover_total": 3144.0,
+          "jain_mean": 0.7092521595209291,
+          "jain_p05": 0.6457783420007178,
+          "lead_time_events": 6.0,
+          "lead_time_mean": 3.3333333333333335,
+          "lead_time_p95": 5.5,
+          "migration_cost": 79.34800000000001,
+          "migrations": 16.0,
+          "overload_events": 6.0,
+          "overload_ticks": 381.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.15424224304032955,
+          "policy": "B4_dqn",
+          "remigrations": 9.0,
+          "seed": 101,
+          "train_seed": 1
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 4040.0,
+          "greedy": true,
+          "handover_fano": 0.9722824716267339,
+          "handover_induced_migration_rate": 0.9333333333333333,
+          "handover_induced_migrations": 14.0,
+          "handover_p95_per_tick": 23.0,
+          "handover_per_tick_mean": 15.86,
+          "handover_storm_imbalance_mean": 0.1878218811642679,
+          "handover_storm_jain_mean": 0.8121781188357321,
+          "handover_storm_ticks": 190.0,
+          "handover_total": 3172.0,
+          "jain_mean": 0.810425961934223,
+          "jain_p05": 0.6004286500213556,
+          "lead_time_events": 14.0,
+          "lead_time_mean": 12.214285714285714,
+          "lead_time_p95": 29.049999999999997,
+          "migration_cost": 76.68,
+          "migrations": 15.0,
+          "overload_events": 14.0,
+          "overload_ticks": 430.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.13259813574898255,
+          "policy": "B4_dqn",
+          "remigrations": 7.0,
+          "seed": 102,
+          "train_seed": 1
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 4911.0,
+          "greedy": true,
+          "handover_fano": 0.9800058788947676,
+          "handover_induced_migration_rate": 0.9811320754716981,
+          "handover_induced_migrations": 52.0,
+          "handover_p95_per_tick": 24.0,
+          "handover_per_tick_mean": 17.01,
+          "handover_storm_imbalance_mean": 0.2755814327068091,
+          "handover_storm_jain_mean": 0.7244185672931909,
+          "handover_storm_ticks": 195.0,
+          "handover_total": 3402.0,
+          "jain_mean": 0.7206974312445814,
+          "jain_p05": 0.549470878592304,
+          "lead_time_events": 7.0,
+          "lead_time_mean": 1.5714285714285714,
+          "lead_time_p95": 6.599999999999994,
+          "migration_cost": 241.64000000000016,
+          "migrations": 53.0,
+          "overload_events": 7.0,
+          "overload_ticks": 333.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.1591122630811599,
+          "policy": "B4_dqn",
+          "remigrations": 34.0,
+          "seed": 100,
+          "train_seed": 2
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 5851.0,
+          "greedy": true,
+          "handover_fano": 0.9555725190839693,
+          "handover_induced_migration_rate": 0.98,
+          "handover_induced_migrations": 49.0,
+          "handover_p95_per_tick": 23.0,
+          "handover_per_tick_mean": 15.72,
+          "handover_storm_imbalance_mean": 0.33497984701114014,
+          "handover_storm_jain_mean": 0.6650201529888599,
+          "handover_storm_ticks": 189.0,
+          "handover_total": 3144.0,
+          "jain_mean": 0.6634344015029289,
+          "jain_p05": 0.6492485102951469,
+          "lead_time_events": 3.0,
+          "lead_time_mean": 0.6666666666666666,
+          "lead_time_p95": 1.7999999999999998,
+          "migration_cost": 231.68000000000006,
+          "migrations": 50.0,
+          "overload_events": 3.0,
+          "overload_ticks": 390.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.19479957384471966,
+          "policy": "B4_dqn",
+          "remigrations": 31.0,
+          "seed": 101,
+          "train_seed": 2
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 4864.0,
+          "greedy": true,
+          "handover_fano": 0.9722824716267339,
+          "handover_induced_migration_rate": 0.9787234042553191,
+          "handover_induced_migrations": 46.0,
+          "handover_p95_per_tick": 23.0,
+          "handover_per_tick_mean": 15.86,
+          "handover_storm_imbalance_mean": 0.28487000524484596,
+          "handover_storm_jain_mean": 0.715129994755154,
+          "handover_storm_ticks": 190.0,
+          "handover_total": 3172.0,
+          "jain_mean": 0.7150853881546075,
+          "jain_p05": 0.6458410184667702,
+          "lead_time_events": 11.0,
+          "lead_time_mean": 4.090909090909091,
+          "lead_time_p95": 11.5,
+          "migration_cost": 216.26000000000002,
+          "migrations": 47.0,
+          "overload_events": 11.0,
+          "overload_ticks": 379.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.1595957607376054,
+          "policy": "B4_dqn",
+          "remigrations": 31.0,
+          "seed": 102,
+          "train_seed": 2
+        }
+      ],
+      "summary": {
+        "B0_static": {
+          "handover_fano": {
+            "mean": 0.9692869565351571,
+            "std": 0.012489079265857923
+          },
+          "handover_per_tick_mean": {
+            "mean": 16.19666666666667,
+            "std": 0.7078370810669179
+          },
+          "handover_storm_imbalance_mean": {
+            "mean": 0.6569789633954984,
+            "std": 0.002474512695437683
+          },
+          "handover_storm_ticks": {
+            "mean": 191.33333333333334,
+            "std": 3.2145502536643185
+          },
+          "jain_mean": {
+            "mean": 0.3425984764635617,
+            "std": 0.002334429220814324
+          },
+          "migration_cost": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "migrations": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "n_runs": 3,
+          "overload_ticks": {
+            "mean": 198.33333333333334,
+            "std": 0.5773502691896258
+          },
+          "p95_latency": {
+            "mean": 4.0,
+            "std": 0.0
+          },
+          "packet_loss_rate": {
+            "mean": 0.2682560562588708,
+            "std": 0.0061536722921348465
+          },
+          "remigrations": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "B1_greedy": {
+          "handover_fano": {
+            "mean": 0.9692869565351571,
+            "std": 0.012489079265857923
+          },
+          "handover_per_tick_mean": {
+            "mean": 16.19666666666667,
+            "std": 0.7078370810669179
+          },
+          "handover_storm_imbalance_mean": {
+            "mean": 0.0424247625725939,
+            "std": 0.01642975232563285
+          },
+          "handover_storm_ticks": {
+            "mean": 191.33333333333334,
+            "std": 3.2145502536643185
+          },
+          "jain_mean": {
+            "mean": 0.9556544127133453,
+            "std": 0.015053207257983234
+          },
+          "migration_cost": {
+            "mean": 274.8773333333334,
+            "std": 6.52123342116606
+          },
+          "migrations": {
+            "mean": 60.333333333333336,
+            "std": 1.5275252316519465
+          },
+          "n_runs": 3,
+          "overload_ticks": {
+            "mean": 502.0,
+            "std": 33.51119216023208
+          },
+          "p95_latency": {
+            "mean": 4.0,
+            "std": 0.0
+          },
+          "packet_loss_rate": {
+            "mean": 0.10441028096125676,
+            "std": 0.010540181821405318
+          },
+          "remigrations": {
+            "mean": 36.666666666666664,
+            "std": 2.8867513459481287
+          }
+        },
+        "B1_greedy_budget2": {
+          "handover_fano": {
+            "mean": 0.9692869565351571,
+            "std": 0.012489079265857923
+          },
+          "handover_per_tick_mean": {
+            "mean": 16.19666666666667,
+            "std": 0.7078370810669179
+          },
+          "handover_storm_imbalance_mean": {
+            "mean": 0.03770552984368114,
+            "std": 0.039548406517482426
+          },
+          "handover_storm_ticks": {
+            "mean": 191.33333333333334,
+            "std": 3.2145502536643185
+          },
+          "jain_mean": {
+            "mean": 0.9597293673353936,
+            "std": 0.03896772121614638
+          },
+          "migration_cost": {
+            "mean": 10.520000000000001,
+            "std": 0.374699879903905
+          },
+          "migrations": {
+            "mean": 2.0,
+            "std": 0.0
+          },
+          "n_runs": 3,
+          "overload_ticks": {
+            "mean": 527.3333333333334,
+            "std": 59.281812837777935
+          },
+          "p95_latency": {
+            "mean": 4.0,
+            "std": 0.0
+          },
+          "packet_loss_rate": {
+            "mean": 0.1040302754675389,
+            "std": 0.01203501568592683
+          },
+          "remigrations": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "B2_threshold": {
+          "handover_fano": {
+            "mean": 0.9692869565351571,
+            "std": 0.012489079265857923
+          },
+          "handover_per_tick_mean": {
+            "mean": 16.19666666666667,
+            "std": 0.7078370810669179
+          },
+          "handover_storm_imbalance_mean": {
+            "mean": 0.05293586498654853,
+            "std": 0.03260951385563159
+          },
+          "handover_storm_ticks": {
+            "mean": 191.33333333333334,
+            "std": 3.2145502536643185
+          },
+          "jain_mean": {
+            "mean": 0.9452302018646236,
+            "std": 0.031909087826130125
+          },
+          "migration_cost": {
+            "mean": 38.35733333333334,
+            "std": 28.96963826721579
+          },
+          "migrations": {
+            "mean": 8.333333333333334,
+            "std": 6.506407098647712
+          },
+          "n_runs": 3,
+          "overload_ticks": {
+            "mean": 511.0,
+            "std": 71.35825109964509
+          },
+          "p95_latency": {
+            "mean": 4.0,
+            "std": 0.0
+          },
+          "packet_loss_rate": {
+            "mean": 0.10585607026402304,
+            "std": 0.01277937956010462
+          },
+          "remigrations": {
+            "mean": 0.6666666666666666,
+            "std": 1.1547005383792517
+          }
+        },
+        "B4_dqn": {
+          "handover_fano": {
+            "mean": 0.969286956535157,
+            "std": 0.010815859914110467
+          },
+          "handover_per_tick_mean": {
+            "mean": 16.196666666666673,
+            "std": 0.613004893944576
+          },
+          "handover_storm_imbalance_mean": {
+            "mean": 0.2204995816792033,
+            "std": 0.07817631404562
+          },
+          "handover_storm_ticks": {
+            "mean": 191.33333333333334,
+            "std": 2.7838821814150108
+          },
+          "jain_mean": {
+            "mean": 0.777237313483568,
+            "std": 0.07800813483711726
+          },
+          "migration_cost": {
+            "mean": 181.34311111111117,
+            "std": 78.72684908664337
+          },
+          "migrations": {
+            "mean": 39.44444444444444,
+            "std": 18.221629394150728
+          },
+          "n_runs": 9,
+          "overload_ticks": {
+            "mean": 407.8888888888889,
+            "std": 43.10291302349658
+          },
+          "p95_latency": {
+            "mean": 4.0,
+            "std": 0.0
+          },
+          "packet_loss_rate": {
+            "mean": 0.14631157715981344,
+            "std": 0.0236939769073804
+          },
+          "remigrations": {
+            "mean": 22.77777777777778,
+            "std": 11.987261757567673
+          }
+        }
+      }
+    },
+    "moving_hotspot": {
+      "config": {
+        "hotspot_move_every": 25,
+        "moving_hotspot": true
+      },
+      "rows": [
+        {
+          "blackout_ticks": 0.0,
+          "drops": 5782.0,
+          "handover_fano": 0.9800058788947676,
+          "handover_induced_migration_rate": 0.0,
+          "handover_induced_migrations": 0.0,
+          "handover_p95_per_tick": 24.0,
+          "handover_per_tick_mean": 17.01,
+          "handover_storm_imbalance_mean": 0.4669798812549413,
+          "handover_storm_jain_mean": 0.5330201187450587,
+          "handover_storm_ticks": 195.0,
+          "handover_total": 3402.0,
+          "jain_mean": 0.5329492824416007,
+          "jain_p05": 0.3333333333432098,
+          "lead_time_events": 0.0,
+          "lead_time_mean": 0.0,
+          "lead_time_p95": 0.0,
+          "migration_cost": 0.0,
+          "migrations": 0.0,
+          "overload_events": 5.0,
+          "overload_ticks": 281.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.19019736842105264,
+          "policy": "B0_static",
+          "remigrations": 0.0,
+          "seed": 100,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 6849.0,
+          "handover_fano": 0.9555725190839693,
+          "handover_induced_migration_rate": 0.0,
+          "handover_induced_migrations": 0.0,
+          "handover_p95_per_tick": 23.0,
+          "handover_per_tick_mean": 15.72,
+          "handover_storm_imbalance_mean": 0.4437907483659904,
+          "handover_storm_jain_mean": 0.5562092516340096,
+          "handover_storm_ticks": 189.0,
+          "handover_total": 3144.0,
+          "jain_mean": 0.5519444773968267,
+          "jain_p05": 0.3333333333432098,
+          "lead_time_events": 0.0,
+          "lead_time_mean": 0.0,
+          "lead_time_p95": 0.0,
+          "migration_cost": 0.0,
+          "migrations": 0.0,
+          "overload_events": 4.0,
+          "overload_ticks": 298.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.22589050131926122,
+          "policy": "B0_static",
+          "remigrations": 0.0,
+          "seed": 101,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 7151.0,
+          "handover_fano": 0.9722824716267339,
+          "handover_induced_migration_rate": 0.0,
+          "handover_induced_migrations": 0.0,
+          "handover_p95_per_tick": 23.0,
+          "handover_per_tick_mean": 15.86,
+          "handover_storm_imbalance_mean": 0.4776651615269766,
+          "handover_storm_jain_mean": 0.5223348384730234,
+          "handover_storm_ticks": 190.0,
+          "handover_total": 3172.0,
+          "jain_mean": 0.519661856970277,
+          "jain_p05": 0.3333333333432098,
+          "lead_time_events": 0.0,
+          "lead_time_mean": 0.0,
+          "lead_time_p95": 0.0,
+          "migration_cost": 0.0,
+          "migrations": 0.0,
+          "overload_events": 4.0,
+          "overload_ticks": 275.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.23271934392085394,
+          "policy": "B0_static",
+          "remigrations": 0.0,
+          "seed": 102,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 3157.0,
+          "handover_fano": 0.9800058788947676,
+          "handover_induced_migration_rate": 1.0,
+          "handover_induced_migrations": 63.0,
+          "handover_p95_per_tick": 24.0,
+          "handover_per_tick_mean": 17.01,
+          "handover_storm_imbalance_mean": 0.039811122831298285,
+          "handover_storm_jain_mean": 0.9601888771687017,
+          "handover_storm_ticks": 195.0,
+          "handover_total": 3402.0,
+          "jain_mean": 0.9577461247052175,
+          "jain_p05": 0.735966916470095,
+          "lead_time_events": 8.0,
+          "lead_time_mean": 2.75,
+          "lead_time_p95": 9.249999999999996,
+          "migration_cost": 283.29600000000016,
+          "migrations": 63.0,
+          "overload_events": 8.0,
+          "overload_ticks": 533.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.10388285620269826,
+          "policy": "B1_greedy",
+          "remigrations": 42.0,
+          "seed": 100,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 3028.0,
+          "handover_fano": 0.9555725190839693,
+          "handover_induced_migration_rate": 1.0,
+          "handover_induced_migrations": 60.0,
+          "handover_p95_per_tick": 23.0,
+          "handover_per_tick_mean": 15.72,
+          "handover_storm_imbalance_mean": 0.10604579205146958,
+          "handover_storm_jain_mean": 0.8939542079485304,
+          "handover_storm_ticks": 189.0,
+          "handover_total": 3144.0,
+          "jain_mean": 0.8923988209224919,
+          "jain_p05": 0.6531580461177384,
+          "lead_time_events": 13.0,
+          "lead_time_mean": 3.3846153846153846,
+          "lead_time_p95": 9.799999999999997,
+          "migration_cost": 271.9920000000001,
+          "migrations": 60.0,
+          "overload_events": 13.0,
+          "overload_ticks": 438.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.09972007245183599,
+          "policy": "B1_greedy",
+          "remigrations": 37.0,
+          "seed": 101,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 3463.0,
+          "handover_fano": 0.9722824716267339,
+          "handover_induced_migration_rate": 1.0,
+          "handover_induced_migrations": 59.0,
+          "handover_p95_per_tick": 23.0,
+          "handover_per_tick_mean": 15.86,
+          "handover_storm_imbalance_mean": 0.06926055622369809,
+          "handover_storm_jain_mean": 0.9307394437763019,
+          "handover_storm_ticks": 190.0,
+          "handover_total": 3172.0,
+          "jain_mean": 0.9335151532389361,
+          "jain_p05": 0.6666666666716049,
+          "lead_time_events": 10.0,
+          "lead_time_mean": 2.5,
+          "lead_time_p95": 5.749999999999995,
+          "migration_cost": 268.84400000000005,
+          "migrations": 59.0,
+          "overload_events": 10.0,
+          "overload_ticks": 509.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.11273887423902074,
+          "policy": "B1_greedy",
+          "remigrations": 34.0,
+          "seed": 102,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 3200.0,
+          "handover_fano": 0.9800058788947676,
+          "handover_induced_migration_rate": 1.0,
+          "handover_induced_migrations": 7.0,
+          "handover_p95_per_tick": 24.0,
+          "handover_per_tick_mean": 17.01,
+          "handover_storm_imbalance_mean": 0.05237994500148868,
+          "handover_storm_jain_mean": 0.9476200549985113,
+          "handover_storm_ticks": 195.0,
+          "handover_total": 3402.0,
+          "jain_mean": 0.9450910910555027,
+          "jain_p05": 0.7920813498741364,
+          "lead_time_events": 12.0,
+          "lead_time_mean": 9.083333333333334,
+          "lead_time_p95": 21.29999999999999,
+          "migration_cost": 35.596000000000004,
+          "migrations": 7.0,
+          "overload_events": 13.0,
+          "overload_ticks": 497.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.10495932826029913,
+          "policy": "B2_threshold",
+          "remigrations": 0.0,
+          "seed": 100,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 3075.0,
+          "handover_fano": 0.9555725190839693,
+          "handover_induced_migration_rate": 1.0,
+          "handover_induced_migrations": 19.0,
+          "handover_p95_per_tick": 23.0,
+          "handover_per_tick_mean": 15.72,
+          "handover_storm_imbalance_mean": 0.09055652058902941,
+          "handover_storm_jain_mean": 0.9094434794109706,
+          "handover_storm_ticks": 189.0,
+          "handover_total": 3144.0,
+          "jain_mean": 0.9077514932160216,
+          "jain_p05": 0.6666666666716049,
+          "lead_time_events": 14.0,
+          "lead_time_mean": 7.214285714285714,
+          "lead_time_p95": 16.099999999999998,
+          "migration_cost": 91.132,
+          "migrations": 19.0,
+          "overload_events": 15.0,
+          "overload_ticks": 430.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.10145166611679314,
+          "policy": "B2_threshold",
+          "remigrations": 4.0,
+          "seed": 101,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 3475.0,
+          "handover_fano": 0.9722824716267339,
+          "handover_induced_migration_rate": 1.0,
+          "handover_induced_migrations": 18.0,
+          "handover_p95_per_tick": 23.0,
+          "handover_per_tick_mean": 15.86,
+          "handover_storm_imbalance_mean": 0.08035335147254619,
+          "handover_storm_jain_mean": 0.9196466485274538,
+          "handover_storm_ticks": 190.0,
+          "handover_total": 3172.0,
+          "jain_mean": 0.9207194775185432,
+          "jain_p05": 0.7693199937438011,
+          "lead_time_events": 13.0,
+          "lead_time_mean": 5.0,
+          "lead_time_p95": 11.799999999999976,
+          "migration_cost": 85.932,
+          "migrations": 18.0,
+          "overload_events": 15.0,
+          "overload_ticks": 425.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.1130706406794,
+          "policy": "B2_threshold",
+          "remigrations": 2.0,
+          "seed": 102,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 4685.0,
+          "handover_fano": 0.9800058788947676,
+          "handover_induced_migration_rate": 1.0,
+          "handover_induced_migrations": 2.0,
+          "handover_p95_per_tick": 24.0,
+          "handover_per_tick_mean": 17.01,
+          "handover_storm_imbalance_mean": 0.3267603177842727,
+          "handover_storm_jain_mean": 0.6732396822157273,
+          "handover_storm_ticks": 195.0,
+          "handover_total": 3402.0,
+          "jain_mean": 0.6709651876025379,
+          "jain_p05": 0.3333333333432098,
+          "lead_time_events": 6.0,
+          "lead_time_mean": 17.5,
+          "lead_time_p95": 34.5,
+          "migration_cost": 10.1,
+          "migrations": 2.0,
+          "overload_events": 9.0,
+          "overload_ticks": 311.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.15389416286174162,
+          "policy": "B1_greedy_budget2",
+          "remigrations": 0.0,
+          "seed": 100,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 6252.0,
+          "handover_fano": 0.9555725190839693,
+          "handover_induced_migration_rate": 1.0,
+          "handover_induced_migrations": 2.0,
+          "handover_p95_per_tick": 23.0,
+          "handover_per_tick_mean": 15.72,
+          "handover_storm_imbalance_mean": 0.41391399770249027,
+          "handover_storm_jain_mean": 0.5860860022975097,
+          "handover_storm_ticks": 189.0,
+          "handover_total": 3144.0,
+          "jain_mean": 0.5818651230652465,
+          "jain_p05": 0.3333333333432098,
+          "lead_time_events": 4.0,
+          "lead_time_mean": 27.0,
+          "lead_time_p95": 53.099999999999994,
+          "migration_cost": 9.091999999999999,
+          "migrations": 2.0,
+          "overload_events": 5.0,
+          "overload_ticks": 296.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.20638431320767173,
+          "policy": "B1_greedy_budget2",
+          "remigrations": 0.0,
+          "seed": 101,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 6403.0,
+          "handover_fano": 0.9722824716267339,
+          "handover_induced_migration_rate": 1.0,
+          "handover_induced_migrations": 2.0,
+          "handover_p95_per_tick": 23.0,
+          "handover_per_tick_mean": 15.86,
+          "handover_storm_imbalance_mean": 0.42542981097438515,
+          "handover_storm_jain_mean": 0.5745701890256149,
+          "handover_storm_ticks": 190.0,
+          "handover_total": 3172.0,
+          "jain_mean": 0.5741395388077681,
+          "jain_p05": 0.3333333333432098,
+          "lead_time_events": 3.0,
+          "lead_time_mean": 16.666666666666668,
+          "lead_time_p95": 30.099999999999998,
+          "migration_cost": 10.1,
+          "migrations": 2.0,
+          "overload_events": 5.0,
+          "overload_ticks": 292.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.20816671543288143,
+          "policy": "B1_greedy_budget2",
+          "remigrations": 0.0,
+          "seed": 102,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 4663.0,
+          "greedy": true,
+          "handover_fano": 0.9800058788947676,
+          "handover_induced_migration_rate": 0.96,
+          "handover_induced_migrations": 24.0,
+          "handover_p95_per_tick": 24.0,
+          "handover_per_tick_mean": 17.01,
+          "handover_storm_imbalance_mean": 0.29982877415918485,
+          "handover_storm_jain_mean": 0.7001712258408151,
+          "handover_storm_ticks": 195.0,
+          "handover_total": 3402.0,
+          "jain_mean": 0.7003566638622365,
+          "jain_p05": 0.6205788170574966,
+          "lead_time_events": 7.0,
+          "lead_time_mean": 4.0,
+          "lead_time_p95": 11.599999999999994,
+          "migration_cost": 117.22000000000001,
+          "migrations": 25.0,
+          "overload_events": 7.0,
+          "overload_ticks": 353.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.15317653242231127,
+          "policy": "B4_dqn",
+          "remigrations": 10.0,
+          "seed": 100,
+          "train_seed": 0
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 4970.0,
+          "greedy": true,
+          "handover_fano": 0.9555725190839693,
+          "handover_induced_migration_rate": 0.96,
+          "handover_induced_migrations": 24.0,
+          "handover_p95_per_tick": 23.0,
+          "handover_per_tick_mean": 15.72,
+          "handover_storm_imbalance_mean": 0.2992167557619023,
+          "handover_storm_jain_mean": 0.7007832442380977,
+          "handover_storm_ticks": 189.0,
+          "handover_total": 3144.0,
+          "jain_mean": 0.698289331020592,
+          "jain_p05": 0.6355475158283801,
+          "lead_time_events": 8.0,
+          "lead_time_mean": 7.75,
+          "lead_time_p95": 18.249999999999996,
+          "migration_cost": 120.05199999999999,
+          "migrations": 25.0,
+          "overload_events": 8.0,
+          "overload_ticks": 358.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.16389117889530092,
+          "policy": "B4_dqn",
+          "remigrations": 9.0,
+          "seed": 101,
+          "train_seed": 0
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 5103.0,
+          "greedy": true,
+          "handover_fano": 0.9722824716267339,
+          "handover_induced_migration_rate": 0.96,
+          "handover_induced_migrations": 24.0,
+          "handover_p95_per_tick": 23.0,
+          "handover_per_tick_mean": 15.86,
+          "handover_storm_imbalance_mean": 0.2928540512269734,
+          "handover_storm_jain_mean": 0.7071459487730266,
+          "handover_storm_ticks": 190.0,
+          "handover_total": 3172.0,
+          "jain_mean": 0.7076694478615511,
+          "jain_p05": 0.6636301114726239,
+          "lead_time_events": 3.0,
+          "lead_time_mean": 6.666666666666667,
+          "lead_time_p95": 9.9,
+          "migration_cost": 119.42799999999998,
+          "migrations": 25.0,
+          "overload_events": 3.0,
+          "overload_ticks": 365.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.1674542232722977,
+          "policy": "B4_dqn",
+          "remigrations": 10.0,
+          "seed": 102,
+          "train_seed": 0
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 5686.0,
+          "greedy": true,
+          "handover_fano": 0.9800058788947676,
+          "handover_induced_migration_rate": 0.9777777777777777,
+          "handover_induced_migrations": 44.0,
+          "handover_p95_per_tick": 24.0,
+          "handover_per_tick_mean": 17.01,
+          "handover_storm_imbalance_mean": 0.31201560262939343,
+          "handover_storm_jain_mean": 0.6879843973706066,
+          "handover_storm_ticks": 195.0,
+          "handover_total": 3402.0,
+          "jain_mean": 0.6890815476917572,
+          "jain_p05": 0.6067585257169932,
+          "lead_time_events": 5.0,
+          "lead_time_mean": 2.0,
+          "lead_time_p95": 4.0,
+          "migration_cost": 205.0560000000001,
+          "migrations": 45.0,
+          "overload_events": 5.0,
+          "overload_ticks": 362.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.18622474044476467,
+          "policy": "B4_dqn",
+          "remigrations": 28.0,
+          "seed": 100,
+          "train_seed": 1
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 5755.0,
+          "greedy": true,
+          "handover_fano": 0.9555725190839693,
+          "handover_induced_migration_rate": 0.9772727272727273,
+          "handover_induced_migrations": 43.0,
+          "handover_p95_per_tick": 23.0,
+          "handover_per_tick_mean": 15.72,
+          "handover_storm_imbalance_mean": 0.35237743855736126,
+          "handover_storm_jain_mean": 0.6476225614426387,
+          "handover_storm_ticks": 189.0,
+          "handover_total": 3144.0,
+          "jain_mean": 0.6468176038297454,
+          "jain_p05": 0.49880071394862824,
+          "lead_time_events": 5.0,
+          "lead_time_mean": 1.4,
+          "lead_time_p95": 2.8,
+          "migration_cost": 201.29600000000002,
+          "migrations": 44.0,
+          "overload_events": 5.0,
+          "overload_ticks": 348.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.18990892291446673,
+          "policy": "B4_dqn",
+          "remigrations": 28.0,
+          "seed": 101,
+          "train_seed": 1
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 5999.0,
+          "greedy": true,
+          "handover_fano": 0.9722824716267339,
+          "handover_induced_migration_rate": 0.9803921568627451,
+          "handover_induced_migrations": 50.0,
+          "handover_p95_per_tick": 23.0,
+          "handover_per_tick_mean": 15.86,
+          "handover_storm_imbalance_mean": 0.3268928895367933,
+          "handover_storm_jain_mean": 0.6731071104632067,
+          "handover_storm_ticks": 190.0,
+          "handover_total": 3172.0,
+          "jain_mean": 0.6744378488873117,
+          "jain_p05": 0.5629047963554006,
+          "lead_time_events": 3.0,
+          "lead_time_mean": 1.6666666666666667,
+          "lead_time_p95": 2.9,
+          "migration_cost": 231.1320000000001,
+          "migrations": 51.0,
+          "overload_events": 3.0,
+          "overload_ticks": 360.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.1955090600964672,
+          "policy": "B4_dqn",
+          "remigrations": 33.0,
+          "seed": 102,
+          "train_seed": 1
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 5947.0,
+          "greedy": true,
+          "handover_fano": 0.9800058788947676,
+          "handover_induced_migration_rate": 0.875,
+          "handover_induced_migrations": 7.0,
+          "handover_p95_per_tick": 24.0,
+          "handover_per_tick_mean": 17.01,
+          "handover_storm_imbalance_mean": 0.37631016937008777,
+          "handover_storm_jain_mean": 0.6236898306299122,
+          "handover_storm_ticks": 195.0,
+          "handover_total": 3402.0,
+          "jain_mean": 0.6244863311049351,
+          "jain_p05": 0.3333333333432098,
+          "lead_time_events": 6.0,
+          "lead_time_mean": 6.0,
+          "lead_time_p95": 11.0,
+          "migration_cost": 37.628,
+          "migrations": 8.0,
+          "overload_events": 6.0,
+          "overload_ticks": 327.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.19494525667081886,
+          "policy": "B4_dqn",
+          "remigrations": 0.0,
+          "seed": 100,
+          "train_seed": 2
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 5913.0,
+          "greedy": true,
+          "handover_fano": 0.9555725190839693,
+          "handover_induced_migration_rate": 0.9166666666666666,
+          "handover_induced_migrations": 11.0,
+          "handover_p95_per_tick": 23.0,
+          "handover_per_tick_mean": 15.72,
+          "handover_storm_imbalance_mean": 0.41041775573123906,
+          "handover_storm_jain_mean": 0.5895822442687609,
+          "handover_storm_ticks": 189.0,
+          "handover_total": 3144.0,
+          "jain_mean": 0.5886548008712066,
+          "jain_p05": 0.3333333333432098,
+          "lead_time_events": 4.0,
+          "lead_time_mean": 3.75,
+          "lead_time_p95": 4.85,
+          "migration_cost": 58.836000000000006,
+          "migrations": 12.0,
+          "overload_events": 4.0,
+          "overload_ticks": 303.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.19518716577540107,
+          "policy": "B4_dqn",
+          "remigrations": 3.0,
+          "seed": 101,
+          "train_seed": 2
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 6307.0,
+          "greedy": true,
+          "handover_fano": 0.9722824716267339,
+          "handover_induced_migration_rate": 0.9166666666666666,
+          "handover_induced_migrations": 11.0,
+          "handover_p95_per_tick": 23.0,
+          "handover_per_tick_mean": 15.86,
+          "handover_storm_imbalance_mean": 0.3330687984933772,
+          "handover_storm_jain_mean": 0.6669312015066228,
+          "handover_storm_ticks": 190.0,
+          "handover_total": 3172.0,
+          "jain_mean": 0.666179913875138,
+          "jain_p05": 0.4184443891477301,
+          "lead_time_events": 4.0,
+          "lead_time_mean": 7.0,
+          "lead_time_p95": 9.85,
+          "migration_cost": 59.364,
+          "migrations": 12.0,
+          "overload_events": 4.0,
+          "overload_ticks": 354.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.20510569105691057,
+          "policy": "B4_dqn",
+          "remigrations": 2.0,
+          "seed": 102,
+          "train_seed": 2
+        }
+      ],
+      "summary": {
+        "B0_static": {
+          "handover_fano": {
+            "mean": 0.9692869565351571,
+            "std": 0.012489079265857923
+          },
+          "handover_per_tick_mean": {
+            "mean": 16.19666666666667,
+            "std": 0.7078370810669179
+          },
+          "handover_storm_imbalance_mean": {
+            "mean": 0.4628119303826361,
+            "std": 0.01731755836155202
+          },
+          "handover_storm_ticks": {
+            "mean": 191.33333333333334,
+            "std": 3.2145502536643185
+          },
+          "jain_mean": {
+            "mean": 0.5348518722695682,
+            "std": 0.01622518971973164
+          },
+          "migration_cost": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "migrations": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "n_runs": 3,
+          "overload_ticks": {
+            "mean": 284.6666666666667,
+            "std": 11.930353445448853
+          },
+          "p95_latency": {
+            "mean": 4.0,
+            "std": 0.0
+          },
+          "packet_loss_rate": {
+            "mean": 0.21626907122038927,
+            "std": 0.02283546666836557
+          },
+          "remigrations": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "B1_greedy": {
+          "handover_fano": {
+            "mean": 0.9692869565351571,
+            "std": 0.012489079265857923
+          },
+          "handover_per_tick_mean": {
+            "mean": 16.19666666666667,
+            "std": 0.7078370810669179
+          },
+          "handover_storm_imbalance_mean": {
+            "mean": 0.07170582370215532,
+            "std": 0.03318497177122917
+          },
+          "handover_storm_ticks": {
+            "mean": 191.33333333333334,
+            "std": 3.2145502536643185
+          },
+          "jain_mean": {
+            "mean": 0.9278866996222151,
+            "std": 0.033035240963320354
+          },
+          "migration_cost": {
+            "mean": 274.7106666666668,
+            "std": 7.599897192287158
+          },
+          "migrations": {
+            "mean": 60.666666666666664,
+            "std": 2.0816659994661326
+          },
+          "n_runs": 3,
+          "overload_ticks": {
+            "mean": 493.3333333333333,
+            "std": 49.399730093729595
+          },
+          "p95_latency": {
+            "mean": 4.0,
+            "std": 0.0
+          },
+          "packet_loss_rate": {
+            "mean": 0.10544726763118499,
+            "std": 0.006648897452336449
+          },
+          "remigrations": {
+            "mean": 37.666666666666664,
+            "std": 4.041451884327381
+          }
+        },
+        "B1_greedy_budget2": {
+          "handover_fano": {
+            "mean": 0.9692869565351571,
+            "std": 0.012489079265857923
+          },
+          "handover_per_tick_mean": {
+            "mean": 16.19666666666667,
+            "std": 0.7078370810669179
+          },
+          "handover_storm_imbalance_mean": {
+            "mean": 0.38870137548704936,
+            "std": 0.05395066691740073
+          },
+          "handover_storm_ticks": {
+            "mean": 191.33333333333334,
+            "std": 3.2145502536643185
+          },
+          "jain_mean": {
+            "mean": 0.6089899498251842,
+            "std": 0.053810953682307996
+          },
+          "migration_cost": {
+            "mean": 9.764000000000001,
+            "std": 0.5819690713431432
+          },
+          "migrations": {
+            "mean": 2.0,
+            "std": 0.0
+          },
+          "n_runs": 3,
+          "overload_ticks": {
+            "mean": 299.6666666666667,
+            "std": 10.016652800877813
+          },
+          "p95_latency": {
+            "mean": 4.0,
+            "std": 0.0
+          },
+          "packet_loss_rate": {
+            "mean": 0.18948173050076492,
+            "std": 0.030832620181710995
+          },
+          "remigrations": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "B2_threshold": {
+          "handover_fano": {
+            "mean": 0.9692869565351571,
+            "std": 0.012489079265857923
+          },
+          "handover_per_tick_mean": {
+            "mean": 16.19666666666667,
+            "std": 0.7078370810669179
+          },
+          "handover_storm_imbalance_mean": {
+            "mean": 0.07442993902102142,
+            "std": 0.019765572144538637
+          },
+          "handover_storm_ticks": {
+            "mean": 191.33333333333334,
+            "std": 3.2145502536643185
+          },
+          "jain_mean": {
+            "mean": 0.9245206872633558,
+            "std": 0.018957802835418196
+          },
+          "migration_cost": {
+            "mean": 70.88666666666667,
+            "std": 30.67300711266069
+          },
+          "migrations": {
+            "mean": 14.666666666666666,
+            "std": 6.658328118479393
+          },
+          "n_runs": 3,
+          "overload_ticks": {
+            "mean": 450.6666666666667,
+            "std": 40.203648258999245
+          },
+          "p95_latency": {
+            "mean": 4.0,
+            "std": 0.0
+          },
+          "packet_loss_rate": {
+            "mean": 0.10649387835216408,
+            "std": 0.005959553293658707
+          },
+          "remigrations": {
+            "mean": 2.0,
+            "std": 2.0
+          }
+        },
+        "B4_dqn": {
+          "handover_fano": {
+            "mean": 0.969286956535157,
+            "std": 0.010815859914110467
+          },
+          "handover_per_tick_mean": {
+            "mean": 16.196666666666673,
+            "std": 0.613004893944576
+          },
+          "handover_storm_imbalance_mean": {
+            "mean": 0.33366469282959027,
+            "std": 0.039641786557435575
+          },
+          "handover_storm_ticks": {
+            "mean": 191.33333333333334,
+            "std": 2.7838821814150108
+          },
+          "jain_mean": {
+            "mean": 0.6662192765560526,
+            "std": 0.03974372239367355
+          },
+          "migration_cost": {
+            "mean": 127.77911111111113,
+            "std": 70.58701820526998
+          },
+          "migrations": {
+            "mean": 27.444444444444443,
+            "std": 15.85174368256621
+          },
+          "n_runs": 9,
+          "overload_ticks": {
+            "mean": 347.77777777777777,
+            "std": 20.172864061517007
+          },
+          "p95_latency": {
+            "mean": 4.0,
+            "std": 0.0
+          },
+          "packet_loss_rate": {
+            "mean": 0.18348919683874876,
+            "std": 0.01763728334188912
+          },
+          "remigrations": {
+            "mean": 13.666666666666666,
+            "std": 12.599603168354154
+          }
+        }
+      }
+    },
+    "moving_hotspot_time_features": {
+      "config": {
+        "hotspot_move_every": 25,
+        "moving_hotspot": true,
+        "phase_period": 200,
+        "time_features": true
+      },
+      "rows": [
+        {
+          "blackout_ticks": 0.0,
+          "drops": 5782.0,
+          "handover_fano": 0.9800058788947676,
+          "handover_induced_migration_rate": 0.0,
+          "handover_induced_migrations": 0.0,
+          "handover_p95_per_tick": 24.0,
+          "handover_per_tick_mean": 17.01,
+          "handover_storm_imbalance_mean": 0.4669798812549413,
+          "handover_storm_jain_mean": 0.5330201187450587,
+          "handover_storm_ticks": 195.0,
+          "handover_total": 3402.0,
+          "jain_mean": 0.5329492824416007,
+          "jain_p05": 0.3333333333432098,
+          "lead_time_events": 0.0,
+          "lead_time_mean": 0.0,
+          "lead_time_p95": 0.0,
+          "migration_cost": 0.0,
+          "migrations": 0.0,
+          "overload_events": 5.0,
+          "overload_ticks": 281.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.19019736842105264,
+          "policy": "B0_static",
+          "remigrations": 0.0,
+          "seed": 100,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 6849.0,
+          "handover_fano": 0.9555725190839693,
+          "handover_induced_migration_rate": 0.0,
+          "handover_induced_migrations": 0.0,
+          "handover_p95_per_tick": 23.0,
+          "handover_per_tick_mean": 15.72,
+          "handover_storm_imbalance_mean": 0.4437907483659904,
+          "handover_storm_jain_mean": 0.5562092516340096,
+          "handover_storm_ticks": 189.0,
+          "handover_total": 3144.0,
+          "jain_mean": 0.5519444773968267,
+          "jain_p05": 0.3333333333432098,
+          "lead_time_events": 0.0,
+          "lead_time_mean": 0.0,
+          "lead_time_p95": 0.0,
+          "migration_cost": 0.0,
+          "migrations": 0.0,
+          "overload_events": 4.0,
+          "overload_ticks": 298.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.22589050131926122,
+          "policy": "B0_static",
+          "remigrations": 0.0,
+          "seed": 101,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 7151.0,
+          "handover_fano": 0.9722824716267339,
+          "handover_induced_migration_rate": 0.0,
+          "handover_induced_migrations": 0.0,
+          "handover_p95_per_tick": 23.0,
+          "handover_per_tick_mean": 15.86,
+          "handover_storm_imbalance_mean": 0.4776651615269766,
+          "handover_storm_jain_mean": 0.5223348384730234,
+          "handover_storm_ticks": 190.0,
+          "handover_total": 3172.0,
+          "jain_mean": 0.519661856970277,
+          "jain_p05": 0.3333333333432098,
+          "lead_time_events": 0.0,
+          "lead_time_mean": 0.0,
+          "lead_time_p95": 0.0,
+          "migration_cost": 0.0,
+          "migrations": 0.0,
+          "overload_events": 4.0,
+          "overload_ticks": 275.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.23271934392085394,
+          "policy": "B0_static",
+          "remigrations": 0.0,
+          "seed": 102,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 3157.0,
+          "handover_fano": 0.9800058788947676,
+          "handover_induced_migration_rate": 1.0,
+          "handover_induced_migrations": 63.0,
+          "handover_p95_per_tick": 24.0,
+          "handover_per_tick_mean": 17.01,
+          "handover_storm_imbalance_mean": 0.039811122831298285,
+          "handover_storm_jain_mean": 0.9601888771687017,
+          "handover_storm_ticks": 195.0,
+          "handover_total": 3402.0,
+          "jain_mean": 0.9577461247052175,
+          "jain_p05": 0.735966916470095,
+          "lead_time_events": 8.0,
+          "lead_time_mean": 2.75,
+          "lead_time_p95": 9.249999999999996,
+          "migration_cost": 283.29600000000016,
+          "migrations": 63.0,
+          "overload_events": 8.0,
+          "overload_ticks": 533.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.10388285620269826,
+          "policy": "B1_greedy",
+          "remigrations": 42.0,
+          "seed": 100,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 3028.0,
+          "handover_fano": 0.9555725190839693,
+          "handover_induced_migration_rate": 1.0,
+          "handover_induced_migrations": 60.0,
+          "handover_p95_per_tick": 23.0,
+          "handover_per_tick_mean": 15.72,
+          "handover_storm_imbalance_mean": 0.10604579205146958,
+          "handover_storm_jain_mean": 0.8939542079485304,
+          "handover_storm_ticks": 189.0,
+          "handover_total": 3144.0,
+          "jain_mean": 0.8923988209224919,
+          "jain_p05": 0.6531580461177384,
+          "lead_time_events": 13.0,
+          "lead_time_mean": 3.3846153846153846,
+          "lead_time_p95": 9.799999999999997,
+          "migration_cost": 271.9920000000001,
+          "migrations": 60.0,
+          "overload_events": 13.0,
+          "overload_ticks": 438.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.09972007245183599,
+          "policy": "B1_greedy",
+          "remigrations": 37.0,
+          "seed": 101,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 3463.0,
+          "handover_fano": 0.9722824716267339,
+          "handover_induced_migration_rate": 1.0,
+          "handover_induced_migrations": 59.0,
+          "handover_p95_per_tick": 23.0,
+          "handover_per_tick_mean": 15.86,
+          "handover_storm_imbalance_mean": 0.06926055622369809,
+          "handover_storm_jain_mean": 0.9307394437763019,
+          "handover_storm_ticks": 190.0,
+          "handover_total": 3172.0,
+          "jain_mean": 0.9335151532389361,
+          "jain_p05": 0.6666666666716049,
+          "lead_time_events": 10.0,
+          "lead_time_mean": 2.5,
+          "lead_time_p95": 5.749999999999995,
+          "migration_cost": 268.84400000000005,
+          "migrations": 59.0,
+          "overload_events": 10.0,
+          "overload_ticks": 509.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.11273887423902074,
+          "policy": "B1_greedy",
+          "remigrations": 34.0,
+          "seed": 102,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 3200.0,
+          "handover_fano": 0.9800058788947676,
+          "handover_induced_migration_rate": 1.0,
+          "handover_induced_migrations": 7.0,
+          "handover_p95_per_tick": 24.0,
+          "handover_per_tick_mean": 17.01,
+          "handover_storm_imbalance_mean": 0.05237994500148868,
+          "handover_storm_jain_mean": 0.9476200549985113,
+          "handover_storm_ticks": 195.0,
+          "handover_total": 3402.0,
+          "jain_mean": 0.9450910910555027,
+          "jain_p05": 0.7920813498741364,
+          "lead_time_events": 12.0,
+          "lead_time_mean": 9.083333333333334,
+          "lead_time_p95": 21.29999999999999,
+          "migration_cost": 35.596000000000004,
+          "migrations": 7.0,
+          "overload_events": 13.0,
+          "overload_ticks": 497.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.10495932826029913,
+          "policy": "B2_threshold",
+          "remigrations": 0.0,
+          "seed": 100,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 3075.0,
+          "handover_fano": 0.9555725190839693,
+          "handover_induced_migration_rate": 1.0,
+          "handover_induced_migrations": 19.0,
+          "handover_p95_per_tick": 23.0,
+          "handover_per_tick_mean": 15.72,
+          "handover_storm_imbalance_mean": 0.09055652058902941,
+          "handover_storm_jain_mean": 0.9094434794109706,
+          "handover_storm_ticks": 189.0,
+          "handover_total": 3144.0,
+          "jain_mean": 0.9077514932160216,
+          "jain_p05": 0.6666666666716049,
+          "lead_time_events": 14.0,
+          "lead_time_mean": 7.214285714285714,
+          "lead_time_p95": 16.099999999999998,
+          "migration_cost": 91.132,
+          "migrations": 19.0,
+          "overload_events": 15.0,
+          "overload_ticks": 430.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.10145166611679314,
+          "policy": "B2_threshold",
+          "remigrations": 4.0,
+          "seed": 101,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 3475.0,
+          "handover_fano": 0.9722824716267339,
+          "handover_induced_migration_rate": 1.0,
+          "handover_induced_migrations": 18.0,
+          "handover_p95_per_tick": 23.0,
+          "handover_per_tick_mean": 15.86,
+          "handover_storm_imbalance_mean": 0.08035335147254619,
+          "handover_storm_jain_mean": 0.9196466485274538,
+          "handover_storm_ticks": 190.0,
+          "handover_total": 3172.0,
+          "jain_mean": 0.9207194775185432,
+          "jain_p05": 0.7693199937438011,
+          "lead_time_events": 13.0,
+          "lead_time_mean": 5.0,
+          "lead_time_p95": 11.799999999999976,
+          "migration_cost": 85.932,
+          "migrations": 18.0,
+          "overload_events": 15.0,
+          "overload_ticks": 425.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.1130706406794,
+          "policy": "B2_threshold",
+          "remigrations": 2.0,
+          "seed": 102,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 4685.0,
+          "handover_fano": 0.9800058788947676,
+          "handover_induced_migration_rate": 1.0,
+          "handover_induced_migrations": 2.0,
+          "handover_p95_per_tick": 24.0,
+          "handover_per_tick_mean": 17.01,
+          "handover_storm_imbalance_mean": 0.3267603177842727,
+          "handover_storm_jain_mean": 0.6732396822157273,
+          "handover_storm_ticks": 195.0,
+          "handover_total": 3402.0,
+          "jain_mean": 0.6709651876025379,
+          "jain_p05": 0.3333333333432098,
+          "lead_time_events": 6.0,
+          "lead_time_mean": 17.5,
+          "lead_time_p95": 34.5,
+          "migration_cost": 10.1,
+          "migrations": 2.0,
+          "overload_events": 9.0,
+          "overload_ticks": 311.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.15389416286174162,
+          "policy": "B1_greedy_budget2",
+          "remigrations": 0.0,
+          "seed": 100,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 6252.0,
+          "handover_fano": 0.9555725190839693,
+          "handover_induced_migration_rate": 1.0,
+          "handover_induced_migrations": 2.0,
+          "handover_p95_per_tick": 23.0,
+          "handover_per_tick_mean": 15.72,
+          "handover_storm_imbalance_mean": 0.41391399770249027,
+          "handover_storm_jain_mean": 0.5860860022975097,
+          "handover_storm_ticks": 189.0,
+          "handover_total": 3144.0,
+          "jain_mean": 0.5818651230652465,
+          "jain_p05": 0.3333333333432098,
+          "lead_time_events": 4.0,
+          "lead_time_mean": 27.0,
+          "lead_time_p95": 53.099999999999994,
+          "migration_cost": 9.091999999999999,
+          "migrations": 2.0,
+          "overload_events": 5.0,
+          "overload_ticks": 296.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.20638431320767173,
+          "policy": "B1_greedy_budget2",
+          "remigrations": 0.0,
+          "seed": 101,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 6403.0,
+          "handover_fano": 0.9722824716267339,
+          "handover_induced_migration_rate": 1.0,
+          "handover_induced_migrations": 2.0,
+          "handover_p95_per_tick": 23.0,
+          "handover_per_tick_mean": 15.86,
+          "handover_storm_imbalance_mean": 0.42542981097438515,
+          "handover_storm_jain_mean": 0.5745701890256149,
+          "handover_storm_ticks": 190.0,
+          "handover_total": 3172.0,
+          "jain_mean": 0.5741395388077681,
+          "jain_p05": 0.3333333333432098,
+          "lead_time_events": 3.0,
+          "lead_time_mean": 16.666666666666668,
+          "lead_time_p95": 30.099999999999998,
+          "migration_cost": 10.1,
+          "migrations": 2.0,
+          "overload_events": 5.0,
+          "overload_ticks": 292.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.20816671543288143,
+          "policy": "B1_greedy_budget2",
+          "remigrations": 0.0,
+          "seed": 102,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 3747.0,
+          "greedy": true,
+          "handover_fano": 0.9800058788947676,
+          "handover_induced_migration_rate": 0.9696969696969697,
+          "handover_induced_migrations": 32.0,
+          "handover_p95_per_tick": 24.0,
+          "handover_per_tick_mean": 17.01,
+          "handover_storm_imbalance_mean": 0.134895153688952,
+          "handover_storm_jain_mean": 0.865104846311048,
+          "handover_storm_ticks": 195.0,
+          "handover_total": 3402.0,
+          "jain_mean": 0.862478963097991,
+          "jain_p05": 0.666574858133912,
+          "lead_time_events": 9.0,
+          "lead_time_mean": 5.111111111111111,
+          "lead_time_p95": 14.2,
+          "migration_cost": 144.17999999999998,
+          "migrations": 33.0,
+          "overload_events": 9.0,
+          "overload_ticks": 461.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.12305418719211823,
+          "policy": "B4_dqn",
+          "remigrations": 13.0,
+          "seed": 100,
+          "train_seed": 0
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 3790.0,
+          "greedy": true,
+          "handover_fano": 0.9555725190839693,
+          "handover_induced_migration_rate": 0.9761904761904762,
+          "handover_induced_migrations": 41.0,
+          "handover_p95_per_tick": 23.0,
+          "handover_per_tick_mean": 15.72,
+          "handover_storm_imbalance_mean": 0.2691165578999992,
+          "handover_storm_jain_mean": 0.7308834421000008,
+          "handover_storm_ticks": 189.0,
+          "handover_total": 3144.0,
+          "jain_mean": 0.7348149150680507,
+          "jain_p05": 0.3814694658339971,
+          "lead_time_events": 7.0,
+          "lead_time_mean": 5.428571428571429,
+          "lead_time_p95": 17.49999999999999,
+          "migration_cost": 185.43599999999998,
+          "migrations": 42.0,
+          "overload_events": 7.0,
+          "overload_ticks": 363.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.12488055619625028,
+          "policy": "B4_dqn",
+          "remigrations": 10.0,
+          "seed": 101,
+          "train_seed": 0
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 4071.0,
+          "greedy": true,
+          "handover_fano": 0.9722824716267339,
+          "handover_induced_migration_rate": 0.9767441860465116,
+          "handover_induced_migrations": 42.0,
+          "handover_p95_per_tick": 23.0,
+          "handover_per_tick_mean": 15.86,
+          "handover_storm_imbalance_mean": 0.16962294304483228,
+          "handover_storm_jain_mean": 0.8303770569551677,
+          "handover_storm_ticks": 190.0,
+          "handover_total": 3172.0,
+          "jain_mean": 0.829771623832361,
+          "jain_p05": 0.6654543682388193,
+          "lead_time_events": 7.0,
+          "lead_time_mean": 3.2857142857142856,
+          "lead_time_p95": 8.099999999999998,
+          "migration_cost": 186.71200000000005,
+          "migrations": 43.0,
+          "overload_events": 7.0,
+          "overload_ticks": 428.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.1326923076923077,
+          "policy": "B4_dqn",
+          "remigrations": 13.0,
+          "seed": 102,
+          "train_seed": 0
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 5083.0,
+          "greedy": true,
+          "handover_fano": 0.9800058788947676,
+          "handover_induced_migration_rate": 0.9714285714285714,
+          "handover_induced_migrations": 34.0,
+          "handover_p95_per_tick": 24.0,
+          "handover_per_tick_mean": 17.01,
+          "handover_storm_imbalance_mean": 0.2982102721113197,
+          "handover_storm_jain_mean": 0.7017897278886803,
+          "handover_storm_ticks": 195.0,
+          "handover_total": 3402.0,
+          "jain_mean": 0.7025436618378231,
+          "jain_p05": 0.6271841946765927,
+          "lead_time_events": 5.0,
+          "lead_time_mean": 5.8,
+          "lead_time_p95": 15.999999999999998,
+          "migration_cost": 168.48800000000006,
+          "migrations": 35.0,
+          "overload_events": 5.0,
+          "overload_ticks": 365.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.16648652189577806,
+          "policy": "B4_dqn",
+          "remigrations": 18.0,
+          "seed": 100,
+          "train_seed": 1
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 5479.0,
+          "greedy": true,
+          "handover_fano": 0.9555725190839693,
+          "handover_induced_migration_rate": 0.975609756097561,
+          "handover_induced_migrations": 40.0,
+          "handover_p95_per_tick": 23.0,
+          "handover_per_tick_mean": 15.72,
+          "handover_storm_imbalance_mean": 0.22875052401242013,
+          "handover_storm_jain_mean": 0.7712494759875799,
+          "handover_storm_ticks": 189.0,
+          "handover_total": 3144.0,
+          "jain_mean": 0.7704020144347262,
+          "jain_p05": 0.6649508949495861,
+          "lead_time_events": 8.0,
+          "lead_time_mean": 1.375,
+          "lead_time_p95": 3.299999999999999,
+          "migration_cost": 192.692,
+          "migrations": 41.0,
+          "overload_events": 8.0,
+          "overload_ticks": 357.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.18077735251418767,
+          "policy": "B4_dqn",
+          "remigrations": 24.0,
+          "seed": 101,
+          "train_seed": 1
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 5986.0,
+          "greedy": true,
+          "handover_fano": 0.9722824716267339,
+          "handover_induced_migration_rate": 0.9714285714285714,
+          "handover_induced_migrations": 34.0,
+          "handover_p95_per_tick": 23.0,
+          "handover_per_tick_mean": 15.86,
+          "handover_storm_imbalance_mean": 0.3146807339057267,
+          "handover_storm_jain_mean": 0.6853192660942733,
+          "handover_storm_ticks": 190.0,
+          "handover_total": 3172.0,
+          "jain_mean": 0.6857910470754084,
+          "jain_p05": 0.5804222292657218,
+          "lead_time_events": 3.0,
+          "lead_time_mean": 1.0,
+          "lead_time_p95": 2.6999999999999997,
+          "migration_cost": 170.336,
+          "migrations": 35.0,
+          "overload_events": 3.0,
+          "overload_ticks": 354.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.1960244948750696,
+          "policy": "B4_dqn",
+          "remigrations": 18.0,
+          "seed": 102,
+          "train_seed": 1
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 4051.0,
+          "greedy": true,
+          "handover_fano": 0.9800058788947676,
+          "handover_induced_migration_rate": 0.96,
+          "handover_induced_migrations": 24.0,
+          "handover_p95_per_tick": 24.0,
+          "handover_per_tick_mean": 17.01,
+          "handover_storm_imbalance_mean": 0.17685922756643047,
+          "handover_storm_jain_mean": 0.8231407724335695,
+          "handover_storm_ticks": 195.0,
+          "handover_total": 3402.0,
+          "jain_mean": 0.8262862918857132,
+          "jain_p05": 0.5645093223122103,
+          "lead_time_events": 11.0,
+          "lead_time_mean": 5.363636363636363,
+          "lead_time_p95": 15.0,
+          "migration_cost": 119.54799999999997,
+          "migrations": 25.0,
+          "overload_events": 11.0,
+          "overload_ticks": 422.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.13301592513544575,
+          "policy": "B4_dqn",
+          "remigrations": 11.0,
+          "seed": 100,
+          "train_seed": 2
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 3788.0,
+          "greedy": true,
+          "handover_fano": 0.9555725190839693,
+          "handover_induced_migration_rate": 0.9565217391304348,
+          "handover_induced_migrations": 22.0,
+          "handover_p95_per_tick": 23.0,
+          "handover_per_tick_mean": 15.72,
+          "handover_storm_imbalance_mean": 0.2829072440268313,
+          "handover_storm_jain_mean": 0.7170927559731687,
+          "handover_storm_ticks": 189.0,
+          "handover_total": 3144.0,
+          "jain_mean": 0.7213886815384378,
+          "jain_p05": 0.33802443397295695,
+          "lead_time_events": 9.0,
+          "lead_time_mean": 4.0,
+          "lead_time_p95": 11.399999999999997,
+          "migration_cost": 110.64799999999998,
+          "migrations": 23.0,
+          "overload_events": 9.0,
+          "overload_ticks": 317.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.12478998517542415,
+          "policy": "B4_dqn",
+          "remigrations": 8.0,
+          "seed": 101,
+          "train_seed": 2
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 3472.0,
+          "greedy": true,
+          "handover_fano": 0.9722824716267339,
+          "handover_induced_migration_rate": 0.9629629629629629,
+          "handover_induced_migrations": 26.0,
+          "handover_p95_per_tick": 23.0,
+          "handover_per_tick_mean": 15.86,
+          "handover_storm_imbalance_mean": 0.09293325518802686,
+          "handover_storm_jain_mean": 0.9070667448119731,
+          "handover_storm_ticks": 190.0,
+          "handover_total": 3172.0,
+          "jain_mean": 0.9082548235091287,
+          "jain_p05": 0.728121902283503,
+          "lead_time_events": 14.0,
+          "lead_time_mean": 5.428571428571429,
+          "lead_time_p95": 14.35,
+          "migration_cost": 132.13199999999998,
+          "migrations": 27.0,
+          "overload_events": 14.0,
+          "overload_ticks": 453.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.1128335120730558,
+          "policy": "B4_dqn",
+          "remigrations": 14.0,
+          "seed": 102,
+          "train_seed": 2
+        }
+      ],
+      "summary": {
+        "B0_static": {
+          "handover_fano": {
+            "mean": 0.9692869565351571,
+            "std": 0.012489079265857923
+          },
+          "handover_per_tick_mean": {
+            "mean": 16.19666666666667,
+            "std": 0.7078370810669179
+          },
+          "handover_storm_imbalance_mean": {
+            "mean": 0.4628119303826361,
+            "std": 0.01731755836155202
+          },
+          "handover_storm_ticks": {
+            "mean": 191.33333333333334,
+            "std": 3.2145502536643185
+          },
+          "jain_mean": {
+            "mean": 0.5348518722695682,
+            "std": 0.01622518971973164
+          },
+          "migration_cost": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "migrations": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "n_runs": 3,
+          "overload_ticks": {
+            "mean": 284.6666666666667,
+            "std": 11.930353445448853
+          },
+          "p95_latency": {
+            "mean": 4.0,
+            "std": 0.0
+          },
+          "packet_loss_rate": {
+            "mean": 0.21626907122038927,
+            "std": 0.02283546666836557
+          },
+          "remigrations": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "B1_greedy": {
+          "handover_fano": {
+            "mean": 0.9692869565351571,
+            "std": 0.012489079265857923
+          },
+          "handover_per_tick_mean": {
+            "mean": 16.19666666666667,
+            "std": 0.7078370810669179
+          },
+          "handover_storm_imbalance_mean": {
+            "mean": 0.07170582370215532,
+            "std": 0.03318497177122917
+          },
+          "handover_storm_ticks": {
+            "mean": 191.33333333333334,
+            "std": 3.2145502536643185
+          },
+          "jain_mean": {
+            "mean": 0.9278866996222151,
+            "std": 0.033035240963320354
+          },
+          "migration_cost": {
+            "mean": 274.7106666666668,
+            "std": 7.599897192287158
+          },
+          "migrations": {
+            "mean": 60.666666666666664,
+            "std": 2.0816659994661326
+          },
+          "n_runs": 3,
+          "overload_ticks": {
+            "mean": 493.3333333333333,
+            "std": 49.399730093729595
+          },
+          "p95_latency": {
+            "mean": 4.0,
+            "std": 0.0
+          },
+          "packet_loss_rate": {
+            "mean": 0.10544726763118499,
+            "std": 0.006648897452336449
+          },
+          "remigrations": {
+            "mean": 37.666666666666664,
+            "std": 4.041451884327381
+          }
+        },
+        "B1_greedy_budget2": {
+          "handover_fano": {
+            "mean": 0.9692869565351571,
+            "std": 0.012489079265857923
+          },
+          "handover_per_tick_mean": {
+            "mean": 16.19666666666667,
+            "std": 0.7078370810669179
+          },
+          "handover_storm_imbalance_mean": {
+            "mean": 0.38870137548704936,
+            "std": 0.05395066691740073
+          },
+          "handover_storm_ticks": {
+            "mean": 191.33333333333334,
+            "std": 3.2145502536643185
+          },
+          "jain_mean": {
+            "mean": 0.6089899498251842,
+            "std": 0.053810953682307996
+          },
+          "migration_cost": {
+            "mean": 9.764000000000001,
+            "std": 0.5819690713431432
+          },
+          "migrations": {
+            "mean": 2.0,
+            "std": 0.0
+          },
+          "n_runs": 3,
+          "overload_ticks": {
+            "mean": 299.6666666666667,
+            "std": 10.016652800877813
+          },
+          "p95_latency": {
+            "mean": 4.0,
+            "std": 0.0
+          },
+          "packet_loss_rate": {
+            "mean": 0.18948173050076492,
+            "std": 0.030832620181710995
+          },
+          "remigrations": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "B2_threshold": {
+          "handover_fano": {
+            "mean": 0.9692869565351571,
+            "std": 0.012489079265857923
+          },
+          "handover_per_tick_mean": {
+            "mean": 16.19666666666667,
+            "std": 0.7078370810669179
+          },
+          "handover_storm_imbalance_mean": {
+            "mean": 0.07442993902102142,
+            "std": 0.019765572144538637
+          },
+          "handover_storm_ticks": {
+            "mean": 191.33333333333334,
+            "std": 3.2145502536643185
+          },
+          "jain_mean": {
+            "mean": 0.9245206872633558,
+            "std": 0.018957802835418196
+          },
+          "migration_cost": {
+            "mean": 70.88666666666667,
+            "std": 30.67300711266069
+          },
+          "migrations": {
+            "mean": 14.666666666666666,
+            "std": 6.658328118479393
+          },
+          "n_runs": 3,
+          "overload_ticks": {
+            "mean": 450.6666666666667,
+            "std": 40.203648258999245
+          },
+          "p95_latency": {
+            "mean": 4.0,
+            "std": 0.0
+          },
+          "packet_loss_rate": {
+            "mean": 0.10649387835216408,
+            "std": 0.005959553293658707
+          },
+          "remigrations": {
+            "mean": 2.0,
+            "std": 2.0
+          }
+        },
+        "B4_dqn": {
+          "handover_fano": {
+            "mean": 0.969286956535157,
+            "std": 0.010815859914110467
+          },
+          "handover_per_tick_mean": {
+            "mean": 16.196666666666673,
+            "std": 0.613004893944576
+          },
+          "handover_storm_imbalance_mean": {
+            "mean": 0.2186639901605043,
+            "std": 0.07850105065689193
+          },
+          "handover_storm_ticks": {
+            "mean": 191.33333333333334,
+            "std": 2.7838821814150108
+          },
+          "jain_mean": {
+            "mean": 0.7824146691421823,
+            "std": 0.07767170481470703
+          },
+          "migration_cost": {
+            "mean": 156.6857777777778,
+            "std": 30.83867773502044
+          },
+          "migrations": {
+            "mean": 33.77777777777778,
+            "std": 7.479601890772292
+          },
+          "n_runs": 9,
+          "overload_ticks": {
+            "mean": 391.1111111111111,
+            "std": 50.664199501335375
+          },
+          "p95_latency": {
+            "mean": 4.0,
+            "std": 0.0
+          },
+          "packet_loss_rate": {
+            "mean": 0.1438394269721819,
+            "std": 0.0294908926395439
+          },
+          "remigrations": {
+            "mean": 14.333333333333334,
+            "std": 4.924428900898052
+          }
+        }
+      }
+    },
+    "platoon": {
+      "config": {
+        "platoon_corr": 1.0,
+        "platoon_size": 5,
+        "platoon_spread": 25.0
+      },
+      "rows": [
+        {
+          "blackout_ticks": 0.0,
+          "drops": 9593.0,
+          "handover_fano": 1.3224242424242425,
+          "handover_induced_migration_rate": 0.0,
+          "handover_induced_migrations": 0.0,
+          "handover_p95_per_tick": 25.0,
+          "handover_per_tick_mean": 16.5,
+          "handover_storm_imbalance_mean": 0.6428991512384823,
+          "handover_storm_jain_mean": 0.35710084876151776,
+          "handover_storm_ticks": 188.0,
+          "handover_total": 3300.0,
+          "jain_mean": 0.3557734766369229,
+          "jain_p05": 0.3333333333432098,
+          "lead_time_events": 0.0,
+          "lead_time_mean": 0.0,
+          "lead_time_p95": 0.0,
+          "migration_cost": 0.0,
+          "migrations": 0.0,
+          "overload_events": 1.0,
+          "overload_ticks": 198.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.30439473266698397,
+          "policy": "B0_static",
+          "remigrations": 0.0,
+          "seed": 100,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 7142.0,
+          "handover_fano": 1.298993525603296,
+          "handover_induced_migration_rate": 0.0,
+          "handover_induced_migrations": 0.0,
+          "handover_p95_per_tick": 25.0,
+          "handover_per_tick_mean": 16.99,
+          "handover_storm_imbalance_mean": 0.558211535077983,
+          "handover_storm_jain_mean": 0.441788464922017,
+          "handover_storm_ticks": 195.0,
+          "handover_total": 3398.0,
+          "jain_mean": 0.4409081896377044,
+          "jain_p05": 0.3333333333432098,
+          "lead_time_events": 0.0,
+          "lead_time_mean": 0.0,
+          "lead_time_p95": 0.0,
+          "migration_cost": 0.0,
+          "migrations": 0.0,
+          "overload_events": 3.0,
+          "overload_ticks": 223.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.23663894503164243,
+          "policy": "B0_static",
+          "remigrations": 0.0,
+          "seed": 101,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 6877.0,
+          "handover_fano": 1.2718473211520596,
+          "handover_induced_migration_rate": 0.0,
+          "handover_induced_migrations": 0.0,
+          "handover_p95_per_tick": 24.0,
+          "handover_per_tick_mean": 16.145,
+          "handover_storm_imbalance_mean": 0.6434702154896046,
+          "handover_storm_jain_mean": 0.35652978451039546,
+          "handover_storm_ticks": 188.0,
+          "handover_total": 3229.0,
+          "jain_mean": 0.35572691307389337,
+          "jain_p05": 0.3333333333432098,
+          "lead_time_events": 0.0,
+          "lead_time_mean": 0.0,
+          "lead_time_p95": 0.0,
+          "migration_cost": 0.0,
+          "migrations": 0.0,
+          "overload_events": 1.0,
+          "overload_ticks": 199.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.23338763320437114,
+          "policy": "B0_static",
+          "remigrations": 0.0,
+          "seed": 102,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 4371.0,
+          "handover_fano": 1.3224242424242425,
+          "handover_induced_migration_rate": 1.0,
+          "handover_induced_migrations": 56.0,
+          "handover_p95_per_tick": 25.0,
+          "handover_per_tick_mean": 16.5,
+          "handover_storm_imbalance_mean": 0.07700490483504119,
+          "handover_storm_jain_mean": 0.9229950951649588,
+          "handover_storm_ticks": 188.0,
+          "handover_total": 3300.0,
+          "jain_mean": 0.9235680203623201,
+          "jain_p05": 0.6632825719173309,
+          "lead_time_events": 14.0,
+          "lead_time_mean": 1.8571428571428572,
+          "lead_time_p95": 7.099999999999998,
+          "migration_cost": 253.60400000000013,
+          "migrations": 56.0,
+          "overload_events": 14.0,
+          "overload_ticks": 493.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.13881037822731748,
+          "policy": "B1_greedy",
+          "remigrations": 30.0,
+          "seed": 100,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 3487.0,
+          "handover_fano": 1.298993525603296,
+          "handover_induced_migration_rate": 1.0,
+          "handover_induced_migrations": 60.0,
+          "handover_p95_per_tick": 25.0,
+          "handover_per_tick_mean": 16.99,
+          "handover_storm_imbalance_mean": 0.14645064485473847,
+          "handover_storm_jain_mean": 0.8535493551452615,
+          "handover_storm_ticks": 195.0,
+          "handover_total": 3398.0,
+          "jain_mean": 0.8548776633157873,
+          "jain_p05": 0.6054178960222337,
+          "lead_time_events": 16.0,
+          "lead_time_mean": 3.125,
+          "lead_time_p95": 7.75,
+          "migration_cost": 272.89200000000017,
+          "migrations": 60.0,
+          "overload_events": 17.0,
+          "overload_ticks": 397.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.11496109719108533,
+          "policy": "B1_greedy",
+          "remigrations": 38.0,
+          "seed": 101,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 2630.0,
+          "handover_fano": 1.2718473211520596,
+          "handover_induced_migration_rate": 1.0,
+          "handover_induced_migrations": 64.0,
+          "handover_p95_per_tick": 24.0,
+          "handover_per_tick_mean": 16.145,
+          "handover_storm_imbalance_mean": 0.13634082682888293,
+          "handover_storm_jain_mean": 0.8636591731711171,
+          "handover_storm_ticks": 188.0,
+          "handover_total": 3229.0,
+          "jain_mean": 0.8617365198996438,
+          "jain_p05": 0.3333333333654937,
+          "lead_time_events": 18.0,
+          "lead_time_mean": 1.8333333333333333,
+          "lead_time_p95": 5.8999999999999915,
+          "migration_cost": 292.8880000000001,
+          "migrations": 64.0,
+          "overload_events": 18.0,
+          "overload_ticks": 418.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.08949230978630733,
+          "policy": "B1_greedy",
+          "remigrations": 44.0,
+          "seed": 102,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 4475.0,
+          "handover_fano": 1.3224242424242425,
+          "handover_induced_migration_rate": 1.0,
+          "handover_induced_migrations": 14.0,
+          "handover_p95_per_tick": 25.0,
+          "handover_per_tick_mean": 16.5,
+          "handover_storm_imbalance_mean": 0.08575830818436392,
+          "handover_storm_jain_mean": 0.9142416918156361,
+          "handover_storm_ticks": 188.0,
+          "handover_total": 3300.0,
+          "jain_mean": 0.9127039222656609,
+          "jain_p05": 0.6666544380252758,
+          "lead_time_events": 14.0,
+          "lead_time_mean": 13.071428571428571,
+          "lead_time_p95": 37.7,
+          "migration_cost": 71.612,
+          "migrations": 14.0,
+          "overload_events": 15.0,
+          "overload_ticks": 471.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.14193732555189037,
+          "policy": "B2_threshold",
+          "remigrations": 2.0,
+          "seed": 100,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 3121.0,
+          "handover_fano": 1.298993525603296,
+          "handover_induced_migration_rate": 1.0,
+          "handover_induced_migrations": 24.0,
+          "handover_p95_per_tick": 25.0,
+          "handover_per_tick_mean": 16.99,
+          "handover_storm_imbalance_mean": 0.11089200069235472,
+          "handover_storm_jain_mean": 0.8891079993076453,
+          "handover_storm_ticks": 195.0,
+          "handover_total": 3398.0,
+          "jain_mean": 0.8893529468049357,
+          "jain_p05": 0.6658680672537848,
+          "lead_time_events": 21.0,
+          "lead_time_mean": 9.428571428571429,
+          "lead_time_p95": 33.0,
+          "migration_cost": 117.54,
+          "migrations": 24.0,
+          "overload_events": 22.0,
+          "overload_ticks": 419.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.10334779297327726,
+          "policy": "B2_threshold",
+          "remigrations": 5.0,
+          "seed": 101,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 2358.0,
+          "handover_fano": 1.2718473211520596,
+          "handover_induced_migration_rate": 1.0,
+          "handover_induced_migrations": 26.0,
+          "handover_p95_per_tick": 24.0,
+          "handover_per_tick_mean": 16.145,
+          "handover_storm_imbalance_mean": 0.1487790866764339,
+          "handover_storm_jain_mean": 0.8512209133235661,
+          "handover_storm_ticks": 188.0,
+          "handover_total": 3229.0,
+          "jain_mean": 0.8524058638121973,
+          "jain_p05": 0.6448771382819996,
+          "lead_time_events": 20.0,
+          "lead_time_mean": 6.65,
+          "lead_time_p95": 24.1,
+          "migration_cost": 126.13999999999997,
+          "migrations": 26.0,
+          "overload_events": 21.0,
+          "overload_ticks": 376.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.08022864142084311,
+          "policy": "B2_threshold",
+          "remigrations": 7.0,
+          "seed": 102,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 4570.0,
+          "handover_fano": 1.3224242424242425,
+          "handover_induced_migration_rate": 1.0,
+          "handover_induced_migrations": 2.0,
+          "handover_p95_per_tick": 25.0,
+          "handover_per_tick_mean": 16.5,
+          "handover_storm_imbalance_mean": 0.12583886604656003,
+          "handover_storm_jain_mean": 0.87416113395344,
+          "handover_storm_ticks": 188.0,
+          "handover_total": 3300.0,
+          "jain_mean": 0.8720135977185116,
+          "jain_p05": 0.644740650394012,
+          "lead_time_events": 5.0,
+          "lead_time_mean": 28.2,
+          "lead_time_p95": 51.0,
+          "migration_cost": 10.280000000000001,
+          "migrations": 2.0,
+          "overload_events": 11.0,
+          "overload_ticks": 460.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.14488159021018926,
+          "policy": "B1_greedy_budget2",
+          "remigrations": 0.0,
+          "seed": 100,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 3545.0,
+          "handover_fano": 1.298993525603296,
+          "handover_induced_migration_rate": 1.0,
+          "handover_induced_migrations": 2.0,
+          "handover_p95_per_tick": 25.0,
+          "handover_per_tick_mean": 16.99,
+          "handover_storm_imbalance_mean": 0.28975990505331073,
+          "handover_storm_jain_mean": 0.7102400949466893,
+          "handover_storm_ticks": 195.0,
+          "handover_total": 3398.0,
+          "jain_mean": 0.7139960367726829,
+          "jain_p05": 0.3380244339688968,
+          "lead_time_events": 3.0,
+          "lead_time_mean": 29.0,
+          "lead_time_p95": 55.5,
+          "migration_cost": 12.02,
+          "migrations": 2.0,
+          "overload_events": 13.0,
+          "overload_ticks": 319.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.11788766585747065,
+          "policy": "B1_greedy_budget2",
+          "remigrations": 0.0,
+          "seed": 101,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 2902.0,
+          "handover_fano": 1.2718473211520596,
+          "handover_induced_migration_rate": 1.0,
+          "handover_induced_migrations": 2.0,
+          "handover_p95_per_tick": 24.0,
+          "handover_per_tick_mean": 16.145,
+          "handover_storm_imbalance_mean": 0.2524316040652691,
+          "handover_storm_jain_mean": 0.7475683959347309,
+          "handover_storm_ticks": 188.0,
+          "handover_total": 3229.0,
+          "jain_mean": 0.7441073308000824,
+          "jain_p05": 0.4427223410580174,
+          "lead_time_events": 3.0,
+          "lead_time_mean": 16.333333333333332,
+          "lead_time_p95": 36.5,
+          "migration_cost": 10.82,
+          "migrations": 2.0,
+          "overload_events": 12.0,
+          "overload_ticks": 335.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.09885542989508107,
+          "policy": "B1_greedy_budget2",
+          "remigrations": 0.0,
+          "seed": 102,
+          "train_seed": null
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 4865.0,
+          "greedy": true,
+          "handover_fano": 1.3224242424242425,
+          "handover_induced_migration_rate": 0.9859154929577465,
+          "handover_induced_migrations": 70.0,
+          "handover_p95_per_tick": 25.0,
+          "handover_per_tick_mean": 16.5,
+          "handover_storm_imbalance_mean": 0.19045773576397818,
+          "handover_storm_jain_mean": 0.8095422642360218,
+          "handover_storm_ticks": 188.0,
+          "handover_total": 3300.0,
+          "jain_mean": 0.8088617086141804,
+          "jain_p05": 0.6491956179609631,
+          "lead_time_events": 13.0,
+          "lead_time_mean": 1.5384615384615385,
+          "lead_time_p95": 4.599999999999994,
+          "migration_cost": 319.32800000000015,
+          "migrations": 71.0,
+          "overload_events": 13.0,
+          "overload_ticks": 391.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.15426324634556235,
+          "policy": "B4_dqn",
+          "remigrations": 51.0,
+          "seed": 100,
+          "train_seed": 0
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 3838.0,
+          "greedy": true,
+          "handover_fano": 1.298993525603296,
+          "handover_induced_migration_rate": 0.9855072463768116,
+          "handover_induced_migrations": 68.0,
+          "handover_p95_per_tick": 25.0,
+          "handover_per_tick_mean": 16.99,
+          "handover_storm_imbalance_mean": 0.2158519724492709,
+          "handover_storm_jain_mean": 0.7841480275507291,
+          "handover_storm_ticks": 195.0,
+          "handover_total": 3398.0,
+          "jain_mean": 0.7856051436826499,
+          "jain_p05": 0.3719657398274678,
+          "lead_time_events": 9.0,
+          "lead_time_mean": 5.666666666666667,
+          "lead_time_p95": 18.4,
+          "migration_cost": 311.50800000000015,
+          "migrations": 69.0,
+          "overload_events": 9.0,
+          "overload_ticks": 418.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.1270103911575882,
+          "policy": "B4_dqn",
+          "remigrations": 45.0,
+          "seed": 101,
+          "train_seed": 0
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 2950.0,
+          "greedy": true,
+          "handover_fano": 1.2718473211520596,
+          "handover_induced_migration_rate": 0.9846153846153847,
+          "handover_induced_migrations": 64.0,
+          "handover_p95_per_tick": 24.0,
+          "handover_per_tick_mean": 16.145,
+          "handover_storm_imbalance_mean": 0.2115299172205679,
+          "handover_storm_jain_mean": 0.7884700827794321,
+          "handover_storm_ticks": 188.0,
+          "handover_total": 3229.0,
+          "jain_mean": 0.7842140940117003,
+          "jain_p05": 0.6463853284603575,
+          "lead_time_events": 10.0,
+          "lead_time_mean": 3.3,
+          "lead_time_p95": 7.549999999999999,
+          "migration_cost": 293.85200000000015,
+          "migrations": 65.0,
+          "overload_events": 10.0,
+          "overload_ticks": 394.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.10025488530161428,
+          "policy": "B4_dqn",
+          "remigrations": 40.0,
+          "seed": 102,
+          "train_seed": 0
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 6684.0,
+          "greedy": true,
+          "handover_fano": 1.3224242424242425,
+          "handover_induced_migration_rate": 0.9791666666666666,
+          "handover_induced_migrations": 47.0,
+          "handover_p95_per_tick": 25.0,
+          "handover_per_tick_mean": 16.5,
+          "handover_storm_imbalance_mean": 0.3354009440508561,
+          "handover_storm_jain_mean": 0.6645990559491439,
+          "handover_storm_ticks": 188.0,
+          "handover_total": 3300.0,
+          "jain_mean": 0.6634661205058905,
+          "jain_p05": 0.6447261189912247,
+          "lead_time_events": 3.0,
+          "lead_time_mean": 7.333333333333333,
+          "lead_time_p95": 14.1,
+          "migration_cost": 217.8000000000001,
+          "migrations": 48.0,
+          "overload_events": 3.0,
+          "overload_ticks": 385.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.21249403910348116,
+          "policy": "B4_dqn",
+          "remigrations": 31.0,
+          "seed": 100,
+          "train_seed": 1
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 4805.0,
+          "greedy": true,
+          "handover_fano": 1.298993525603296,
+          "handover_induced_migration_rate": 0.9807692307692307,
+          "handover_induced_migrations": 51.0,
+          "handover_p95_per_tick": 25.0,
+          "handover_per_tick_mean": 16.99,
+          "handover_storm_imbalance_mean": 0.33973952974172883,
+          "handover_storm_jain_mean": 0.6602604702582712,
+          "handover_storm_ticks": 195.0,
+          "handover_total": 3398.0,
+          "jain_mean": 0.6605102050948076,
+          "jain_p05": 0.49816445083922223,
+          "lead_time_events": 6.0,
+          "lead_time_mean": 2.8333333333333335,
+          "lead_time_p95": 8.25,
+          "migration_cost": 231.3760000000001,
+          "migrations": 52.0,
+          "overload_events": 6.0,
+          "overload_ticks": 328.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.15920612305755277,
+          "policy": "B4_dqn",
+          "remigrations": 38.0,
+          "seed": 101,
+          "train_seed": 1
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 4204.0,
+          "greedy": true,
+          "handover_fano": 1.2718473211520596,
+          "handover_induced_migration_rate": 0.9807692307692307,
+          "handover_induced_migrations": 51.0,
+          "handover_p95_per_tick": 24.0,
+          "handover_per_tick_mean": 16.145,
+          "handover_storm_imbalance_mean": 0.355968434697312,
+          "handover_storm_jain_mean": 0.644031565302688,
+          "handover_storm_ticks": 188.0,
+          "handover_total": 3229.0,
+          "jain_mean": 0.6429160396366629,
+          "jain_p05": 0.3722114239825608,
+          "lead_time_events": 5.0,
+          "lead_time_mean": 3.0,
+          "lead_time_p95": 6.0,
+          "migration_cost": 231.64000000000007,
+          "migrations": 52.0,
+          "overload_events": 5.0,
+          "overload_ticks": 357.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.14318801089918257,
+          "policy": "B4_dqn",
+          "remigrations": 38.0,
+          "seed": 102,
+          "train_seed": 1
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 7254.0,
+          "greedy": true,
+          "handover_fano": 1.3224242424242425,
+          "handover_induced_migration_rate": 0.9787234042553191,
+          "handover_induced_migrations": 46.0,
+          "handover_p95_per_tick": 25.0,
+          "handover_per_tick_mean": 16.5,
+          "handover_storm_imbalance_mean": 0.34407380632834783,
+          "handover_storm_jain_mean": 0.6559261936716522,
+          "handover_storm_ticks": 188.0,
+          "handover_total": 3300.0,
+          "jain_mean": 0.6566047352296909,
+          "jain_p05": 0.5709212182376759,
+          "lead_time_events": 6.0,
+          "lead_time_mean": 0.3333333333333333,
+          "lead_time_p95": 1.0,
+          "migration_cost": 223.82000000000008,
+          "migrations": 47.0,
+          "overload_events": 6.0,
+          "overload_ticks": 372.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.23087940418218275,
+          "policy": "B4_dqn",
+          "remigrations": 31.0,
+          "seed": 100,
+          "train_seed": 2
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 5798.0,
+          "greedy": true,
+          "handover_fano": 1.298993525603296,
+          "handover_induced_migration_rate": 0.9811320754716981,
+          "handover_induced_migrations": 52.0,
+          "handover_p95_per_tick": 25.0,
+          "handover_per_tick_mean": 16.99,
+          "handover_storm_imbalance_mean": 0.3423527756897137,
+          "handover_storm_jain_mean": 0.6576472243102863,
+          "handover_storm_ticks": 195.0,
+          "handover_total": 3398.0,
+          "jain_mean": 0.6578195693516286,
+          "jain_p05": 0.544921174527526,
+          "lead_time_events": 6.0,
+          "lead_time_mean": 1.1666666666666667,
+          "lead_time_p95": 5.25,
+          "migration_cost": 244.98800000000003,
+          "migrations": 53.0,
+          "overload_events": 6.0,
+          "overload_ticks": 359.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.19421833651559306,
+          "policy": "B4_dqn",
+          "remigrations": 37.0,
+          "seed": 101,
+          "train_seed": 2
+        },
+        {
+          "blackout_ticks": 0.0,
+          "drops": 5526.0,
+          "greedy": true,
+          "handover_fano": 1.2718473211520596,
+          "handover_induced_migration_rate": 0.98,
+          "handover_induced_migrations": 49.0,
+          "handover_p95_per_tick": 24.0,
+          "handover_per_tick_mean": 16.145,
+          "handover_storm_imbalance_mean": 0.3783517478923485,
+          "handover_storm_jain_mean": 0.6216482521076515,
+          "handover_storm_ticks": 188.0,
+          "handover_total": 3229.0,
+          "jain_mean": 0.6234993518130159,
+          "jain_p05": 0.4219000597895295,
+          "lead_time_events": 6.0,
+          "lead_time_mean": 2.1666666666666665,
+          "lead_time_p95": 7.0,
+          "migration_cost": 230.1080000000001,
+          "migrations": 50.0,
+          "overload_events": 6.0,
+          "overload_ticks": 341.0,
+          "p95_latency": 4.0,
+          "packet_loss_rate": 0.1873855544252289,
+          "policy": "B4_dqn",
+          "remigrations": 33.0,
+          "seed": 102,
+          "train_seed": 2
+        }
+      ],
+      "summary": {
+        "B0_static": {
+          "handover_fano": {
+            "mean": 1.2977550297265328,
+            "std": 0.025311196047810892
+          },
+          "handover_per_tick_mean": {
+            "mean": 16.544999999999998,
+            "std": 0.4242935304715351
+          },
+          "handover_storm_imbalance_mean": {
+            "mean": 0.6148603006020233,
+            "std": 0.04906010094917251
+          },
+          "handover_storm_ticks": {
+            "mean": 190.33333333333334,
+            "std": 4.041451884327381
+          },
+          "jain_mean": {
+            "mean": 0.38413619311617353,
+            "std": 0.04916599672356784
+          },
+          "migration_cost": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "migrations": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "n_runs": 3,
+          "overload_ticks": {
+            "mean": 206.66666666666666,
+            "std": 14.153915830374762
+          },
+          "p95_latency": {
+            "mean": 4.0,
+            "std": 0.0
+          },
+          "packet_loss_rate": {
+            "mean": 0.25814043696766586,
+            "std": 0.04009036867041145
+          },
+          "remigrations": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "B1_greedy": {
+          "handover_fano": {
+            "mean": 1.2977550297265328,
+            "std": 0.025311196047810892
+          },
+          "handover_per_tick_mean": {
+            "mean": 16.544999999999998,
+            "std": 0.4242935304715351
+          },
+          "handover_storm_imbalance_mean": {
+            "mean": 0.11993212550622086,
+            "std": 0.03751815308678047
+          },
+          "handover_storm_ticks": {
+            "mean": 190.33333333333334,
+            "std": 4.041451884327381
+          },
+          "jain_mean": {
+            "mean": 0.8800607345259172,
+            "std": 0.03783416338505894
+          },
+          "migration_cost": {
+            "mean": 273.12800000000016,
+            "std": 19.64306330489212
+          },
+          "migrations": {
+            "mean": 60.0,
+            "std": 4.0
+          },
+          "n_runs": 3,
+          "overload_ticks": {
+            "mean": 436.0,
+            "std": 50.46781152378217
+          },
+          "p95_latency": {
+            "mean": 4.0,
+            "std": 0.0
+          },
+          "packet_loss_rate": {
+            "mean": 0.1144212617349034,
+            "std": 0.024663465600516358
+          },
+          "remigrations": {
+            "mean": 37.333333333333336,
+            "std": 7.023769168568493
+          }
+        },
+        "B1_greedy_budget2": {
+          "handover_fano": {
+            "mean": 1.2977550297265328,
+            "std": 0.025311196047810892
+          },
+          "handover_per_tick_mean": {
+            "mean": 16.544999999999998,
+            "std": 0.4242935304715351
+          },
+          "handover_storm_imbalance_mean": {
+            "mean": 0.22267679172171329,
+            "std": 0.08591587979217426
+          },
+          "handover_storm_ticks": {
+            "mean": 190.33333333333334,
+            "std": 4.041451884327381
+          },
+          "jain_mean": {
+            "mean": 0.7767056550970923,
+            "std": 0.08390098600163734
+          },
+          "migration_cost": {
+            "mean": 11.040000000000001,
+            "std": 0.890617763128492
+          },
+          "migrations": {
+            "mean": 2.0,
+            "std": 0.0
+          },
+          "n_runs": 3,
+          "overload_ticks": {
+            "mean": 371.3333333333333,
+            "std": 77.20319509795779
+          },
+          "p95_latency": {
+            "mean": 4.0,
+            "std": 0.0
+          },
+          "packet_loss_rate": {
+            "mean": 0.12054156198758031,
+            "std": 0.02312756433003848
+          },
+          "remigrations": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "B2_threshold": {
+          "handover_fano": {
+            "mean": 1.2977550297265328,
+            "std": 0.025311196047810892
+          },
+          "handover_per_tick_mean": {
+            "mean": 16.544999999999998,
+            "std": 0.4242935304715351
+          },
+          "handover_storm_imbalance_mean": {
+            "mean": 0.11514313185105085,
+            "std": 0.03172473352973931
+          },
+          "handover_storm_ticks": {
+            "mean": 190.33333333333334,
+            "std": 4.041451884327381
+          },
+          "jain_mean": {
+            "mean": 0.8848209109609314,
+            "std": 0.030403428671497455
+          },
+          "migration_cost": {
+            "mean": 105.09733333333332,
+            "std": 29.316218400969337
+          },
+          "migrations": {
+            "mean": 21.333333333333332,
+            "std": 6.429100507328636
+          },
+          "n_runs": 3,
+          "overload_ticks": {
+            "mean": 422.0,
+            "std": 47.57099956906519
+          },
+          "p95_latency": {
+            "mean": 4.0,
+            "std": 0.0
+          },
+          "packet_loss_rate": {
+            "mean": 0.10850458664867024,
+            "std": 0.031175869114657744
+          },
+          "remigrations": {
+            "mean": 4.666666666666667,
+            "std": 2.516611478423583
+          }
+        },
+        "B4_dqn": {
+          "handover_fano": {
+            "mean": 1.2977550297265326,
+            "std": 0.021920138777572512
+          },
+          "handover_per_tick_mean": {
+            "mean": 16.545,
+            "std": 0.36744897604973625
+          },
+          "handover_storm_imbalance_mean": {
+            "mean": 0.3015252070926804,
+            "std": 0.07308094364169355
+          },
+          "handover_storm_ticks": {
+            "mean": 190.33333333333334,
+            "std": 3.5
+          },
+          "jain_mean": {
+            "mean": 0.6981663297711364,
+            "std": 0.0723777403880733
+          },
+          "migration_cost": {
+            "mean": 256.0466666666668,
+            "std": 40.327613269322086
+          },
+          "migrations": {
+            "mean": 56.333333333333336,
+            "std": 9.327379053088816
+          },
+          "n_runs": 9,
+          "overload_ticks": {
+            "mean": 371.6666666666667,
+            "std": 28.32843094843059
+          },
+          "p95_latency": {
+            "mean": 4.0,
+            "std": 0.0
+          },
+          "packet_loss_rate": {
+            "mean": 0.16765555455422068,
+            "std": 0.04205188189369888
+          },
+          "remigrations": {
+            "mean": 38.22222222222222,
+            "std": 6.572248051043451
+          }
+        }
+      }
+    }
+  },
+  "episodes": 50,
+  "eval_seeds": [
+    100,
+    101,
+    102
+  ],
+  "train_seeds": [
+    0,
+    1,
+    2
+  ]
+}

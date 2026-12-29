@@ -46,6 +46,13 @@ class Config:
     lead_time_horizon: int = 60      # max lookback for proactive migration lead time
     hotspot_rsus: int = 4            # how many RSUs sit in the demand hotspot
     hotspot_mult: float = 3.0        # their demand multiplier (spatial imbalance)
+    moving_hotspot: bool = False     # shift the hotspot block around the ring
+    hotspot_move_every: int = 25     # ticks between one-RSU hotspot shifts
+    platoon_corr: float = 0.0        # 0 = independent speed; 1 = platoon-shared speed
+    platoon_size: int = 5            # vehicles per platoon when platoon_corr > 0
+    platoon_spread: float = 25.0     # metres of initial spread within a platoon
+    time_features: bool = False      # append phase sin/cos to flat observations
+    phase_period: int = 200          # ticks per time-phase cycle
     # controllers  (mu is derived from density unless mu_override is set)
     mu_override: float = 0.0   # 0 -> compute mu from target_util
     target_util: float = 0.80  # reference controller utilisation at mean demand
@@ -102,13 +109,26 @@ class SDVNEnv:
         self.rng = np.random.default_rng(c.seed)
         self.rsu_pos = np.linspace(0, c.road_len, c.R, endpoint=False)
         self.rsu_ctrl = np.repeat(np.arange(c.K), c.R // c.K)      # controller of each RSU
-        # spatial demand heterogeneity: a contiguous hotspot block (city-centre RSUs)
+        # spatial demand heterogeneity: one contiguous hotspot block
+        self.rsu_weight = self._hotspot_weights(0)
+        self.reset()
+
+    def _hotspot_weights(self, t: int) -> np.ndarray:
+        c = self.cfg
         w = np.ones(c.R)
         h = min(c.hotspot_rsus, c.R)
-        start = max(0, c.R // 2 - h // 2)
-        w[start:start + h] = c.hotspot_mult
-        self.rsu_weight = w
-        self.reset()
+        if c.moving_hotspot:
+            center = (int(t) // max(c.hotspot_move_every, 1)) % c.R
+        else:
+            center = c.R // 2
+        start = (center - h // 2) % c.R
+        idx = (start + np.arange(h)) % c.R
+        w[idx] = c.hotspot_mult
+        return w
+
+    def _update_hotspot(self) -> None:
+        if self.cfg.moving_hotspot:
+            self.rsu_weight = self._hotspot_weights(self.t)
 
     # ---------------------------------------------------------------- mechanics
     def reset(self) -> dict[str, Any]:
@@ -119,8 +139,20 @@ class SDVNEnv:
         mean_demand = c.vehicles * c.per_vehicle_rate * float(self.rsu_weight.mean())
         c.mu = c.mu_override if c.mu_override > 0 else mean_demand / (c.target_util * c.K)
         c.capacity = c.capacity_mult * c.mu
-        self.veh_pos = self.rng.uniform(0, c.road_len, c.vehicles)
-        self.veh_speed = np.clip(self.rng.normal(c.speed_mean, c.speed_sd, c.vehicles), 1.0, None)
+        self.rsu_weight = self._hotspot_weights(0)
+        if c.platoon_corr > 0.0 and c.platoon_size > 1:
+            groups = np.arange(c.vehicles) // c.platoon_size
+            n_groups = int(groups.max()) + 1
+            centers = self.rng.uniform(0, c.road_len, n_groups)
+            self.veh_pos = (centers[groups] + self.rng.normal(0, c.platoon_spread, c.vehicles)) % c.road_len
+            group_offset = self.rng.normal(0, c.speed_sd, n_groups)
+            indiv_offset = self.rng.normal(0, c.speed_sd, c.vehicles)
+            rho = float(np.clip(c.platoon_corr, 0.0, 1.0))
+            speed = c.speed_mean + rho * group_offset[groups] + math.sqrt(max(0.0, 1.0 - rho * rho)) * indiv_offset
+            self.veh_speed = np.clip(speed, 1.0, None)
+        else:
+            self.veh_pos = self.rng.uniform(0, c.road_len, c.vehicles)
+            self.veh_speed = np.clip(self.rng.normal(c.speed_mean, c.speed_sd, c.vehicles), 1.0, None)
         self.assoc = self._nearest_rsu(self.veh_pos)
         self.queue = np.zeros(c.K)
         self.arrival_ewma = np.zeros(c.K)
@@ -128,6 +160,7 @@ class SDVNEnv:
         self.handover_in = np.zeros(c.K)          # handovers into each controller this tick
         self.handover_rate = np.zeros(c.K)        # ewma
         self.handover_total = 0                   # integer vehicle handovers
+        self.handover_hist: list[float] = []
         self.last_handover_tick = -10 ** 6
         self.last_migration_tick = -10 ** 6
         self.handover_induced_migrations = 0
@@ -360,7 +393,8 @@ class SDVNEnv:
 
     # ------------------------------------------------------------------- RL API
     def obs_dim(self) -> int:
-        return self.cfg.K * len(self.OBS_FIELDS) + self.cfg.K      # + telemetry mask
+        return (self.cfg.window * self.cfg.K * len(self.OBS_FIELDS) + self.cfg.K
+                + (2 if self.cfg.time_features else 0))
 
     def action_dim(self) -> int:
         return 1 + self.cfg.s_cand * (self.cfg.K - 1)
@@ -404,16 +438,27 @@ class SDVNEnv:
             max(c.since_mig_clip, 1.0),
         ], dtype=np.float32)
         norm = obs / scales[None, None, :]
+        time_features = np.zeros(0, dtype=np.float32)
+        if c.time_features:
+            phase = (float(self.t % max(c.phase_period, 1)) / max(c.phase_period, 1))
+            time_features = np.array([
+                math.sin(2.0 * math.pi * phase),
+                math.cos(2.0 * math.pi * phase),
+            ], dtype=np.float32)
+        base = np.concatenate([obs.reshape(-1), mask, time_features]).astype(np.float32)
+        norm_base = np.concatenate([norm.reshape(-1), mask, time_features]).astype(np.float32)
         return {"window": obs.astype(np.float32),          # [window, K, F]
                 "mask": mask.astype(np.float32),           # [K]
-                "flat": np.concatenate([obs.reshape(-1), mask]).astype(np.float32),
-                "flat_norm": np.concatenate([norm.reshape(-1), mask]).astype(np.float32),
+                "time_features": time_features,
+                "flat": base,
+                "flat_norm": norm_base,
                 "legal": self.legal_actions(),
                 "action_map": action_map,
                 "action_mask": self.action_mask(action_map)}
 
     def step(self, action: int):
         c = self.cfg
+        self._update_hotspot()
         cost = 0.0
         action_valid = bool(0 <= action < self.action_dim() and self.action_mask()[action])
         migration = self.action_to_migration(action) if 0 <= action < self.action_dim() else None
@@ -424,6 +469,7 @@ class SDVNEnv:
         self.since_mig += 1
 
         self._mobility()
+        self.handover_hist.append(float(self.handover_in.sum()))
         lam = self._demand()
         arrivals, lat = self._serve_and_queue(lam)
         self.arrival_ewma = 0.7 * self.arrival_ewma + 0.3 * arrivals
@@ -458,6 +504,9 @@ class SDVNEnv:
             self.handover_storm_jain_sum / self.handover_storm_ticks
             if self.handover_storm_ticks else 0.0
         )
+        handovers = np.array(self.handover_hist) if self.handover_hist else np.zeros(1)
+        handover_mean = float(handovers.mean())
+        handover_fano = float(handovers.var() / handover_mean) if handover_mean > 0 else 0.0
         return {
             "jain_mean": float(jain.mean()),
             "jain_p05": float(np.percentile(jain, 5)),
@@ -469,6 +518,9 @@ class SDVNEnv:
             "migration_cost": float(self.migration_cost),
             "remigrations": float(self.remigrations),
             "handover_total": float(self.handover_total),
+            "handover_per_tick_mean": handover_mean,
+            "handover_fano": handover_fano,
+            "handover_p95_per_tick": float(np.percentile(handovers, 95)),
             "handover_induced_migrations": float(self.handover_induced_migrations),
             "handover_induced_migration_rate": float(
                 self.handover_induced_migrations / max(self.migrations, 1)
