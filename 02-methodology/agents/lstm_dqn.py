@@ -25,22 +25,27 @@ class LSTMDQNConfig:
 
 
 class LSTMForecaster(nn.Module):
-    def __init__(self, feature_dim: int, controller_count: int, hidden: int):
+    def __init__(self, feature_dim: int, controller_count: int, hidden: int,
+                 forecast_scale: float = 1.0):
         super().__init__()
         self.hidden = int(hidden)
         self.controller_count = int(controller_count)
+        self.forecast_scale = max(float(forecast_scale), 1e-9)
         self.cell = nn.LSTMCell(feature_dim, hidden)
         self.head = nn.Linear(hidden, self.controller_count)
+        nn.init.zeros_(self.head.weight)
+        nn.init.zeros_(self.head.bias)
 
     def forward(self, window: torch.Tensor) -> torch.Tensor:
         # window: [batch, time, controller, feature]
         batch, time, controllers, features = window.shape
+        current = window[:, -1, :, 0:2].sum(dim=-1) / self.forecast_scale
         x = window.reshape(batch, time, controllers * features)
         h = torch.zeros(batch, self.hidden, dtype=x.dtype, device=x.device)
         c = torch.zeros(batch, self.hidden, dtype=x.dtype, device=x.device)
         for step in range(time):
             h, c = self.cell(x[:, step, :], (h, c))
-        return self.head(h)
+        return current + self.head(h)
 
 
 class LSTMDQNAgent:
@@ -51,7 +56,8 @@ class LSTMDQNAgent:
         self.feature_dim = int(window.shape[1] * window.shape[2])
         self.action_dim = int(action_dim)
         self.forecaster = LSTMForecaster(
-            self.feature_dim, window.shape[1], self.config.hidden
+            self.feature_dim, window.shape[1], self.config.hidden,
+            self.config.forecast_scale,
         )
         self.forecaster_optimizer = torch.optim.Adam(
             self.forecaster.parameters(), lr=self.config.forecaster_lr

@@ -32,7 +32,8 @@ class LSTMDQNAgentTests(unittest.TestCase):
 
     def test_forecaster_update_changes_parameters_and_is_finite(self):
         before = [p.detach().clone() for p in self.agent.forecaster.parameters()]
-        loss = self.agent.update_forecaster(self.obs["window"], self.next_obs["window"])
+        next_obs, _, _, _ = self.env.step(0)
+        loss = self.agent.update_forecaster(self.obs["window"], next_obs["window"])
         after = list(self.agent.forecaster.parameters())
         self.assertTrue(np.isfinite(loss))
         self.assertTrue(any(not bool((a == b).all()) for a, b in zip(before, after)))
@@ -58,6 +59,15 @@ class LSTMDQNAgentTests(unittest.TestCase):
                 self.agent.state(self.obs),
                 loaded.state(self.obs),
             )
+
+    def test_untrained_forecast_equals_persistence(self):
+        agent = LSTMDQNAgent(
+            self.obs, self.env.action_dim(),
+            LSTMDQNConfig(hidden=16, batch_size=4, forecast_scale=10.0),
+        )
+        window = np.asarray(self.obs["window"], dtype=np.float32)
+        expected = window[-1, :, 0:2].sum(axis=1) / 10.0
+        np.testing.assert_allclose(agent.forecast(window).numpy(), expected, rtol=1e-5)
 
     def test_greedy_pipeline_action_respects_mask(self):
         mask = self.obs["action_mask"].copy()
