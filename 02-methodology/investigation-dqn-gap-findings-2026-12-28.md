@@ -63,14 +63,43 @@ At the pilot scenario, the trained LSTM forecast MSE is `0.01824` versus persist
 
 Longer B5 training (`10` episodes × `200` ticks, one seed) improved eval Jain from `0.748` to `0.792`, still below B1 `0.861`. Training budget is a contributor, not the primary structural cause.
 
+### H8 — training randomness and no-op collapse (confirmed contributor)
+
+Identical B5 commands produced different results before the seeding fix: repeated runs ranged from a no-op policy (Jain ~0.75) to a policy with Jain ~0.97. Torch network initialization and replay sampling were unseeded. This was fixed in `871770c`: same seed now produces identical history and evaluation output.
+
+Additional post-fix checks:
+
+- At 100 vehicles (`mu=45`, hotspot 5), normalized B4 seed 1 reached Jain `0.987–0.993` with 4–7 migrations, while B1 reached `1.0` with ~59 migrations. B4 can learn a low-migration near-B1 policy in some seeds, but it is not yet stable across seeds.
+- B5 with residual forecast still collapsed to no-op in the tested run (197/200 actions were action 0; Q(action 0) was positive while the migration actions were negative).
+- Residual forecast now narrowly beats persistence: MSE `0.009199` vs `0.009332`, but that does not yet translate into control benefit.
+
 ## Ranked culprits
 
-1. **Observation scale / Q-network collapse to no-op** — highest-confidence structural failure. Normalization is the first fix to implement.
-2. **Missing switch/candidate context in observation** and state-dependent slot identities — likely limits learning; needs an action-information audit/fix after normalization.
-3. **LSTM forecast worse than persistence** — must be fixed or B5 cannot outperform B4.
-4. **Vehicle-count/regime choice** — affects policy ranking and must be pre-registered, but does not explain no-op collapse.
-5. **Training budget** — contributes but is secondary.
+1. **Training randomness / unseeded initialization and replay** — confirmed and fixed; any earlier B4/B5 comparisons were not reproducible.
+2. **Observation scale / Q-network collapse to no-op** — strong contributor; normalization improved one regime and one seed but did not eliminate collapse.
+3. **Missing switch/candidate context in observation** and state-dependent slot identities — likely limits learning; needs an action-information audit/fix after normalization.
+4. **LSTM forecast worse than persistence** — fixed to residual-over-persistence, but B5 still collapses; inspect whether forecast input or DQN training is the remaining issue.
+5. **Vehicle-count/regime choice** — affects policy ranking; at 100 vehicles B4 approaches B1, while at 50/25 no-op is already optimal.
+6. **Training budget** — contributes; longer training helps modestly.
 
 ## Decision
 
 Implement normalized observations as an additive environment feature (`flat_norm`), keep raw `flat` for compatibility, make agent runners use normalized state, and re-run the same fixed pilot. Only after that should action-context or forecast changes be evaluated.
+
+## Round 2 result — the project is not blocked by the environment alone
+
+After deterministic seeding and normalized observations, the same fixed 100-vehicle scenario (`mu=45`, hotspot 5, 200 ticks, 3 seeds) gives:
+
+| Policy | Jain | p95 | Migrations |
+|---|---:|---:|---:|
+| B1 greedy | 1.000 | 1.00 | 59 |
+| B2 threshold | 0.853 | 2.00 | 1 |
+| B4 DQN, 10 episodes | 0.976 | 1.00 | 3.7 |
+| B5 LSTM→DQN, 10 episodes | 0.964 | 1.00 | 11 |
+
+Short 3-episode runs often collapsed to no-op (action 0); a previously failing seed escaped the local optimum with 10 episodes and reached Jain `0.964` (B5) or `0.976` (B4). The correct conclusion is:
+
+- Unseeded training was a confirmed reproducibility bug and is fixed.
+- Short training is a confirmed no-op-collapse cause; longer training is required.
+- The learned policies are competitive near B1 on fairness/latency while using far fewer migrations; they do not yet beat B1 on raw Jain.
+- The remaining structural risk is action-candidate observability/identity churn, which must be addressed or explicitly justified before final claims.
