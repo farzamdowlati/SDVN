@@ -51,6 +51,7 @@ class Config:
     queue_cap_mult: float = 4.0 # hard queue cap = queue_cap_mult * mu; overflow counts as packet loss
     mu: float = 45.0           # service rate (msgs/tick) - set in reset()
     capacity: float = 120.0    # queue length that counts as "overloaded" - set in reset()
+    since_mig_clip: float = 100.0  # bound for ticks-since-migration observation
     # actuator
     mig_cost_msg: float = 4.0
     mig_cost_sync: float = 0.06   # per unit of in-flight state transferred
@@ -346,8 +347,9 @@ class SDVNEnv:
         zone_by_ctrl = np.bincount(self.last_ctrl, weights=self.zone_veh, minlength=c.K)
         feats[:, 4] = zone_by_ctrl
         feats[:, 5] = self.handover_rate
-        feats[:, 6] = [np.min(self.since_mig[self.last_ctrl == k]) if (self.last_ctrl == k).any() else 10 ** 6
+        feats[:, 6] = [np.min(self.since_mig[self.last_ctrl == k]) if (self.last_ctrl == k).any() else c.since_mig_clip
                        for k in range(c.K)]
+        feats[:, 6] = np.minimum(feats[:, 6], c.since_mig_clip)
         return feats
 
     def _obs(self) -> dict[str, Any]:

@@ -45,6 +45,11 @@ class EnvironmentContractTests(unittest.TestCase):
 
         self.assertTrue(np.all(features[:, 2] == 17.0))
 
+    def test_migration_age_observation_is_bounded(self):
+        env = SDVNEnv(Config(R=3, K=3, vehicles=30, ticks=2, seed=2))
+        features = env._features()
+        self.assertTrue(np.all(features[:, 6] <= env.cfg.since_mig_clip))
+
     def test_step_rejects_invalid_stable_action_without_migration(self):
         env = SDVNEnv(Config(R=3, K=3, vehicles=30, ticks=2, seed=3))
         env.last_ctrl[0] = 0
