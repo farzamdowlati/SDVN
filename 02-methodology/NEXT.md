@@ -7,7 +7,6 @@ Read this before every experiment/step. Do not jump to thesis writing while thes
 - Defensible Tier-1 finding: B1 budget-2 load Jain 0.965; B0 0.794; B4 below B1/B2.
 
 ## Open WBS items
-- **WP3.4:** B6 Marwein-style baseline.
 - **WP5.1/5.2:** complete density × K × mobility × agent matrix, including B6 and B5/B4.
 - **WP5.3:** ablations: recurrence, telemetry dropout, architecture/hyperparameters.
 - **WP5.5/5.6:** Pareto and transfer/generalization analysis.

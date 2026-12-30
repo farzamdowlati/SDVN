@@ -81,6 +81,38 @@ def b3_random(env: SDVNEnv, obs) -> int:
     return int(valid[int(env.rng.integers(0, len(valid)))])
 
 
+def b6_marwein(env: SDVNEnv, obs) -> int:
+    """Marwein-style hierarchical policy-logic port.
+
+    Local stage: a controller triggers only when its queue exceeds capacity.
+    Global stage: the main controller chooses the candidate switch migration
+    that minimizes the maximum controller offered load. This is a labeled
+    port of the paper's hierarchical RSU/controller policy logic, not an exact
+    reproduction of its analytical/MATLAB model.
+    """
+    c = env.cfg
+    if env.t < c.window:
+        return 0
+    if env.queue.max() <= c.capacity:
+        return 0
+    switch_load = np.array([env._rsu_load_est(r) for r in range(c.R)], dtype=float)
+    load = np.bincount(env.last_ctrl, weights=switch_load, minlength=c.K)
+    current_max = float(load.max())
+    best, best_max = 0, current_max
+    for action, migration in enumerate(obs["action_map"]):
+        if action == 0 or migration is None or not obs["action_mask"][action]:
+            continue
+        s, j = migration
+        trial = load.copy()
+        moved = switch_load[s]
+        trial[env.last_ctrl[s]] -= moved
+        trial[j] += moved
+        trial_max = float(trial.max())
+        if trial_max < best_max - 1e-9:
+            best, best_max = action, trial_max
+    return best
+
+
 class ThresholdPolicy:
     """Parameterized B2 family with threshold, target headroom, hysteresis, budget."""
 
@@ -134,4 +166,5 @@ class GreedyBudgetPolicy:
 
 
 BASELINES = {"B0_static": b0_static, "B1_greedy": b1_greedy,
-             "B2_threshold": b2_threshold, "B3_random": b3_random}
+             "B2_threshold": b2_threshold, "B3_random": b3_random,
+             "B6_marwein": b6_marwein}
