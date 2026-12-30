@@ -10,7 +10,7 @@ Read this before every experiment/step. Do not jump to thesis writing while thes
 - **WP5.1/5.2:** complete density × K × mobility × agent matrix, including B6 and B5/B4.
 - **WP5.3:** ablations: recurrence, telemetry dropout, architecture/hyperparameters.
 - **WP5.5/5.6:** Pareto and transfer/generalization analysis.
-- **Real-map/SUMO Tier-1.5:** one held-out real-map window (LuST/InTAS), 3 controllers/15 RSUs, ~250 vehicles. **LuST 60 s trace extracted and replay env tested; next longer/held-out window + B4.**
+- **Real-map/SUMO Tier-1.5:** one held-out real-map window (LuST/InTAS), 3 controllers/15 RSUs, ~250 vehicles. **LuST 08:00 held-out window replayed; B1 0.940 > B6 0.912 > B2 0.889 > B0 0.782; B4 trace training pending.**
 - **WP6:** Tier-2 Mininet-WiFi + Ryu validation (6.1 runner, 6.2 port policy, 6.3 replay, 6.4 fidelity comparison).
 - **WP7:** thesis tables/figures, BibTeX, threats to validity, supervisor sign-off.
 
