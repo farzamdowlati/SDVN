@@ -1,0 +1,649 @@
+{
+  "cells": {
+    "0.74|0": {
+      "blackout_exposure_ms": {
+        "ci95": 0.0,
+        "mean": 0.0
+      },
+      "blocked_after_budget": {
+        "ci95": 0.0,
+        "mean": 0.0
+      },
+      "load_jain_excl_migration": {
+        "ci95": 0.0038966668558689343,
+        "mean": 0.9650200283298966
+      },
+      "load_jain_incl_migration": {
+        "ci95": 0.0039042937243755522,
+        "mean": 0.9650032263611041
+      },
+      "max_load_ratio": {
+        "ci95": 0.011893645401066086,
+        "mean": 0.8876523905753423
+      },
+      "migration_cost": {
+        "ci95": 0.15060148206442087,
+        "mean": 10.352
+      },
+      "migrations": {
+        "ci95": 0.0,
+        "mean": 2.0
+      },
+      "overload_tick_fraction": {
+        "ci95": 0.004800999895855029,
+        "mean": 0.009333333333333332
+      },
+      "queue_jain": {
+        "ci95": 0.03092766844761422,
+        "mean": 0.7879804918533744
+      },
+      "realized_utilization": {
+        "ci95": 0.009801640742608588,
+        "mean": 0.7411029041095889
+      },
+      "same_events_as_blackout_zero": true
+    },
+    "0.74|10": {
+      "blackout_exposure_ms": {
+        "ci95": 0.0,
+        "mean": 20.0
+      },
+      "blocked_after_budget": {
+        "ci95": 0.0,
+        "mean": 0.0
+      },
+      "load_jain_excl_migration": {
+        "ci95": 0.0038966668558689343,
+        "mean": 0.9650200283298966
+      },
+      "load_jain_incl_migration": {
+        "ci95": 0.0039042937243755522,
+        "mean": 0.9650032263611041
+      },
+      "max_load_ratio": {
+        "ci95": 0.011893645401066086,
+        "mean": 0.8876523905753423
+      },
+      "migration_cost": {
+        "ci95": 0.15060148206442087,
+        "mean": 10.352
+      },
+      "migrations": {
+        "ci95": 0.0,
+        "mean": 2.0
+      },
+      "overload_tick_fraction": {
+        "ci95": 0.004800999895855029,
+        "mean": 0.009333333333333332
+      },
+      "queue_jain": {
+        "ci95": 0.030926885787321157,
+        "mean": 0.7879909965876417
+      },
+      "realized_utilization": {
+        "ci95": 0.009801640742608588,
+        "mean": 0.7411029041095889
+      },
+      "same_events_as_blackout_zero": true
+    },
+    "0.74|100": {
+      "blackout_exposure_ms": {
+        "ci95": 0.0,
+        "mean": 200.0
+      },
+      "blocked_after_budget": {
+        "ci95": 0.0,
+        "mean": 0.0
+      },
+      "load_jain_excl_migration": {
+        "ci95": 0.0038966668558689343,
+        "mean": 0.9650200283298966
+      },
+      "load_jain_incl_migration": {
+        "ci95": 0.0039042937243755522,
+        "mean": 0.9650032263611041
+      },
+      "max_load_ratio": {
+        "ci95": 0.011893645401066086,
+        "mean": 0.8876523905753423
+      },
+      "migration_cost": {
+        "ci95": 0.15060148206442087,
+        "mean": 10.352
+      },
+      "migrations": {
+        "ci95": 0.0,
+        "mean": 2.0
+      },
+      "overload_tick_fraction": {
+        "ci95": 0.004800999895855029,
+        "mean": 0.009333333333333332
+      },
+      "queue_jain": {
+        "ci95": 0.030850964513860796,
+        "mean": 0.7881329044058673
+      },
+      "realized_utilization": {
+        "ci95": 0.009801640742608588,
+        "mean": 0.7411029041095889
+      },
+      "same_events_as_blackout_zero": true
+    },
+    "0.74|1000": {
+      "blackout_exposure_ms": {
+        "ci95": 0.0,
+        "mean": 2000.0
+      },
+      "blocked_after_budget": {
+        "ci95": 0.0,
+        "mean": 0.0
+      },
+      "load_jain_excl_migration": {
+        "ci95": 0.0038966668558689343,
+        "mean": 0.9650200283298966
+      },
+      "load_jain_incl_migration": {
+        "ci95": 0.0039042937243755522,
+        "mean": 0.9650032263611041
+      },
+      "max_load_ratio": {
+        "ci95": 0.011893645401066086,
+        "mean": 0.8876523905753423
+      },
+      "migration_cost": {
+        "ci95": 0.15060148206442087,
+        "mean": 10.352
+      },
+      "migrations": {
+        "ci95": 0.0,
+        "mean": 2.0
+      },
+      "overload_tick_fraction": {
+        "ci95": 0.004800999895855029,
+        "mean": 0.009333333333333332
+      },
+      "queue_jain": {
+        "ci95": 0.029928153848235533,
+        "mean": 0.796150532374235
+      },
+      "realized_utilization": {
+        "ci95": 0.009801640742608588,
+        "mean": 0.7411029041095889
+      },
+      "same_events_as_blackout_zero": true
+    },
+    "0.74|32": {
+      "blackout_exposure_ms": {
+        "ci95": 0.0,
+        "mean": 64.0
+      },
+      "blocked_after_budget": {
+        "ci95": 0.0,
+        "mean": 0.0
+      },
+      "load_jain_excl_migration": {
+        "ci95": 0.0038966668558689343,
+        "mean": 0.9650200283298966
+      },
+      "load_jain_incl_migration": {
+        "ci95": 0.0039042937243755522,
+        "mean": 0.9650032263611041
+      },
+      "max_load_ratio": {
+        "ci95": 0.011893645401066086,
+        "mean": 0.8876523905753423
+      },
+      "migration_cost": {
+        "ci95": 0.15060148206442087,
+        "mean": 10.352
+      },
+      "migrations": {
+        "ci95": 0.0,
+        "mean": 2.0
+      },
+      "overload_tick_fraction": {
+        "ci95": 0.004800999895855029,
+        "mean": 0.009333333333333332
+      },
+      "queue_jain": {
+        "ci95": 0.030924680100129793,
+        "mean": 0.7880053246269239
+      },
+      "realized_utilization": {
+        "ci95": 0.009801640742608588,
+        "mean": 0.7411029041095889
+      },
+      "same_events_as_blackout_zero": true
+    },
+    "0.85|0": {
+      "blackout_exposure_ms": {
+        "ci95": 0.0,
+        "mean": 0.0
+      },
+      "blocked_after_budget": {
+        "ci95": 0.0,
+        "mean": 0.0
+      },
+      "load_jain_excl_migration": {
+        "ci95": 0.0038966668558689343,
+        "mean": 0.9650200283298966
+      },
+      "load_jain_incl_migration": {
+        "ci95": 0.0039042937243755522,
+        "mean": 0.9650032263611041
+      },
+      "max_load_ratio": {
+        "ci95": 0.013661619717440707,
+        "mean": 1.0196007189041096
+      },
+      "migration_cost": {
+        "ci95": 0.15060148206442087,
+        "mean": 10.352
+      },
+      "migrations": {
+        "ci95": 0.0,
+        "mean": 2.0
+      },
+      "overload_tick_fraction": {
+        "ci95": 0.014447384999830705,
+        "mean": 0.03766666666666667
+      },
+      "queue_jain": {
+        "ci95": 0.0430908555802577,
+        "mean": 0.49154878885766823
+      },
+      "realized_utilization": {
+        "ci95": 0.011258641393536894,
+        "mean": 0.8512668493150685
+      },
+      "same_events_as_blackout_zero": true
+    },
+    "0.85|10": {
+      "blackout_exposure_ms": {
+        "ci95": 0.0,
+        "mean": 20.0
+      },
+      "blocked_after_budget": {
+        "ci95": 0.0,
+        "mean": 0.0
+      },
+      "load_jain_excl_migration": {
+        "ci95": 0.0038966668558689343,
+        "mean": 0.9650200283298966
+      },
+      "load_jain_incl_migration": {
+        "ci95": 0.0039042937243755522,
+        "mean": 0.9650032263611041
+      },
+      "max_load_ratio": {
+        "ci95": 0.013661619717440707,
+        "mean": 1.0196007189041096
+      },
+      "migration_cost": {
+        "ci95": 0.15060148206442087,
+        "mean": 10.352
+      },
+      "migrations": {
+        "ci95": 0.0,
+        "mean": 2.0
+      },
+      "overload_tick_fraction": {
+        "ci95": 0.014447384999830705,
+        "mean": 0.03766666666666667
+      },
+      "queue_jain": {
+        "ci95": 0.043119722415678,
+        "mean": 0.49158861926220665
+      },
+      "realized_utilization": {
+        "ci95": 0.011258641393536894,
+        "mean": 0.8512668493150685
+      },
+      "same_events_as_blackout_zero": true
+    },
+    "0.85|100": {
+      "blackout_exposure_ms": {
+        "ci95": 0.0,
+        "mean": 200.0
+      },
+      "blocked_after_budget": {
+        "ci95": 0.0,
+        "mean": 0.0
+      },
+      "load_jain_excl_migration": {
+        "ci95": 0.0038966668558689343,
+        "mean": 0.9650200283298966
+      },
+      "load_jain_incl_migration": {
+        "ci95": 0.0039042937243755522,
+        "mean": 0.9650032263611041
+      },
+      "max_load_ratio": {
+        "ci95": 0.013661619717440707,
+        "mean": 1.0196007189041096
+      },
+      "migration_cost": {
+        "ci95": 0.15060148206442087,
+        "mean": 10.352
+      },
+      "migrations": {
+        "ci95": 0.0,
+        "mean": 2.0
+      },
+      "overload_tick_fraction": {
+        "ci95": 0.014447384999830705,
+        "mean": 0.03766666666666667
+      },
+      "queue_jain": {
+        "ci95": 0.043309677163787266,
+        "mean": 0.4920476907913365
+      },
+      "realized_utilization": {
+        "ci95": 0.011258641393536894,
+        "mean": 0.8512668493150685
+      },
+      "same_events_as_blackout_zero": true
+    },
+    "0.85|1000": {
+      "blackout_exposure_ms": {
+        "ci95": 0.0,
+        "mean": 2000.0
+      },
+      "blocked_after_budget": {
+        "ci95": 0.0,
+        "mean": 0.0
+      },
+      "load_jain_excl_migration": {
+        "ci95": 0.0038966668558689343,
+        "mean": 0.9650200283298966
+      },
+      "load_jain_incl_migration": {
+        "ci95": 0.0039042937243755522,
+        "mean": 0.9650032263611041
+      },
+      "max_load_ratio": {
+        "ci95": 0.013661619717440707,
+        "mean": 1.0196007189041096
+      },
+      "migration_cost": {
+        "ci95": 0.15060148206442087,
+        "mean": 10.352
+      },
+      "migrations": {
+        "ci95": 0.0,
+        "mean": 2.0
+      },
+      "overload_tick_fraction": {
+        "ci95": 0.014447384999830705,
+        "mean": 0.03766666666666667
+      },
+      "queue_jain": {
+        "ci95": 0.04457649151286032,
+        "mean": 0.5074987350013209
+      },
+      "realized_utilization": {
+        "ci95": 0.011258641393536894,
+        "mean": 0.8512668493150685
+      },
+      "same_events_as_blackout_zero": true
+    },
+    "0.85|32": {
+      "blackout_exposure_ms": {
+        "ci95": 0.0,
+        "mean": 64.0
+      },
+      "blocked_after_budget": {
+        "ci95": 0.0,
+        "mean": 0.0
+      },
+      "load_jain_excl_migration": {
+        "ci95": 0.0038966668558689343,
+        "mean": 0.9650200283298966
+      },
+      "load_jain_incl_migration": {
+        "ci95": 0.0039042937243755522,
+        "mean": 0.9650032263611041
+      },
+      "max_load_ratio": {
+        "ci95": 0.013661619717440707,
+        "mean": 1.0196007189041096
+      },
+      "migration_cost": {
+        "ci95": 0.15060148206442087,
+        "mean": 10.352
+      },
+      "migrations": {
+        "ci95": 0.0,
+        "mean": 2.0
+      },
+      "overload_tick_fraction": {
+        "ci95": 0.014447384999830705,
+        "mean": 0.03766666666666667
+      },
+      "queue_jain": {
+        "ci95": 0.04317134428644653,
+        "mean": 0.4916927431965602
+      },
+      "realized_utilization": {
+        "ci95": 0.011258641393536894,
+        "mean": 0.8512668493150685
+      },
+      "same_events_as_blackout_zero": true
+    },
+    "0.95|0": {
+      "blackout_exposure_ms": {
+        "ci95": 0.0,
+        "mean": 0.0
+      },
+      "blocked_after_budget": {
+        "ci95": 0.0,
+        "mean": 0.0
+      },
+      "load_jain_excl_migration": {
+        "ci95": 0.0038966668558689343,
+        "mean": 0.9650200283298966
+      },
+      "load_jain_incl_migration": {
+        "ci95": 0.0039042937243755522,
+        "mean": 0.9650032263611041
+      },
+      "max_load_ratio": {
+        "ci95": 0.015268869095963226,
+        "mean": 1.1395537446575341
+      },
+      "migration_cost": {
+        "ci95": 0.15060148206442087,
+        "mean": 10.352
+      },
+      "migrations": {
+        "ci95": 0.0,
+        "mean": 2.0
+      },
+      "overload_tick_fraction": {
+        "ci95": 0.04233579835342925,
+        "mean": 0.25233333333333335
+      },
+      "queue_jain": {
+        "ci95": 0.061048051058451576,
+        "mean": 0.5130519082646339
+      },
+      "realized_utilization": {
+        "ci95": 0.012583187439835318,
+        "mean": 0.9514158904109588
+      },
+      "same_events_as_blackout_zero": true
+    },
+    "0.95|10": {
+      "blackout_exposure_ms": {
+        "ci95": 0.0,
+        "mean": 20.0
+      },
+      "blocked_after_budget": {
+        "ci95": 0.0,
+        "mean": 0.0
+      },
+      "load_jain_excl_migration": {
+        "ci95": 0.0038966668558689343,
+        "mean": 0.9650200283298966
+      },
+      "load_jain_incl_migration": {
+        "ci95": 0.0039042937243755522,
+        "mean": 0.9650032263611041
+      },
+      "max_load_ratio": {
+        "ci95": 0.015268869095963226,
+        "mean": 1.1395537446575341
+      },
+      "migration_cost": {
+        "ci95": 0.15060148206442087,
+        "mean": 10.352
+      },
+      "migrations": {
+        "ci95": 0.0,
+        "mean": 2.0
+      },
+      "overload_tick_fraction": {
+        "ci95": 0.042303018016842886,
+        "mean": 0.2533333333333333
+      },
+      "queue_jain": {
+        "ci95": 0.061053581832541066,
+        "mean": 0.5131283673619159
+      },
+      "realized_utilization": {
+        "ci95": 0.012583187439835318,
+        "mean": 0.9514158904109588
+      },
+      "same_events_as_blackout_zero": true
+    },
+    "0.95|100": {
+      "blackout_exposure_ms": {
+        "ci95": 0.0,
+        "mean": 200.0
+      },
+      "blocked_after_budget": {
+        "ci95": 0.0,
+        "mean": 0.0
+      },
+      "load_jain_excl_migration": {
+        "ci95": 0.0038966668558689343,
+        "mean": 0.9650200283298966
+      },
+      "load_jain_incl_migration": {
+        "ci95": 0.0039042937243755522,
+        "mean": 0.9650032263611041
+      },
+      "max_load_ratio": {
+        "ci95": 0.015268869095963226,
+        "mean": 1.1395537446575341
+      },
+      "migration_cost": {
+        "ci95": 0.15060148206442087,
+        "mean": 10.352
+      },
+      "migrations": {
+        "ci95": 0.0,
+        "mean": 2.0
+      },
+      "overload_tick_fraction": {
+        "ci95": 0.04030065894140084,
+        "mean": 0.255
+      },
+      "queue_jain": {
+        "ci95": 0.06111333129395493,
+        "mean": 0.5141055943360334
+      },
+      "realized_utilization": {
+        "ci95": 0.012583187439835318,
+        "mean": 0.9514158904109588
+      },
+      "same_events_as_blackout_zero": true
+    },
+    "0.95|1000": {
+      "blackout_exposure_ms": {
+        "ci95": 0.0,
+        "mean": 2000.0
+      },
+      "blocked_after_budget": {
+        "ci95": 0.0,
+        "mean": 0.0
+      },
+      "load_jain_excl_migration": {
+        "ci95": 0.0038966668558689343,
+        "mean": 0.9650200283298966
+      },
+      "load_jain_incl_migration": {
+        "ci95": 0.0039042937243755522,
+        "mean": 0.9650032263611041
+      },
+      "max_load_ratio": {
+        "ci95": 0.015268869095963226,
+        "mean": 1.1395537446575341
+      },
+      "migration_cost": {
+        "ci95": 0.15060148206442087,
+        "mean": 10.352
+      },
+      "migrations": {
+        "ci95": 0.0,
+        "mean": 2.0
+      },
+      "overload_tick_fraction": {
+        "ci95": 0.03505545828477436,
+        "mean": 0.2776666666666667
+      },
+      "queue_jain": {
+        "ci95": 0.06039038821996017,
+        "mean": 0.5338654754410695
+      },
+      "realized_utilization": {
+        "ci95": 0.012583187439835318,
+        "mean": 0.9514158904109588
+      },
+      "same_events_as_blackout_zero": true
+    },
+    "0.95|32": {
+      "blackout_exposure_ms": {
+        "ci95": 0.0,
+        "mean": 64.0
+      },
+      "blocked_after_budget": {
+        "ci95": 0.0,
+        "mean": 0.0
+      },
+      "load_jain_excl_migration": {
+        "ci95": 0.0038966668558689343,
+        "mean": 0.9650200283298966
+      },
+      "load_jain_incl_migration": {
+        "ci95": 0.0039042937243755522,
+        "mean": 0.9650032263611041
+      },
+      "max_load_ratio": {
+        "ci95": 0.015268869095963226,
+        "mean": 1.1395537446575341
+      },
+      "migration_cost": {
+        "ci95": 0.15060148206442087,
+        "mean": 10.352
+      },
+      "migrations": {
+        "ci95": 0.0,
+        "mean": 2.0
+      },
+      "overload_tick_fraction": {
+        "ci95": 0.04169321287691798,
+        "mean": 0.2533333333333333
+      },
+      "queue_jain": {
+        "ci95": 0.061115773056055415,
+        "mean": 0.5133737292758234
+      },
+      "realized_utilization": {
+        "ci95": 0.012583187439835318,
+        "mean": 0.9514158904109588
+      },
+      "same_events_as_blackout_zero": true
+    }
+  }
+}
