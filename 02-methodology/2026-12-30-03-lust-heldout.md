@@ -19,8 +19,9 @@
 | B1 greedy | 0.940 | 0.938 | 9 |
 | B2 threshold | 0.889 | 0.814 | 9 |
 | B6 Marwein-style | 0.912 | 0.831 | 2 |
+| B4 DQN (5 seeds, 50 ep) | 0.837 ± 0.038 | 0.747 ± 0.057 | 17.1 |
 
-**Result:** B1 remains first on the held-out real-map window; B6 second, B2 third, B0 last. No learned policy has been trained on the trace yet; B4 comparison on trace is still pending.
+**Result:** B1 remains first on the held-out real-map window; B6 second, B2 third, B4 fourth, B0 last. B4 also uses more migrations (17.1) and overload fraction 0.315. Training/eval setup: 5 train seeds, 5 eval seeds, 50 episodes; file `lust_28800_175s_b4_results.json`.
 
 ## Caveat
 
