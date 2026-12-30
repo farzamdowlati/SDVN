@@ -42,20 +42,31 @@ def nearest_rsu(x: float, y: float, rsus) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--net", required=True)
-    ap.add_argument("--routes", required=True)
+    ap.add_argument("--net", default=None)
+    ap.add_argument("--routes", default=None)
+    ap.add_argument("--config", default=None)
     ap.add_argument("--output", required=True, help=".csv or .jsonl")
+    ap.add_argument("--begin", type=float, default=0.0)
     ap.add_argument("--end", type=float, default=300.0)
     ap.add_argument("--step-length", type=float, default=1.0)
+    ap.add_argument("--scale", type=float, default=1.0)
     ap.add_argument("--rsu-file", default=None)
     ap.add_argument("--sumo-bin", default="sumo")
     args = ap.parse_args()
+    if not args.config and not (args.net and args.routes):
+        ap.error("provide --config or both --net and --routes")
     rsus = load_rsus(args.rsu_file)
     out = pathlib.Path(args.output)
     jsonl = out.suffix.lower() == ".jsonl"
-    traci.start([args.sumo_bin, "-n", args.net, "-r", args.routes,
-                 "--end", str(args.end), "--step-length", str(args.step_length),
-                 "--no-step-log", "--no-warnings"])
+    cmd = [args.sumo_bin]
+    if args.config:
+        cmd += ["-c", args.config]
+    else:
+        cmd += ["-n", args.net, "-r", args.routes]
+    cmd += ["--begin", str(args.begin), "--end", str(args.end),
+            "--step-length", str(args.step_length), "--scale", str(args.scale),
+            "--no-step-log", "--no-warnings"]
+    traci.start(cmd)
     n = 0
     with out.open("w") as f:
         if not jsonl:
@@ -76,6 +87,8 @@ def main() -> None:
                     w.writerow([row[k] for k in
                                 ["tick", "vehicle", "x", "y", "speed", "road", "rsu_id"]])
                 n += 1
+            if t >= args.end:
+                break
     traci.close()
     print(f"wrote {out} ({n} rows, {len(rsus)} RSUs)")
 
