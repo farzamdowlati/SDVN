@@ -1,0 +1,63 @@
+{
+  "blackouts": [
+    0.0
+  ],
+  "cells": {
+    "0.74|0": {
+      "B0_static": [
+        {
+          "current_load_jain": 0.6976052555955363,
+          "current_max_ratio": 0.9185472,
+          "env_load_jain_excl_migration": 0.8385231342467416,
+          "env_queue_jain": 0.34000000000692226,
+          "max_ratio_headroom": 0.442764098630137,
+          "oracle_max_ratio": 0.4757831013698629,
+          "seed": 100
+        }
+      ],
+      "B1_greedy_budget2": [
+        {
+          "current_load_jain": 0.9536054314188641,
+          "current_max_ratio": 0.5837736328767122,
+          "env_load_jain_excl_migration": 0.9510061242389214,
+          "env_queue_jain": 0.8109943868605085,
+          "max_ratio_headroom": 0.1079905315068493,
+          "oracle_max_ratio": 0.4757831013698629,
+          "seed": 100
+        }
+      ]
+    },
+    "0.95|0": {
+      "B0_static": [
+        {
+          "current_load_jain": 0.6976052555955363,
+          "current_max_ratio": 1.1792159999999996,
+          "env_load_jain_excl_migration": 0.8385231342467416,
+          "env_queue_jain": 0.3337712767154274,
+          "max_ratio_headroom": 0.5684133698630135,
+          "oracle_max_ratio": 0.6108026301369862,
+          "seed": 100
+        }
+      ],
+      "B1_greedy_budget2": [
+        {
+          "current_load_jain": 0.9536054314188641,
+          "current_max_ratio": 0.7494391232876711,
+          "env_load_jain_excl_migration": 0.9510061242389214,
+          "env_queue_jain": 0.40306954924648897,
+          "max_ratio_headroom": 0.1386364931506849,
+          "oracle_max_ratio": 0.6108026301369862,
+          "seed": 100
+        }
+      ]
+    }
+  },
+  "eval_seeds": [
+    100
+  ],
+  "ticks": 100,
+  "utilizations": [
+    0.74,
+    0.95
+  ]
+}

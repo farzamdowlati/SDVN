@@ -212,6 +212,44 @@ class EnvironmentContractTests(unittest.TestCase):
         env_b._serve_and_queue(np.zeros(3))
         self.assertLess(env_a.served_total, env_b.served_total)
 
+    def test_handover_burst_uses_dynamic_controller_ownership(self):
+        env = SDVNEnv(Config(R=6, K=3, vehicles=1, ticks=2, seed=21))
+        env.reset()
+        env.veh_pos[0] = 255.0
+        env.veh_speed[0] = 10.0
+        env.assoc[0] = 0
+        env.last_ctrl[1] = 2          # RSU 1 migrated to controller 2
+        env._mobility()
+        self.assertEqual(env.handover_in[2], 1.0)
+        self.assertEqual(env.handover_in[0], 0.0)
+
+    def test_reset_reseed_flag_changes_training_episodes(self):
+        env = SDVNEnv(Config(R=3, K=3, vehicles=30, ticks=2, seed=22))
+        env.reset()
+        a = env.veh_pos.copy()
+        env.reset()
+        b = env.veh_pos.copy()
+        self.assertTrue(np.array_equal(a, b))            # deterministic eval reset
+        env.step(0)
+        env.reset(reseed=False)
+        c = env.veh_pos.copy()
+        self.assertFalse(np.array_equal(a, c))           # training stream advances
+
+    def test_migration_cost_injects_control_plane_load(self):
+        env = SDVNEnv(Config(R=6, K=3, vehicles=30, ticks=2, seed=23))
+        obs = env.reset()
+        action = next(i for i, m in enumerate(obs["action_map"])
+                      if i > 0 and m is not None and obs["action_mask"][i])
+        s, j = obs["action_map"][action]
+        env._apply_migration(s, j)
+        self.assertGreater(env.pending_migration_load[j], 0.0)
+
+    def test_stateful_candidate_table_decoded_from_observation(self):
+        env = SDVNEnv(Config(R=6, K=3, vehicles=30, ticks=2, seed=24))
+        obs = env.reset()
+        self.assertIsNotNone(env._obs_action_table)
+        self.assertEqual(env._obs_action_table, obs["action_map"])
+
 
 if __name__ == "__main__":
     unittest.main()

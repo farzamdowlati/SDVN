@@ -24,7 +24,7 @@ def train_one(seed: int, env_config: dict, episodes: int,
     agent = RecurrentDQNAgent(sequence.shape[1], env.action_dim(), config)
     history = []
     for episode in range(episodes):
-        obs = env.reset()
+        obs = env.reset(reseed=False)
         sequence = sequence_vector(obs)
         done = False
         losses = []

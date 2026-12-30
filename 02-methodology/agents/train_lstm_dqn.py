@@ -24,7 +24,7 @@ def train_one(seed: int, env_config: dict, episodes: int, config: LSTMDQNConfig,
     agent = LSTMDQNAgent(obs, env.action_dim(), config)
     history = []
     for episode in range(episodes):
-        obs = env.reset()
+        obs = env.reset(reseed=False)
         state = agent.state(obs)
         done = False
         dqn_losses, forecast_losses = [], []

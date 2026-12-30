@@ -81,7 +81,7 @@ def train_dqn_budget(seed: int, env_config: dict, max_episodes: int, checkpoints
     agent = DQNAgent(state.shape[0], env.action_dim(), DQNConfig(seed=seed))
     history = histories.setdefault(f"B4_dqn:{seed}", [])
     for episode in range(max_episodes):
-        obs = env.reset(); state = observation_vector(obs); done = False; losses = []
+        obs = env.reset(reseed=False); state = observation_vector(obs); done = False; losses = []
         while not done:
             action = agent.select_action(state, obs["action_mask"], explore=True)
             next_obs, reward, done, _ = env.step(action)
@@ -111,7 +111,7 @@ def train_lstm_budget(seed: int, env_config: dict, max_episodes: int, checkpoint
     agent = LSTMDQNAgent(obs, env.action_dim(), config)
     history = histories.setdefault(f"B5_lstm_dqn:{seed}", [])
     for episode in range(max_episodes):
-        obs = env.reset(); state = agent.state(obs); done = False; dqn_losses = []; fl = []
+        obs = env.reset(reseed=False); state = agent.state(obs); done = False; dqn_losses = []; fl = []
         while not done:
             action = agent.select_action(state, obs["action_mask"], explore=True)
             next_obs, reward, done, _ = env.step(action)
@@ -146,7 +146,7 @@ def train_recurrent_budget(seed: int, env_config: dict, max_episodes: int, check
     agent = RecurrentDQNAgent(sequence.shape[1], env.action_dim(), RecurrentDQNConfig(seed=seed))
     history = histories.setdefault(f"R1_recurrent_dqn:{seed}", [])
     for episode in range(max_episodes):
-        obs = env.reset(); sequence = sequence_vector(obs); done = False; losses = []
+        obs = env.reset(reseed=False); sequence = sequence_vector(obs); done = False; losses = []
         while not done:
             action = agent.select_action(sequence, obs["action_mask"], explore=True)
             next_obs, reward, done, _ = env.step(action)

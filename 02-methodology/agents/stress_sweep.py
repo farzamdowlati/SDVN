@@ -87,6 +87,7 @@ def main() -> None:
             cfg = {**base, "target_util": util, "migration_blackout_ms": bms}
             # B1 budget-2 and B2 threshold
             for pname, factory in [
+                ("B0_static", lambda: BASELINES["B0_static"]),
                 ("B1_greedy_budget2", lambda: GreedyBudgetPolicy(2)),
                 ("B2_threshold", lambda: BASELINES["B2_threshold"]),
             ]:
@@ -105,7 +106,7 @@ def main() -> None:
                                  "blackout_ms": bms, "mu": float(probe.cfg.mu),
                                  "capacity": float(probe.cfg.capacity), **r})
             cells = [r for r in rows if r["utilization"] == util and r["blackout_ms"] == bms]
-            for pname in ["B1_greedy_budget2", "B2_threshold", "B4_dqn"]:
+            for pname in ["B0_static", "B1_greedy_budget2", "B2_threshold", "B4_dqn"]:
                 s = aggregate([r for r in cells if r["policy"] == pname])
                 print(f"util={util} blackout={bms:g}ms {pname} "
                       f"realutil={s['realized_utilization']['mean']:.3f} "

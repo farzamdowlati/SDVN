@@ -24,7 +24,7 @@ def train_one(seed: int, env_config: dict, episodes: int, agent_config: DQNConfi
     agent = DQNAgent(state.shape[0], env.action_dim(), agent_config)
     history = []
     for episode in range(episodes):
-        obs = env.reset()
+        obs = env.reset(reseed=False)
         state = observation_vector(obs)
         done = False
         losses = []

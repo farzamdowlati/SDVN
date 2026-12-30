@@ -136,14 +136,16 @@ class SDVNEnv:
             self.rsu_weight = self._hotspot_weights(self.t)
 
     # ---------------------------------------------------------------- mechanics
-    def reset(self) -> dict[str, Any]:
+    def reset(self, reseed: bool = True) -> dict[str, Any]:
         c = self.cfg
         self.t = 0
-        self.rng_init = np.random.default_rng([c.seed, 0])
-        self.rng_arrivals = np.random.default_rng([c.seed, 1])
-        self.rng_telemetry = np.random.default_rng([c.seed, 2])
-        self.rng_policy = np.random.default_rng([c.seed, 3])
-        self.rng = self.rng_policy
+        if reseed:
+            self.rng_init = np.random.default_rng([c.seed, 0])
+            self.rng_arrivals = np.random.default_rng([c.seed, 1])
+            self.rng_telemetry = np.random.default_rng([c.seed, 2])
+            self.rng_policy = np.random.default_rng([c.seed, 3])
+            self.rng = self.rng_policy
+        self.rsu_weight = self._hotspot_weights(0)
         # service rate sized from mean demand plus expected handover burst load
         base_demand = c.vehicles * c.per_vehicle_rate * float(self.rsu_weight.mean())
         spacing = c.road_len / c.R
@@ -151,7 +153,6 @@ class SDVNEnv:
         mean_demand = base_demand + expected_handovers * c.handover_burst
         c.mu = c.mu_override if c.mu_override > 0 else mean_demand / (c.target_util * c.K)
         c.capacity = c.capacity_mult * c.mu
-        self.rsu_weight = self._hotspot_weights(0)
         if c.platoon_corr > 0.0 and c.platoon_size > 1:
             groups = np.arange(c.vehicles) // c.platoon_size
             n_groups = int(groups.max()) + 1
@@ -203,6 +204,7 @@ class SDVNEnv:
         self.max_queue_hist: list[float] = []
         self.latencies: list[float] = []
         self.jain_hist: list[float] = []
+        self.jain_base_hist: list[float] = []
         self.queue_jain_hist: list[float] = []
         self.load_util_hist: list[float] = []
         self.cost_hist: list[float] = []
@@ -507,7 +509,8 @@ class SDVNEnv:
         self._mobility()
         self.handover_hist.append(float(self.handover_in.sum()))
         lam = self._demand()
-        lam = lam + self.pending_migration_load
+        lam_base = lam.copy()
+        lam = lam_base + self.pending_migration_load
         self.last_lam = lam.copy()
         self.pending_migration_load[:] = 0.0
         arrivals, lat = self._serve_and_queue(lam)
@@ -519,6 +522,7 @@ class SDVNEnv:
         queue_jain = self._jain(self.queue + 1e-9)
         self.queue_jain_hist.append(queue_jain)
         jain = self._jain(lam + 1e-9)
+        self.jain_base_hist.append(self._jain(lam_base + 1e-9))
         self.load_util_hist.append(float(lam.max() / max(c.mu, 1e-9)))
         self.jain_hist.append(jain)
         self.cost_hist.append(cost)
@@ -555,6 +559,7 @@ class SDVNEnv:
         realized_util = self.arrivals_total / max(1.0, self.cfg.K * self.cfg.mu * max(1, len(self.jain_hist)))
         return {
             "jain_mean": float(jain.mean()),
+            "jain_load_excl_migration_mean": float(np.mean(self.jain_base_hist)) if self.jain_base_hist else 0.0,
             "queue_jain_mean": float(np.mean(self.queue_jain_hist)) if self.queue_jain_hist else 0.0,
             "jain_p05": float(np.percentile(jain, 5)),
             "p95_latency": float(np.percentile(response, 95)),
