@@ -10,10 +10,8 @@ from __future__ import annotations
 import argparse
 import csv
 import json
-import math
 import os
 import pathlib
-import sys
 
 if "SUMO_HOME" not in os.environ and pathlib.Path("/usr/share/sumo").exists():
     os.environ["SUMO_HOME"] = "/usr/share/sumo"
@@ -34,10 +32,19 @@ def load_rsus(path: str | None):
     return rows
 
 
-def nearest_rsu(x: float, y: float, rsus) -> str:
+def dist(x, y, r):
+    return (x - r[1]) ** 2 + (y - r[2]) ** 2
+
+
+def choose_rsu(x: float, y: float, rsus, prev_id: str | None, hysteresis: float) -> str:
     if not rsus:
         return ""
-    return min(rsus, key=lambda r: (x - r[1]) ** 2 + (y - r[2]) ** 2)[0]
+    best = min(rsus, key=lambda r: dist(x, y, r))
+    if prev_id and hysteresis > 0:
+        prev = next((r for r in rsus if r[0] == prev_id), None)
+        if prev is not None and dist(x, y, best) >= (1.0 - hysteresis) * dist(x, y, prev):
+            return prev_id
+    return best[0]
 
 
 def main() -> None:
@@ -50,6 +57,8 @@ def main() -> None:
     ap.add_argument("--end", type=float, default=300.0)
     ap.add_argument("--step-length", type=float, default=1.0)
     ap.add_argument("--scale", type=float, default=1.0)
+    ap.add_argument("--warmup", type=float, default=0.0)
+    ap.add_argument("--hysteresis", type=float, default=0.1)
     ap.add_argument("--rsu-file", default=None)
     ap.add_argument("--sumo-bin", default="sumo")
     args = ap.parse_args()
@@ -58,38 +67,49 @@ def main() -> None:
     rsus = load_rsus(args.rsu_file)
     out = pathlib.Path(args.output)
     jsonl = out.suffix.lower() == ".jsonl"
+    start_t = max(0.0, args.begin - args.warmup)
     cmd = [args.sumo_bin]
     if args.config:
         cmd += ["-c", args.config]
     else:
         cmd += ["-n", args.net, "-r", args.routes]
-    cmd += ["--begin", str(args.begin), "--end", str(args.end),
+    cmd += ["--begin", str(start_t), "--end", str(args.end),
             "--step-length", str(args.step_length), "--scale", str(args.scale),
             "--no-step-log", "--no-warnings"]
-    traci.start(cmd)
+    prev_rsu: dict[str, str] = {}
     n = 0
-    with out.open("w") as f:
-        if not jsonl:
-            w = csv.writer(f)
-            w.writerow(["tick", "vehicle", "x", "y", "speed", "road", "rsu_id"])
-        while traci.simulation.getMinExpectedNumber() > 0:
-            traci.simulationStep()
-            t = traci.simulation.getTime()
-            for vid in traci.vehicle.getIDList():
-                x, y = traci.vehicle.getPosition(vid)
-                row = {"tick": t, "vehicle": vid, "x": round(x, 3),
-                       "y": round(y, 3), "speed": round(traci.vehicle.getSpeed(vid), 3),
-                       "road": traci.vehicle.getRoadID(vid),
-                       "rsu_id": nearest_rsu(x, y, rsus)}
-                if jsonl:
-                    f.write(json.dumps(row) + "\n")
-                else:
-                    w.writerow([row[k] for k in
-                                ["tick", "vehicle", "x", "y", "speed", "road", "rsu_id"]])
-                n += 1
-            if t >= args.end:
-                break
-    traci.close()
+    traci.start(cmd)
+    w = None
+    try:
+        with out.open("w") as f:
+            if not jsonl:
+                w = csv.writer(f)
+                w.writerow(["tick", "vehicle", "x", "y", "speed", "road", "rsu_id"])
+            while traci.simulation.getMinExpectedNumber() > 0:
+                traci.simulationStep()
+                t = traci.simulation.getTime()
+                if t < args.begin:
+                    continue
+                for vid in traci.vehicle.getIDList():
+                    x, y = traci.vehicle.getPosition(vid)
+                    rid = choose_rsu(x, y, rsus, prev_rsu.get(vid), args.hysteresis)
+                    prev_rsu[vid] = rid
+                    road = traci.vehicle.getRoadID(vid)
+                    if road.startswith(":"):
+                        road = "internal"
+                    row = {"tick": t, "vehicle": vid, "x": round(x, 3),
+                           "y": round(y, 3), "speed": round(traci.vehicle.getSpeed(vid), 3),
+                           "road": road, "rsu_id": rid}
+                    if jsonl:
+                        f.write(json.dumps(row) + "\n")
+                    else:
+                        w.writerow([row[k] for k in
+                                    ["tick", "vehicle", "x", "y", "speed", "road", "rsu_id"]])
+                    n += 1
+                if t >= args.end:
+                    break
+    finally:
+        traci.close()
     print(f"wrote {out} ({n} rows, {len(rsus)} RSUs)")
 
 
