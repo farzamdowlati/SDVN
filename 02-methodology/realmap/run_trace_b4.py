@@ -58,12 +58,15 @@ def main():
     ap.add_argument("--eval-seeds", default="100,101,102,103,104")
     ap.add_argument("--episodes", type=int, default=50)
     ap.add_argument("--target-util", type=float, default=0.95)
+    ap.add_argument("--checkpoint", default=None)
     args = ap.parse_args()
     train_seeds = [int(x) for x in args.train_seeds.split(",")]
     eval_seeds = [int(x) for x in args.eval_seeds.split(",")]
     rows = []
     for seed in train_seeds:
         agent = train_one(seed, args.loads, args.episodes, args.target_util)
+        if args.checkpoint and seed == train_seeds[0]:
+            agent.save(args.checkpoint)
         for r in evaluate(agent, args.loads, args.target_util, eval_seeds):
             rows.append({"policy": "B4_dqn", "train_seed": seed, **r})
     keys = ["jain_mean", "queue_jain_mean", "migrations", "migration_cost",
