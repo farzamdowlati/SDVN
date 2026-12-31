@@ -595,4 +595,12 @@ class SDVNEnv:
             "handover_storm_imbalance_mean": float(1.0 - storm_jain) if self.handover_storm_ticks else 0.0,
             "packet_loss_rate": float(self.drops / max(self.arrivals_total, 1.0)),
             "drops": float(self.drops),
+            "offered_requests": float(self.arrivals_total),
+            "served_requests": float(self.served_total),
+            "served_fraction": float(self.served_total / max(self.arrivals_total, 1.0)),
+            "queue_remaining": float(sum(len(q) for q in self.request_queues)),
+            "accounting_residual": float(
+                self.arrivals_total - self.served_total - self.drops
+                - sum(len(q) for q in self.request_queues)
+            ),
         }
