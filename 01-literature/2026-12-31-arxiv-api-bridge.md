@@ -3,6 +3,8 @@
 **Date:** 2026-12-31  
 **Why:** arXiv API is key-less but unreachable from Iran/Mac; `tr` can reach it.
 
+**Direct PDFs work from the Mac:** `curl -sSL https://arxiv.org/pdf/<id>` returns `HTTP/2 200`, `application/pdf`. Only API calls (`export.arxiv.org/api/query`) need `tr`.
+
 ## Fetched
 
 - Manual: `ssh tr 'curl -sSL https://info.arxiv.org/help/api/user-manual.html -o /tmp/arxiv-api-manual.html'`
