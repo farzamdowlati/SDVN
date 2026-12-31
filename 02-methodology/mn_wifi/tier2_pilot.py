@@ -16,12 +16,14 @@ import time
 from mininet.log import setLogLevel, info
 from mininet.node import RemoteController
 from mn_wifi.net import Mininet_wifi
+from mn_wifi.link import wmediumd
+from mn_wifi.wmediumdConnector import interference
 
 RYU = "/opt/ryu-venv/bin/ryu-manager"
 
 
-def build(seed: int):
-    net = Mininet_wifi()
+def build(seed: int, use_wmediumd: bool = False):
+    net = Mininet_wifi(link=wmediumd, wmediumd_mode=interference) if use_wmediumd else Mininet_wifi()
     ap1 = net.addAccessPoint("ap1", ssid="ap1", channel="1", position="15,30,0",
                              protocols="OpenFlow13")
     ap2 = net.addAccessPoint("ap2", ssid="ap2", channel="6", position="30,30,0",
@@ -80,14 +82,14 @@ def wait_ready(sta1, timeout: float = 30.0) -> float:
 
 
 def trial(seed: int, migrate: bool, duration: float, ryu_app: str, deauth: bool,
-          static_arp: bool, explicit_handover: bool):
+          static_arp: bool, explicit_handover: bool, use_wmediumd: bool):
     ryu = subprocess.Popen(
         [RYU, ryu_app],
         stdout=open("/tmp/ryu-tier2.log", "a"), stderr=subprocess.STDOUT,
     )
     time.sleep(3.0)
     try:
-        net, sta1, sta2, ap1, ap2 = build(seed)
+        net, sta1, sta2, ap1, ap2 = build(seed, use_wmediumd)
         ready_s = wait_ready(sta1)
         if ready_s < 0:
             info("TRIAL_READY_FAILED\n")
@@ -154,15 +156,16 @@ def main():
     ap.add_argument("--deauth", action="store_true")
     ap.add_argument("--static-arp", action="store_true")
     ap.add_argument("--explicit-handover", action="store_true")
+    ap.add_argument("--wmediumd", action="store_true")
     ap.add_argument("--output", default="/tmp/tier2_pilot_results.json")
     args = ap.parse_args()
     setLogLevel("warning")
     rows = []
     for i in range(args.trials):
         rows.append(trial(10 + i, False, args.duration, args.ryu_app, args.deauth,
-                          args.static_arp, args.explicit_handover))
+                          args.static_arp, args.explicit_handover, args.wmediumd))
         rows.append(trial(20 + i, True, args.duration, args.ryu_app, args.deauth,
-                          args.static_arp, args.explicit_handover))
+                          args.static_arp, args.explicit_handover, args.wmediumd))
     pathlib.Path(args.output).write_text(json.dumps(rows, indent=2) + "\n")
     print("wrote", args.output, "rows", len(rows))
 
