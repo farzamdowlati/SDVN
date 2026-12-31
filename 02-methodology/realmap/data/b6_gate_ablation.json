@@ -1,0 +1,149 @@
+{
+  "reward_sign_check": {
+    "higher_jain_is_higher_reward": true,
+    "r_at_jain_0.6": -0.5,
+    "r_at_jain_0.9": -0.19999999999999998
+  },
+  "rows": [
+    {
+      "jain": 0.9116693588760418,
+      "migs": 2.0,
+      "policy": "B6_marwein",
+      "queue_jain": 0.8161575499245285,
+      "seed": 100,
+      "served": 0.8021878496208557
+    },
+    {
+      "jain": 0.9121088534866995,
+      "migs": 2.0,
+      "policy": "B6_marwein",
+      "queue_jain": 0.8279220476754703,
+      "seed": 101,
+      "served": 0.8029012203545935
+    },
+    {
+      "jain": 0.9142164245365711,
+      "migs": 2.0,
+      "policy": "B6_marwein",
+      "queue_jain": 0.8021378049347724,
+      "seed": 102,
+      "served": 0.8074022694127272
+    },
+    {
+      "jain": 0.9129670509873423,
+      "migs": 2.0,
+      "policy": "B6_marwein",
+      "queue_jain": 0.8123218388705609,
+      "seed": 103,
+      "served": 0.8061589709061271
+    },
+    {
+      "jain": 0.9103462897605138,
+      "migs": 2.0,
+      "policy": "B6_marwein",
+      "queue_jain": 0.8082046715492246,
+      "seed": 104,
+      "served": 0.8038280058182851
+    },
+    {
+      "jain": 0.929677740046803,
+      "migs": 3.0,
+      "policy": "B6_no_gate",
+      "queue_jain": 0.9306787817913786,
+      "seed": 100,
+      "served": 0.8024700120661509
+    },
+    {
+      "jain": 0.9375406930893097,
+      "migs": 3.0,
+      "policy": "B6_no_gate",
+      "queue_jain": 0.9445634996230132,
+      "seed": 101,
+      "served": 0.8034734270438693
+    },
+    {
+      "jain": 0.9361150670010202,
+      "migs": 3.0,
+      "policy": "B6_no_gate",
+      "queue_jain": 0.8779572966062291,
+      "seed": 102,
+      "served": 0.8063754217723317
+    },
+    {
+      "jain": 0.9348454495953356,
+      "migs": 3.0,
+      "policy": "B6_no_gate",
+      "queue_jain": 0.917940751674654,
+      "seed": 103,
+      "served": 0.8062235296202442
+    },
+    {
+      "jain": 0.9400945306547187,
+      "migs": 3.0,
+      "policy": "B6_no_gate",
+      "queue_jain": 0.8786819256960516,
+      "seed": 104,
+      "served": 0.8045228804540617
+    },
+    {
+      "jain": 0.8379888682600268,
+      "migs": 22.0,
+      "policy": "B4_dqn",
+      "queue_jain": 0.7799141258851943,
+      "seed": 100,
+      "served": 0.786457964445074
+    },
+    {
+      "jain": 0.8498859971378745,
+      "migs": 19.0,
+      "policy": "B4_dqn",
+      "queue_jain": 0.7713484616257762,
+      "seed": 101,
+      "served": 0.790067478310543
+    },
+    {
+      "jain": 0.7796946911682778,
+      "migs": 30.0,
+      "policy": "B4_dqn",
+      "queue_jain": 0.7287753479508674,
+      "seed": 102,
+      "served": 0.7433861023754953
+    },
+    {
+      "jain": 0.766045984255411,
+      "migs": 15.0,
+      "policy": "B4_dqn",
+      "queue_jain": 0.6036614823242126,
+      "seed": 103,
+      "served": 0.745871722182849
+    },
+    {
+      "jain": 0.7719927521424623,
+      "migs": 25.0,
+      "policy": "B4_dqn",
+      "queue_jain": 0.7138671535386658,
+      "seed": 104,
+      "served": 0.7474727734645655
+    }
+  ],
+  "summary": {
+    "B4_dqn": {
+      "jain": 0.8011,
+      "migs": 22.2,
+      "queue_jain": 0.7195,
+      "served": 0.7627
+    },
+    "B6_marwein": {
+      "jain": 0.9123,
+      "migs": 2.0,
+      "queue_jain": 0.8133,
+      "served": 0.8045
+    },
+    "B6_no_gate": {
+      "jain": 0.9357,
+      "migs": 3.0,
+      "queue_jain": 0.91,
+      "served": 0.8046
+    }
+  }
+}
