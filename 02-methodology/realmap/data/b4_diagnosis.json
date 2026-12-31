@@ -1,0 +1,99 @@
+{
+  "b4_hist_by_seed": {
+    "100": [
+      153,
+      4,
+      1,
+      0,
+      7,
+      0,
+      10
+    ],
+    "101": [
+      156,
+      4,
+      0,
+      0,
+      6,
+      0,
+      9
+    ],
+    "102": [
+      145,
+      4,
+      5,
+      0,
+      6,
+      0,
+      15
+    ],
+    "103": [
+      160,
+      3,
+      1,
+      0,
+      6,
+      0,
+      5
+    ],
+    "104": [
+      150,
+      4,
+      5,
+      0,
+      7,
+      0,
+      9
+    ]
+  },
+  "b4_hist_total": [
+    764,
+    19,
+    12,
+    0,
+    32,
+    0,
+    48
+  ],
+  "b4_noop_fraction": 0.8731428571428571,
+  "bc_aug": {
+    "eval": {
+      "jain_mean": 0.9304,
+      "migrations": 9.6,
+      "queue_jain_mean": 0.8712,
+      "served_fraction": 0.7998
+    },
+    "label_hist": [
+      1661,
+      0,
+      0,
+      20,
+      0,
+      57,
+      12
+    ],
+    "n": 1750,
+    "train_accuracy": 0.964,
+    "train_nonzero_accuracy": 0.8427
+  },
+  "bc_current": {
+    "eval": {
+      "jain_mean": 0.9144,
+      "migrations": 11.0,
+      "queue_jain_mean": 0.8266,
+      "served_fraction": 0.7981
+    },
+    "label_hist": [
+      1661,
+      0,
+      0,
+      20,
+      0,
+      57,
+      12
+    ],
+    "n": 1750,
+    "train_accuracy": 0.9566,
+    "train_nonzero_accuracy": 0.7753
+  }
+}
