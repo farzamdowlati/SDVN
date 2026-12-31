@@ -1,0 +1,355 @@
+{
+  "action_set": "full_R",
+  "episodes": 50,
+  "eval_seeds": [
+    100,
+    101,
+    102,
+    103,
+    104
+  ],
+  "loads": "02-methodology/realmap/data/lust_28800_175s_loads.json",
+  "rows": [
+    {
+      "eval_seed": 100,
+      "jain_mean": 0.7855167552617166,
+      "migration_cost": 355.03599999999994,
+      "migrations": 67.0,
+      "overload_tick_fraction": 0.29904761904761906,
+      "packet_loss_rate": 0.26751693480101607,
+      "queue_jain_mean": 0.6595682309314004,
+      "queue_remaining": 949.0,
+      "served_fraction": 0.7157423087778718,
+      "train_seed": 0
+    },
+    {
+      "eval_seed": 101,
+      "jain_mean": 0.7815444407241573,
+      "migration_cost": 359.8759999999999,
+      "migrations": 68.0,
+      "overload_tick_fraction": 0.32,
+      "packet_loss_rate": 0.2757340651994159,
+      "queue_jain_mean": 0.6746824980644823,
+      "queue_remaining": 902.0,
+      "served_fraction": 0.7083971077215391,
+      "train_seed": 0
+    },
+    {
+      "eval_seed": 102,
+      "jain_mean": 0.7818755867103109,
+      "migration_cost": 354.84399999999994,
+      "migrations": 67.0,
+      "overload_tick_fraction": 0.3047619047619048,
+      "packet_loss_rate": 0.27501536840256435,
+      "queue_jain_mean": 0.6698377955118374,
+      "queue_remaining": 902.0,
+      "served_fraction": 0.7091420040396944,
+      "train_seed": 0
+    },
+    {
+      "eval_seed": 103,
+      "jain_mean": 0.7797555245090819,
+      "migration_cost": 350.304,
+      "migrations": 66.0,
+      "overload_tick_fraction": 0.3180952380952381,
+      "packet_loss_rate": 0.27486823317879744,
+      "queue_jain_mean": 0.6642603082770611,
+      "queue_remaining": 902.0,
+      "served_fraction": 0.7092316099349539,
+      "train_seed": 0
+    },
+    {
+      "eval_seed": 104,
+      "jain_mean": 0.7830265650608162,
+      "migration_cost": 354.89199999999994,
+      "migrations": 67.0,
+      "overload_tick_fraction": 0.3028571428571429,
+      "packet_loss_rate": 0.2726182074805928,
+      "queue_jain_mean": 0.6852242162031776,
+      "queue_remaining": 902.0,
+      "served_fraction": 0.7114678899082569,
+      "train_seed": 0
+    },
+    {
+      "eval_seed": 100,
+      "jain_mean": 0.7456549471434515,
+      "migration_cost": 272.91599999999994,
+      "migrations": 54.0,
+      "overload_tick_fraction": 0.29904761904761906,
+      "packet_loss_rate": 0.29585642184025696,
+      "queue_jain_mean": 0.5989693884339105,
+      "queue_remaining": 902.0,
+      "served_fraction": 0.6882257438322804,
+      "train_seed": 1
+    },
+    {
+      "eval_seed": 101,
+      "jain_mean": 0.7442760163947176,
+      "migration_cost": 261.004,
+      "migrations": 52.0,
+      "overload_tick_fraction": 0.3161904761904762,
+      "packet_loss_rate": 0.289144216938076,
+      "queue_jain_mean": 0.6084571458011439,
+      "queue_remaining": 902.0,
+      "served_fraction": 0.6948375983378026,
+      "train_seed": 1
+    },
+    {
+      "eval_seed": 102,
+      "jain_mean": 0.7544460645518156,
+      "migration_cost": 303.5599999999999,
+      "migrations": 59.0,
+      "overload_tick_fraction": 0.3466666666666667,
+      "packet_loss_rate": 0.2812874991176678,
+      "queue_jain_mean": 0.6421343588439091,
+      "queue_remaining": 902.0,
+      "served_fraction": 0.7027952283475682,
+      "train_seed": 1
+    },
+    {
+      "eval_seed": 103,
+      "jain_mean": 0.7435771885920403,
+      "migration_cost": 270.81199999999995,
+      "migrations": 53.0,
+      "overload_tick_fraction": 0.31238095238095237,
+      "packet_loss_rate": 0.2929253762910219,
+      "queue_jain_mean": 0.6007162590735146,
+      "queue_remaining": 902.0,
+      "served_fraction": 0.69117698896683,
+      "train_seed": 1
+    },
+    {
+      "eval_seed": 104,
+      "jain_mean": 0.7436403668807595,
+      "migration_cost": 273.048,
+      "migrations": 54.0,
+      "overload_tick_fraction": 0.3028571428571429,
+      "packet_loss_rate": 0.2892659966024915,
+      "queue_jain_mean": 0.6020734363559247,
+      "queue_remaining": 902.0,
+      "served_fraction": 0.694772791619479,
+      "train_seed": 1
+    },
+    {
+      "eval_seed": 100,
+      "jain_mean": 0.8375757401027047,
+      "migration_cost": 282.7039999999999,
+      "migrations": 53.0,
+      "overload_tick_fraction": 0.37714285714285717,
+      "packet_loss_rate": 0.25699334468892127,
+      "queue_jain_mean": 0.7268081316726356,
+      "queue_remaining": 1353.0,
+      "served_fraction": 0.7192477215656663,
+      "train_seed": 2
+    },
+    {
+      "eval_seed": 101,
+      "jain_mean": 0.835616806957904,
+      "migration_cost": 278.2959999999999,
+      "migrations": 52.0,
+      "overload_tick_fraction": 0.35619047619047617,
+      "packet_loss_rate": 0.24929532802480445,
+      "queue_jain_mean": 0.7318127221102191,
+      "queue_remaining": 1353.0,
+      "served_fraction": 0.7268691424142062,
+      "train_seed": 2
+    },
+    {
+      "eval_seed": 102,
+      "jain_mean": 0.8437813006074384,
+      "migration_cost": 282.9199999999999,
+      "migrations": 53.0,
+      "overload_tick_fraction": 0.36952380952380953,
+      "packet_loss_rate": 0.2467394761955254,
+      "queue_jain_mean": 0.7295687189885736,
+      "queue_remaining": 1353.0,
+      "served_fraction": 0.7293500159049942,
+      "train_seed": 2
+    },
+    {
+      "eval_seed": 103,
+      "jain_mean": 0.8368187854892419,
+      "migration_cost": 282.7039999999999,
+      "migrations": 53.0,
+      "overload_tick_fraction": 0.36952380952380953,
+      "packet_loss_rate": 0.2492939847500706,
+      "queue_jain_mean": 0.7382046792386648,
+      "queue_remaining": 1353.0,
+      "served_fraction": 0.7268250494210675,
+      "train_seed": 2
+    },
+    {
+      "eval_seed": 104,
+      "jain_mean": 0.8366332464368422,
+      "migration_cost": 278.2359999999999,
+      "migrations": 52.0,
+      "overload_tick_fraction": 0.35428571428571426,
+      "packet_loss_rate": 0.24850331219667718,
+      "queue_jain_mean": 0.7310516907611058,
+      "queue_remaining": 1353.0,
+      "served_fraction": 0.7275319706684615,
+      "train_seed": 2
+    },
+    {
+      "eval_seed": 100,
+      "jain_mean": 0.7205977599117747,
+      "migration_cost": 232.50400000000002,
+      "migrations": 46.0,
+      "overload_tick_fraction": 0.3142857142857143,
+      "packet_loss_rate": 0.3044232437120555,
+      "queue_jain_mean": 0.5647224830776615,
+      "queue_remaining": 902.0,
+      "served_fraction": 0.6796113067950511,
+      "train_seed": 3
+    },
+    {
+      "eval_seed": 101,
+      "jain_mean": 0.7501990415468313,
+      "migration_cost": 180.82400000000004,
+      "migrations": 38.0,
+      "overload_tick_fraction": 0.24952380952380954,
+      "packet_loss_rate": 0.24856848170146176,
+      "queue_jain_mean": 0.6077199592113685,
+      "queue_remaining": 1181.0,
+      "served_fraction": 0.7304299889746417,
+      "train_seed": 3
+    },
+    {
+      "eval_seed": 102,
+      "jain_mean": 0.7083042150217145,
+      "migration_cost": 194.44000000000003,
+      "migrations": 40.0,
+      "overload_tick_fraction": 0.30666666666666664,
+      "packet_loss_rate": 0.32705733023059025,
+      "queue_jain_mean": 0.6398356942603074,
+      "queue_remaining": 902.0,
+      "served_fraction": 0.6570411113461674,
+      "train_seed": 3
+    },
+    {
+      "eval_seed": 103,
+      "jain_mean": 0.6862015258166521,
+      "migration_cost": 211.93600000000004,
+      "migrations": 43.0,
+      "overload_tick_fraction": 0.2438095238095238,
+      "packet_loss_rate": 0.31120295307229023,
+      "queue_jain_mean": 0.5003915373425999,
+      "queue_remaining": 472.0,
+      "served_fraction": 0.6804606227591444,
+      "train_seed": 3
+    },
+    {
+      "eval_seed": 104,
+      "jain_mean": 0.7462166459026007,
+      "migration_cost": 240.60800000000003,
+      "migrations": 47.0,
+      "overload_tick_fraction": 0.3161904761904762,
+      "packet_loss_rate": 0.2643726989521382,
+      "queue_jain_mean": 0.5688398375053179,
+      "queue_remaining": 1169.0,
+      "served_fraction": 0.7149355706598697,
+      "train_seed": 3
+    },
+    {
+      "eval_seed": 100,
+      "jain_mean": 0.8455761594239366,
+      "migration_cost": 177.72000000000003,
+      "migrations": 39.0,
+      "overload_tick_fraction": 0.29714285714285715,
+      "packet_loss_rate": 0.2527105328641001,
+      "queue_jain_mean": 0.6761742971934402,
+      "queue_remaining": 902.0,
+      "served_fraction": 0.7312573317692226,
+      "train_seed": 4
+    },
+    {
+      "eval_seed": 101,
+      "jain_mean": 0.803238181125288,
+      "migration_cost": 166.98400000000004,
+      "migrations": 37.0,
+      "overload_tick_fraction": 0.3619047619047619,
+      "packet_loss_rate": 0.2910606976496106,
+      "queue_jain_mean": 0.7435124305129263,
+      "queue_remaining": 902.0,
+      "served_fraction": 0.6929026064075667,
+      "train_seed": 4
+    },
+    {
+      "eval_seed": 102,
+      "jain_mean": 0.8024764941467675,
+      "migration_cost": 167.03200000000004,
+      "migrations": 37.0,
+      "overload_tick_fraction": 0.3676190476190476,
+      "packet_loss_rate": 0.2925136253084557,
+      "queue_jain_mean": 0.7630270040368304,
+      "queue_remaining": 902.0,
+      "served_fraction": 0.6914733085977027,
+      "train_seed": 4
+    },
+    {
+      "eval_seed": 103,
+      "jain_mean": 0.8013371518458221,
+      "migration_cost": 166.84000000000003,
+      "migrations": 37.0,
+      "overload_tick_fraction": 0.35619047619047617,
+      "packet_loss_rate": 0.29577315769983603,
+      "queue_jain_mean": 0.746240919895881,
+      "queue_remaining": 902.0,
+      "served_fraction": 0.688321077783068,
+      "train_seed": 4
+    },
+    {
+      "eval_seed": 104,
+      "jain_mean": 0.8013371518458221,
+      "migration_cost": 166.84000000000003,
+      "migrations": 37.0,
+      "overload_tick_fraction": 0.3657142857142857,
+      "packet_loss_rate": 0.2987995686225978,
+      "queue_jain_mean": 0.7600186641157416,
+      "queue_remaining": 902.0,
+      "served_fraction": 0.6852536110178031,
+      "train_seed": 4
+    }
+  ],
+  "summary": {
+    "jain_mean": {
+      "mean": 0.7799689464804084,
+      "std": 0.04687976427694873
+    },
+    "migration_cost": {
+      "mean": 258.67519999999996,
+      "std": 71.20876217320446
+    },
+    "migrations": {
+      "mean": 50.84,
+      "std": 11.425760368570664
+    },
+    "overload_tick_fraction": {
+      "mean": 0.3251047619047619,
+      "std": 0.032016549008767964
+    },
+    "packet_loss_rate": {
+      "mean": 0.2780616022208414,
+      "std": 0.01713266059104932
+    },
+    "queue_jain_mean": {
+      "mean": 0.6653540962967855,
+      "std": 0.0717508982953836
+    },
+    "queue_remaining": {
+      "mean": 998.72,
+      "std": 198.27620129506215
+    },
+    "served_fraction": {
+      "mean": 0.7042919883028362,
+      "std": 0.014065785602222144
+    }
+  },
+  "train_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ]
+}

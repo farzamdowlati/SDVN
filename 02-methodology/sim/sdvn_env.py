@@ -70,6 +70,7 @@ class Config:
     migration_blackout_ms: float = 0.0  # sub-second pause fraction on migration tick
     cooldown: int = 30         # ticks before the same switch may move again
     s_cand: int = 3           # most-loaded switches exposed as action candidates
+    full_action_set: bool = False  # expose all R RSUs instead of top s_cand hottest
     # reward
     w_jain: float = 1.0
     w_cost: float = 0.05
@@ -345,7 +346,8 @@ class SDVNEnv:
         table: list[tuple[int, int] | None] = [None] * self.action_dim()
         slot = 1
         targets = range(self.cfg.K)
-        for switch in self._candidate_switches():
+        switches = range(self.cfg.R) if self.cfg.full_action_set else self._candidate_switches()
+        for switch in switches:
             for target in targets:
                 if target == self.last_ctrl[switch]:
                     continue
@@ -433,7 +435,8 @@ class SDVNEnv:
                 + (2 if self.cfg.time_features else 0))
 
     def action_dim(self) -> int:
-        return 1 + self.cfg.s_cand * (self.cfg.K - 1)
+        n_switches = self.cfg.R if self.cfg.full_action_set else self.cfg.s_cand
+        return 1 + n_switches * (self.cfg.K - 1)
 
     def _features(self) -> np.ndarray:
         """[K, F] instantaneous per-controller features."""

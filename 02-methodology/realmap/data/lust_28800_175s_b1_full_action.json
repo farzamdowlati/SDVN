@@ -1,0 +1,40 @@
+{
+  "rows": [
+    {
+      "jain_mean": 0.9858294500438043,
+      "served_fraction": 0.8047196593328602,
+      "queue_remaining": 1353.0,
+      "migrations": 21.0
+    },
+    {
+      "jain_mean": 0.9858294500438043,
+      "served_fraction": 0.8045833039305624,
+      "queue_remaining": 1353.0,
+      "migrations": 21.0
+    },
+    {
+      "jain_mean": 0.9858294500438043,
+      "served_fraction": 0.8083450073590693,
+      "queue_remaining": 1353.0,
+      "migrations": 21.0
+    },
+    {
+      "jain_mean": 0.9858294500438043,
+      "served_fraction": 0.8065161575918548,
+      "queue_remaining": 1353.0,
+      "migrations": 21.0
+    },
+    {
+      "jain_mean": 0.9858294500438043,
+      "served_fraction": 0.8060677111087428,
+      "queue_remaining": 1353.0,
+      "migrations": 21.0
+    }
+  ],
+  "summary": {
+    "jain_mean": 0.9858,
+    "served_fraction": 0.806,
+    "queue_remaining": 1353.0,
+    "migrations": 21.0
+  }
+}
