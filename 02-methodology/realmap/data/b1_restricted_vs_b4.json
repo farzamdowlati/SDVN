@@ -1,0 +1,227 @@
+{
+  "paired": {
+    "cost": {
+      "b1_mean": -1.2401717546069984,
+      "b4_mean": -3.109718344625088,
+      "diff_b1_minus_b4": 1.8695465900180899,
+      "diff_ci95": [
+        1.4293763894911613,
+        2.309716790545018
+      ]
+    },
+    "excluded_full_b1_choices": {
+      "b1_mean": 154.0,
+      "b4_mean": 0.0,
+      "diff_b1_minus_b4": 154.0,
+      "diff_ci95": [
+        152.6,
+        155.8
+      ]
+    },
+    "jain": {
+      "b1_mean": -7.761526581870541,
+      "b4_mean": -20.307325087780622,
+      "diff_b1_minus_b4": 12.545798505910081,
+      "diff_ci95": [
+        11.026011307926629,
+        14.040595134531497
+      ]
+    },
+    "jain_mean": {
+      "b1_mean": 0.9437593443397472,
+      "b4_mean": 0.8011216585928105,
+      "diff_b1_minus_b4": 0.1426376857469367,
+      "diff_ci95": [
+        0.11201751880337854,
+        0.17325785269049485
+      ]
+    },
+    "migrations": {
+      "b1_mean": 9.0,
+      "b4_mean": 22.2,
+      "diff_b1_minus_b4": -13.2,
+      "diff_ci95": [
+        -17.8,
+        -8.8
+      ]
+    },
+    "overload": {
+      "b1_mean": -23.979924081758707,
+      "b4_mean": -20.109108439699956,
+      "diff_b1_minus_b4": -3.870815642058754,
+      "diff_ci95": [
+        -7.2044639496078275,
+        -1.4005206506772772
+      ]
+    },
+    "remig": {
+      "b1_mean": -0.1512022178345107,
+      "b4_mean": -1.2923514313822833,
+      "diff_b1_minus_b4": 1.1411492135477725,
+      "diff_ci95": [
+        0.6002139181676633,
+        1.682084508927882
+      ]
+    },
+    "return": {
+      "b1_mean": -33.13282463607076,
+      "b4_mean": -44.81850330348793,
+      "diff_b1_minus_b4": 11.685678667417173,
+      "diff_ci95": [
+        8.721892313373186,
+        14.298705118768021
+      ]
+    },
+    "served_fraction": {
+      "b1_mean": 0.8055702338114206,
+      "b4_mean": 0.7626512081557053,
+      "diff_b1_minus_b4": 0.04291902565571508,
+      "diff_ci95": [
+        0.0240000215960664,
+        0.06179985633169194
+      ]
+    }
+  },
+  "rows": [
+    {
+      "cost": -2.988099397052566,
+      "excluded_full_b1_choices": 0,
+      "full_b1_differs_from_restricted_steps": 0,
+      "jain": -18.800374424333807,
+      "jain_mean": 0.8379888682600268,
+      "migrations": 22.0,
+      "overload": -22.348696740170816,
+      "policy": "b4",
+      "remig": -0.6730595319642407,
+      "return": -44.81023009352143,
+      "seed": 100,
+      "served_fraction": 0.786457964445074
+    },
+    {
+      "cost": -1.213705707272155,
+      "excluded_full_b1_choices": 153,
+      "full_b1_differs_from_restricted_steps": 6,
+      "jain": -8.597427491028142,
+      "jain_mean": 0.9362676428060029,
+      "migrations": 9.0,
+      "overload": -22.758462254684726,
+      "policy": "b1_restricted",
+      "remig": -0.15120221783451077,
+      "return": -32.72079767081952,
+      "seed": 100,
+      "served_fraction": 0.8029013265233738
+    },
+    {
+      "cost": -2.7472957450235604,
+      "excluded_full_b1_choices": 0,
+      "full_b1_differs_from_restricted_steps": 0,
+      "jain": -17.995543054086866,
+      "jain_mean": 0.8498859971378745,
+      "migrations": 19.0,
+      "overload": -22.788490665313436,
+      "policy": "b4",
+      "remig": -0.6712293702578747,
+      "return": -44.20255883468174,
+      "seed": 101,
+      "served_fraction": 0.790067478310543
+    },
+    {
+      "cost": -1.2446963899123062,
+      "excluded_full_b1_choices": 152,
+      "full_b1_differs_from_restricted_steps": 5,
+      "jain": -7.44420418593462,
+      "jain_mean": 0.9465722178448128,
+      "migrations": 9.0,
+      "overload": -24.33944193967724,
+      "policy": "b1_restricted",
+      "remig": -0.1512022178345107,
+      "return": -33.17954473335868,
+      "seed": 101,
+      "served_fraction": 0.8043938591847538
+    },
+    {
+      "cost": -3.8289364193723032,
+      "excluded_full_b1_choices": 0,
+      "full_b1_differs_from_restricted_steps": 0,
+      "jain": -21.318992468517493,
+      "jain_mean": 0.7796946911682778,
+      "migrations": 30.0,
+      "overload": -20.900021164290372,
+      "policy": "b4",
+      "remig": -2.1797699978499434,
+      "return": -48.227720050030086,
+      "seed": 102,
+      "served_fraction": 0.7433861023754953
+    },
+    {
+      "cost": -1.2563410497063328,
+      "excluded_full_b1_choices": 155,
+      "full_b1_differs_from_restricted_steps": 6,
+      "jain": -7.060600395516403,
+      "jain_mean": 0.9498522946793416,
+      "migrations": 9.0,
+      "overload": -23.98802280416075,
+      "policy": "b1_restricted",
+      "remig": -0.1512022178345107,
+      "return": -32.45616646721799,
+      "seed": 102,
+      "served_fraction": 0.8079823954284903
+    },
+    {
+      "cost": -2.4314490799229,
+      "excluded_full_b1_choices": 0,
+      "full_b1_differs_from_restricted_steps": 0,
+      "jain": -21.960949034794385,
+      "jain_mean": 0.766045984255411,
+      "migrations": 15.0,
+      "overload": -14.241084086990325,
+      "policy": "b4",
+      "remig": -1.0685028755666395,
+      "return": -39.701985077274216,
+      "seed": 103,
+      "served_fraction": 0.745871722182849
+    },
+    {
+      "cost": -1.2478043061964565,
+      "excluded_full_b1_choices": 157,
+      "full_b1_differs_from_restricted_steps": 6,
+      "jain": -7.99107216323048,
+      "jain_mean": 0.941935406360423,
+      "migrations": 9.0,
+      "overload": -24.324088433055152,
+      "policy": "b1_restricted",
+      "remig": -0.1512022178345107,
+      "return": -33.71416712031661,
+      "seed": 103,
+      "served_fraction": 0.8064493254622489
+    },
+    {
+      "cost": -3.552811081754111,
+      "excluded_full_b1_choices": 0,
+      "full_b1_differs_from_restricted_steps": 0,
+      "jain": -21.460766457170557,
+      "jain_mean": 0.7719927521424623,
+      "migrations": 25.0,
+      "overload": -20.267249541734813,
+      "policy": "b4",
+      "remig": -1.8691953812727182,
+      "return": -47.150022461932174,
+      "seed": 104,
+      "served_fraction": 0.7474727734645655
+    },
+    {
+      "cost": -1.2383113199477416,
+      "excluded_full_b1_choices": 153,
+      "full_b1_differs_from_restricted_steps": 6,
+      "jain": -7.714328673643061,
+      "jain_mean": 0.9441691600081555,
+      "migrations": 9.0,
+      "overload": -24.489604977215663,
+      "policy": "b1_restricted",
+      "remig": -0.1512022178345107,
+      "return": -33.59344718864098,
+      "seed": 104,
+      "served_fraction": 0.8061242624582355
+    }
+  ]
+}
