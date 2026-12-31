@@ -1,0 +1,185 @@
+{
+  "loads": "02-methodology/realmap/data/lust_28800_175s_loads.json",
+  "policy": "02-methodology/mn_wifi/trace_b4_seed0_policy.json",
+  "seed": 100,
+  "tick_seconds": 0.2,
+  "n_events": 22,
+  "events": [
+    {
+      "tick": 0,
+      "time_s": 0.0,
+      "ap_index": 0,
+      "from_ctrl": 0,
+      "to_ctrl": 1,
+      "action": 1
+    },
+    {
+      "tick": 1,
+      "time_s": 0.2,
+      "ap_index": 4,
+      "from_ctrl": 0,
+      "to_ctrl": 2,
+      "action": 6
+    },
+    {
+      "tick": 2,
+      "time_s": 0.4,
+      "ap_index": 1,
+      "from_ctrl": 0,
+      "to_ctrl": 2,
+      "action": 4
+    },
+    {
+      "tick": 3,
+      "time_s": 0.6,
+      "ap_index": 3,
+      "from_ctrl": 0,
+      "to_ctrl": 2,
+      "action": 4
+    },
+    {
+      "tick": 4,
+      "time_s": 0.8,
+      "ap_index": 2,
+      "from_ctrl": 0,
+      "to_ctrl": 1,
+      "action": 1
+    },
+    {
+      "tick": 37,
+      "time_s": 7.4,
+      "ap_index": 13,
+      "from_ctrl": 2,
+      "to_ctrl": 1,
+      "action": 4
+    },
+    {
+      "tick": 54,
+      "time_s": 10.8,
+      "ap_index": 14,
+      "from_ctrl": 2,
+      "to_ctrl": 0,
+      "action": 1
+    },
+    {
+      "tick": 55,
+      "time_s": 11.0,
+      "ap_index": 0,
+      "from_ctrl": 1,
+      "to_ctrl": 2,
+      "action": 4
+    },
+    {
+      "tick": 69,
+      "time_s": 13.8,
+      "ap_index": 5,
+      "from_ctrl": 1,
+      "to_ctrl": 2,
+      "action": 6
+    },
+    {
+      "tick": 70,
+      "time_s": 14.0,
+      "ap_index": 1,
+      "from_ctrl": 2,
+      "to_ctrl": 1,
+      "action": 6
+    },
+    {
+      "tick": 71,
+      "time_s": 14.2,
+      "ap_index": 2,
+      "from_ctrl": 1,
+      "to_ctrl": 2,
+      "action": 4
+    },
+    {
+      "tick": 72,
+      "time_s": 14.4,
+      "ap_index": 10,
+      "from_ctrl": 2,
+      "to_ctrl": 1,
+      "action": 4
+    },
+    {
+      "tick": 90,
+      "time_s": 18.0,
+      "ap_index": 13,
+      "from_ctrl": 1,
+      "to_ctrl": 0,
+      "action": 1
+    },
+    {
+      "tick": 91,
+      "time_s": 18.2,
+      "ap_index": 9,
+      "from_ctrl": 1,
+      "to_ctrl": 2,
+      "action": 6
+    },
+    {
+      "tick": 92,
+      "time_s": 18.4,
+      "ap_index": 8,
+      "from_ctrl": 1,
+      "to_ctrl": 2,
+      "action": 6
+    },
+    {
+      "tick": 93,
+      "time_s": 18.6,
+      "ap_index": 7,
+      "from_ctrl": 1,
+      "to_ctrl": 2,
+      "action": 6
+    },
+    {
+      "tick": 94,
+      "time_s": 18.8,
+      "ap_index": 6,
+      "from_ctrl": 1,
+      "to_ctrl": 2,
+      "action": 6
+    },
+    {
+      "tick": 96,
+      "time_s": 19.2,
+      "ap_index": 4,
+      "from_ctrl": 2,
+      "to_ctrl": 1,
+      "action": 6
+    },
+    {
+      "tick": 100,
+      "time_s": 20.0,
+      "ap_index": 5,
+      "from_ctrl": 2,
+      "to_ctrl": 1,
+      "action": 6
+    },
+    {
+      "tick": 169,
+      "time_s": 33.8,
+      "ap_index": 13,
+      "from_ctrl": 0,
+      "to_ctrl": 2,
+      "action": 4
+    },
+    {
+      "tick": 173,
+      "time_s": 34.6,
+      "ap_index": 2,
+      "from_ctrl": 2,
+      "to_ctrl": 1,
+      "action": 6
+    },
+    {
+      "tick": 174,
+      "time_s": 34.8,
+      "ap_index": 14,
+      "from_ctrl": 0,
+      "to_ctrl": 2,
+      "action": 2
+    }
+  ]
+}
