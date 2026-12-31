@@ -26,7 +26,7 @@ def build(seed: int, use_wmediumd: bool = False):
     net = Mininet_wifi(link=wmediumd, wmediumd_mode=interference) if use_wmediumd else Mininet_wifi()
     ap1 = net.addAccessPoint("ap1", ssid="ap1", channel="1", position="15,30,0",
                              protocols="OpenFlow13")
-    ap2 = net.addAccessPoint("ap2", ssid="ap2", channel="6", position="30,30,0",
+    ap2 = net.addAccessPoint("ap2", ssid="ap1", channel="6", position="30,30,0",
                              protocols="OpenFlow13")
     sta1 = net.addStation("sta1", mac=f"00:00:00:00:00:{seed:02x}", position="10,30,0")
     sta2 = net.addStation("sta2", mac=f"00:00:00:00:01:{seed:02x}", position="12,30,0")

@@ -15,6 +15,7 @@
 - Flood + static ARP: 2/3 failed (one recovered with 0.21 s gap).
 - Explicit `iw disconnect` → `iw connect ap2 <freq> <bssid>` + gratuitous ARP: 3/3 ended `Not connected`; worse than `setAssociation`.
 - `wmediumd` (`link=wmediumd`, `wmediumd_mode=interference`) 3 trials: baseline RTT 1.58 ms; migration 1/3 recovered (0.237 s gap), 2/3 failed (72–80% loss).
+- Same SSID on both APs (`ssid=ap1`), custom controller, 3 trials: baseline clean; migration 1/3 recovered (1.167 s gap), 2/3 failed (80% loss). Google Community thread confirms same SSID is required for seamless handover and suggests WPA2 + `wpa_supplicant` `bgscan`; open-network `setAssociation` remains bimodal.
 
 ## Conclusion
 
