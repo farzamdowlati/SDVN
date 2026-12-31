@@ -1,0 +1,90 @@
+{
+  "ready": 15,
+  "events": [
+    {
+      "ap": "ap2",
+      "idx": 1,
+      "src": 1,
+      "dst": 2,
+      "t": 1798723889.9454784,
+      "controller_before": "tcp:127.0.0.1:6654",
+      "controller_after": "tcp:127.0.0.1:6655",
+      "controller_changed": true,
+      "gap_s": 0.03896594047546387,
+      "replies": 464
+    },
+    {
+      "ap": "ap6",
+      "idx": 5,
+      "src": 2,
+      "dst": 0,
+      "t": 1798723895.1141236,
+      "controller_before": "tcp:127.0.0.1:6655",
+      "controller_after": "tcp:127.0.0.1:6653",
+      "controller_changed": true,
+      "gap_s": 0.019176006317138672,
+      "replies": 922
+    },
+    {
+      "ap": "ap10",
+      "idx": 9,
+      "src": 0,
+      "dst": 1,
+      "t": 1798723900.233206,
+      "controller_before": "tcp:127.0.0.1:6653",
+      "controller_after": "tcp:127.0.0.1:6654",
+      "controller_changed": true,
+      "gap_s": 0.020709991455078125,
+      "replies": 1383
+    },
+    {
+      "ap": "ap14",
+      "idx": 13,
+      "src": 1,
+      "dst": 2,
+      "t": 1798723905.3831716,
+      "controller_before": "tcp:127.0.0.1:6654",
+      "controller_after": "tcp:127.0.0.1:6655",
+      "controller_changed": true,
+      "gap_s": 0.019498109817504883,
+      "replies": 1838
+    },
+    {
+      "ap": "ap3",
+      "idx": 2,
+      "src": 2,
+      "dst": 0,
+      "t": 1798723910.489916,
+      "controller_before": "tcp:127.0.0.1:6655",
+      "controller_after": "tcp:127.0.0.1:6653",
+      "controller_changed": true,
+      "gap_s": 0.02709507942199707,
+      "replies": 2307
+    },
+    {
+      "ap": "ap7",
+      "idx": 6,
+      "src": 0,
+      "dst": 1,
+      "t": 1798723915.63443,
+      "controller_before": "tcp:127.0.0.1:6653",
+      "controller_after": "tcp:127.0.0.1:6654",
+      "controller_changed": true,
+      "gap_s": 0.021809101104736328,
+      "replies": 2760
+    }
+  ],
+  "baseline_gap_s": [
+    0.025717973709106445,
+    0.019850969314575195,
+    0.01926398277282715,
+    0.01762700080871582,
+    0.020390987396240234,
+    0.022387981414794922,
+    0.020022153854370117,
+    0.01731109619140625,
+    0.019245147705078125
+  ],
+  "dur_s": 40.0,
+  "interval_s": 0.01
+}
