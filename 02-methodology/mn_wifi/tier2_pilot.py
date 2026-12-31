@@ -24,7 +24,7 @@ def build(seed: int):
     net = Mininet_wifi()
     ap1 = net.addAccessPoint("ap1", ssid="ap1", channel="1", position="15,30,0",
                              protocols="OpenFlow13")
-    ap2 = net.addAccessPoint("ap2", ssid="ap2", channel="1", position="30,30,0",
+    ap2 = net.addAccessPoint("ap2", ssid="ap2", channel="6", position="30,30,0",
                              protocols="OpenFlow13")
     sta1 = net.addStation("sta1", mac=f"00:00:00:00:00:{seed:02x}", position="10,30,0")
     sta2 = net.addStation("sta2", mac=f"00:00:00:00:01:{seed:02x}", position="12,30,0")
@@ -79,7 +79,8 @@ def wait_ready(sta1, timeout: float = 30.0) -> float:
     return -1.0
 
 
-def trial(seed: int, migrate: bool, duration: float, ryu_app: str):
+def trial(seed: int, migrate: bool, duration: float, ryu_app: str, deauth: bool,
+          static_arp: bool, explicit_handover: bool):
     ryu = subprocess.Popen(
         [RYU, ryu_app],
         stdout=open("/tmp/ryu-tier2.log", "a"), stderr=subprocess.STDOUT,
@@ -97,14 +98,31 @@ def trial(seed: int, migrate: bool, duration: float, ryu_app: str):
         ap2_range = getattr(ap2.wintfs[0], "range", None)
         ap2_ssid = getattr(ap2.wintfs[0], "ssid", None)
         ap2_mac = getattr(ap2.wintfs[0], "mac", None)
+        ap2_freq = getattr(ap2.wintfs[0], "freq", None)
+        if static_arp:
+            mac1 = sta1.wintfs[0].mac
+            mac2 = sta2.wintfs[0].mac
+            sta1.cmd(f"ip neigh replace 10.0.0.2 lladdr {mac2} nud permanent dev sta1-wlan0")
+            sta2.cmd(f"ip neigh replace 10.0.0.1 lladdr {mac1} nud permanent dev sta2-wlan0")
         sta1.cmd(f"rm -f {out}; ping -D -i 0.1 -W 0.2 -c {int(duration * 10)} 10.0.0.2 > {out} 2>&1 &")
         time.sleep(1.0)
         link_after = link_before
         refresh_rc = None
         if migrate:
-            sta2.setAssociation(ap2)
+            if deauth:
+                mac2 = sta2.wintfs[0].mac
+                ap1.cmd(f"hostapd_cli -i ap1-wlan1 deauthenticate {mac2} 2>&1")
+                time.sleep(0.2)
+            if explicit_handover:
+                sta2.cmd("iw dev sta2-wlan0 disconnect 2>&1")
+                sta2.cmd("ip link set sta2-wlan0 up")
+                sta2.cmd(f"iw dev sta2-wlan0 connect ap2 {ap2_freq} {ap2_mac} 2>&1")
+            else:
+                sta2.setAssociation(ap2)
             time.sleep(1.0)
             link_after = sta2.cmd("iw dev sta2-wlan0 link 2>&1").strip()
+            if explicit_handover:
+                sta2.cmd("arping -U -c 3 -I sta2-wlan0 10.0.0.2 >/tmp/arping-sta2.log 2>&1")
             out2 = sta2.cmd("ping -c 1 -W 1 10.0.0.1 2>&1")
             refresh_rc = "1 received" in out2
         time.sleep(duration)
@@ -113,7 +131,8 @@ def trial(seed: int, migrate: bool, duration: float, ryu_app: str):
         result.update({"seed": seed, "migrate": migrate, "duration_s": duration,
                        "ready_s": round(ready_s, 2),
                        "link_before": link_before, "link_after": link_after,
-                       "refresh_rc": refresh_rc,
+                       "refresh_rc": refresh_rc, "deauth": deauth,
+                       "explicit_handover": explicit_handover,
                        "dist_ap2": dist_ap2, "ap2_range": ap2_range,
                        "ap2_ssid": ap2_ssid, "ap2_mac": ap2_mac})
         info("TRIAL " + json.dumps(result) + "\n")
@@ -132,13 +151,18 @@ def main():
     ap.add_argument("--trials", type=int, default=3)
     ap.add_argument("--duration", type=float, default=5.0)
     ap.add_argument("--ryu-app", default="ryu.app.simple_switch_13")
+    ap.add_argument("--deauth", action="store_true")
+    ap.add_argument("--static-arp", action="store_true")
+    ap.add_argument("--explicit-handover", action="store_true")
     ap.add_argument("--output", default="/tmp/tier2_pilot_results.json")
     args = ap.parse_args()
     setLogLevel("warning")
     rows = []
     for i in range(args.trials):
-        rows.append(trial(10 + i, False, args.duration, args.ryu_app))
-        rows.append(trial(20 + i, True, args.duration, args.ryu_app))
+        rows.append(trial(10 + i, False, args.duration, args.ryu_app, args.deauth,
+                          args.static_arp, args.explicit_handover))
+        rows.append(trial(20 + i, True, args.duration, args.ryu_app, args.deauth,
+                          args.static_arp, args.explicit_handover))
     pathlib.Path(args.output).write_text(json.dumps(rows, indent=2) + "\n")
     print("wrote", args.output, "rows", len(rows))
 
