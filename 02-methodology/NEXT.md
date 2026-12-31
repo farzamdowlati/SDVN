@@ -11,7 +11,7 @@ Read this before every experiment/step. Do not jump to thesis writing while thes
 - **WP5.3:** ablations: recurrence, telemetry dropout, architecture/hyperparameters.
 - **WP5.5/5.6:** Pareto and transfer/generalization analysis.
 - **Real-map/SUMO Tier-1.5:** one held-out real-map window (LuST/InTAS), 3 controllers/15 RSUs, ~250 vehicles. **LuST 08:00 held-out done: B1 0.940 > B6 0.912 > B2 0.889 > B4 0.837 > B0 0.782.**
-- **WP6:** Tier-2 Mininet-WiFi + Ryu validation (6.1 runner, 6.2 port policy, 6.3 replay, 6.4 fidelity comparison). **Acer Mint host ready at `192.168.1.77` (LAN; `wlp3s0` down): Mininet-WiFi + Ryu OF13 ping smoke passes.**
+- **WP6:** Tier-2 Mininet-WiFi + Ryu validation (6.1 runner, 6.2 port policy, 6.3 replay, 6.4 fidelity comparison). **Acer Mint host ready at `192.168.1.77` (LAN; `wlp3s0` down): Mininet-WiFi + Ryu OF13 ping smoke passes. Minimal pilot: baseline 0% loss; 2/5 migrations recover (~1.17 s gap), 3/5 stay unreachable >8 s because association is not signaled to Ryu.**
 - **WP7:** thesis tables/figures, BibTeX, threats to validity, supervisor sign-off.
 
 ## Gates
